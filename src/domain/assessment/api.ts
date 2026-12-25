@@ -77,7 +77,6 @@ export interface PublicCertificate {
   passMarkPercent: number;
   completedAt: string;
   issuedAt: string;
-  issuerName: string;
   status: "valid" | "revoked";
 }
 

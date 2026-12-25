@@ -30,7 +30,6 @@ interface CertificateEntity {
   passMarkPercent: number;
   completedAt: string;
   issuedAt: string;
-  issuerName: string;
   status: string;
 }
 
@@ -112,7 +111,6 @@ export class AzureTableAssessmentRepository implements AssessmentRepository {
         passMarkPercent: certificate.passMarkPercent,
         completedAt: certificate.completedAt,
         issuedAt: certificate.issuedAt,
-        issuerName: certificate.issuerName,
         status: certificate.status,
       });
       return true;
@@ -139,7 +137,6 @@ export class AzureTableAssessmentRepository implements AssessmentRepository {
         passMarkPercent: e.passMarkPercent,
         completedAt: e.completedAt,
         issuedAt: e.issuedAt,
-        issuerName: e.issuerName,
         status: e.status === "revoked" ? "revoked" : "valid",
       };
     } catch (error) {

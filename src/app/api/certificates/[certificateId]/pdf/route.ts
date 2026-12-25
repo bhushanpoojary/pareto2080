@@ -1,5 +1,5 @@
-import { site } from "@/data/site";
 import { getAssessmentService } from "@/server/assessment";
+import { siteOrigin } from "@/server/site-url";
 import { renderCertificatePdf } from "@/server/certificate/pdf";
 import { errorResponse, rateLimit } from "@/server/http";
 
@@ -16,7 +16,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ cert
       return new Response("This certificate is no longer valid.", { status: 410 });
     }
 
-    const origin = (process.env.SITE_URL ?? site.url).replace(/\/$/, "");
+    const origin = siteOrigin();
     const pdf = await renderCertificatePdf(certificate, `${origin}/verify/${certificate.id}/`);
     return new Response(Buffer.from(pdf), {
       headers: {

@@ -23,7 +23,6 @@ function setup(options: { definition?: typeof linux } = {}) {
     rng: (max) => randomInt(max),
     randomBytes: (n) => randomBytes(n),
     newId: () => randomUUID(),
-    issuerName: "Bhushan Poojary",
   });
   return { service, clock, repository, definition };
 }
@@ -176,10 +175,10 @@ describe("certificates", () => {
       total: 25,
       percent: 92,
       passMarkPercent: 80,
-      issuerName: "Bhushan Poojary",
       status: "valid",
     });
     expect(verified).not.toHaveProperty("attemptId");
+    expect(verified).not.toHaveProperty("issuerName");
   });
 
   it("refuses failed attempts and unsubmitted attempts", async () => {
@@ -245,7 +244,6 @@ describe("definition versioning", () => {
       rng: (max) => randomInt(max),
       randomBytes: (n) => randomBytes(n),
       newId: () => randomUUID(),
-      issuerName: "Bhushan Poojary",
     });
     await expect(newer.submit(started.attemptId, {})).rejects.toMatchObject({ code: "conflict" });
   });

@@ -85,6 +85,11 @@ export default async function BookPage({ params }: Props) {
                 <Info aria-hidden className="mr-2 inline h-4 w-4 -translate-y-px text-brand-600" />
                 {status.description}
               </p>
+              {assessment && (
+                <div className="mt-5 max-w-2xl">
+                  <AssessmentCallout info={assessment} />
+                </div>
+              )}
             </div>
           </div>
         </Container>
@@ -248,9 +253,8 @@ export default async function BookPage({ params }: Props) {
           )}
         </div>
 
-        <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start" aria-label="Download, purchase and assessment">
+        <aside className="lg:sticky lg:top-24 lg:self-start" aria-label="Download and purchase">
           <PurchasePanel book={book} />
-          {assessment && <AssessmentCallout info={assessment} />}
         </aside>
       </Container>
 

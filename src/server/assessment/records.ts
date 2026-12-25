@@ -36,7 +36,6 @@ export interface CertificateRecord {
   /** ISO timestamp the assessment was completed (submitted). */
   completedAt: string;
   issuedAt: string;
-  issuerName: string;
   status: "valid" | "revoked";
 }
 

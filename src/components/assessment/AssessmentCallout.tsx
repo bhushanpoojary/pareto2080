@@ -1,25 +1,28 @@
 import Link from "next/link";
-import { Award, ArrowRight } from "lucide-react";
+import { ArrowRight, Award } from "lucide-react";
 import type { AssessmentInfo } from "@/domain/assessment/api";
 
-/** Compact invitation to take the free assessment; shown on book and learning-path pages. */
+/** Prominent invitation to take the free assessment; sits next to the book cover and on learning-path pages. */
 export function AssessmentCallout({ info }: { info: AssessmentInfo }) {
   const { rules } = info;
   return (
-    <div className="rounded-2xl border border-brand/30 bg-brand-50 p-6">
-      <h2 className="flex items-center gap-2 text-lg font-bold">
-        <Award aria-hidden className="h-5 w-5 text-brand-600" />
-        Free assessment and certificate
-      </h2>
-      <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-        {rules.questionCount} questions, {rules.durationMinutes} minutes, {rules.passMarkPercent}% to pass. Retake as often as you like. Pass to download a free Certificate of Achievement (not an industry-accredited certification).
-      </p>
-      <Link
-        href={`/assessments/${info.slug}/`}
-        className="mt-4 inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:underline"
-      >
-        Take the assessment <ArrowRight aria-hidden className="h-4 w-4" />
-      </Link>
-    </div>
+    <Link
+      href={`/assessments/${info.slug}/`}
+      className="group flex items-start gap-4 rounded-2xl border-2 border-brand bg-white p-4 shadow-card transition-shadow hover:shadow-lift sm:p-5"
+    >
+      <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white">
+        <Award className="h-6 w-6" />
+      </span>
+      <span className="min-w-0">
+        <span className="block text-lg font-bold leading-tight text-navy">Free assessment and certificate</span>
+        <span className="mt-1 block text-sm leading-relaxed text-ink-muted">
+          {rules.questionCount} questions, {rules.durationMinutes} minutes, {rules.passMarkPercent}% to pass. Free retakes. Pass to download a free Certificate of Achievement.
+        </span>
+        <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
+          Take the assessment
+          <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </span>
+      </span>
+    </Link>
   );
 }

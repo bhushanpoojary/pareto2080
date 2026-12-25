@@ -24,7 +24,6 @@ export interface AssessmentServiceDeps {
   rng: Rng;
   randomBytes: (length: number) => Uint8Array;
   newId: () => string;
-  issuerName: string;
   /** Network allowance added to the time limit before an attempt stops being eligible. */
   graceSeconds?: number;
 }
@@ -148,7 +147,6 @@ export class AssessmentService {
       passMarkPercent: definition.passMarkPercent,
       completedAt: submission.submittedAt,
       issuedAt: this.deps.now().toISOString(),
-      issuerName: this.deps.issuerName,
       status: "valid",
     };
     if (!(await repository.createCertificate(record))) {
@@ -173,7 +171,6 @@ export class AssessmentService {
       passMarkPercent: record.passMarkPercent,
       completedAt: record.completedAt,
       issuedAt: record.issuedAt,
-      issuerName: record.issuerName,
       status: record.status,
     };
   }

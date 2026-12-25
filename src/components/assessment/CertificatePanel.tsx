@@ -1,27 +1,32 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Award, Download, ExternalLink, Loader2 } from "lucide-react";
 import type { CertificateSummary } from "@/domain/assessment/api";
 import { assessmentApi, ApiError } from "@/lib/assessment-client";
 import { buttonClasses } from "@/components/ui/Button";
 import { CERTIFICATE_DISCLAIMER } from "@/domain/assessment/copy";
+import { LinkedInActions } from "./LinkedInActions";
 
 interface CertificatePanelProps {
   attemptId: string;
   existing: CertificateSummary | undefined;
   subjectTitle: string;
+  completedAt: string;
   onIssued: (certificate: CertificateSummary) => void;
 }
 
 /** Asks for the name to print, then issues the certificate through the server (which re-checks eligibility). */
-export function CertificatePanel({ attemptId, existing, subjectTitle, onIssued }: CertificatePanelProps) {
+export function CertificatePanel({ attemptId, existing, subjectTitle, completedAt, onIssued }: CertificatePanelProps) {
   const uid = useId();
   const [name, setName] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [origin, setOrigin] = useState("");
+
+  useEffect(() => setOrigin(window.location.origin), []);
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -59,6 +64,17 @@ export function CertificatePanel({ attemptId, existing, subjectTitle, onIssued }
             View verification page
           </Link>
         </div>
+        {origin && (
+          <div className="mt-3">
+            <p className="mb-2 text-sm font-semibold text-navy">Share your achievement</p>
+            <LinkedInActions
+              verifyUrl={`${origin}${existing.verifyPath}`}
+              certificateId={existing.id}
+              subjectTitle={subjectTitle}
+              completedAt={completedAt}
+            />
+          </div>
+        )}
         <p className="mt-5 text-xs leading-relaxed text-ink-soft">{CERTIFICATE_DISCLAIMER}</p>
       </section>
     );

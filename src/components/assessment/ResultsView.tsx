@@ -81,6 +81,7 @@ export function ResultsView({ result, subjectTitle, onRetake, retaking, onCertif
           attemptId={result.attemptId}
           existing={result.certificate}
           subjectTitle={subjectTitle}
+          completedAt={result.submittedAt}
           onIssued={onCertificateIssued}
         />
       )}

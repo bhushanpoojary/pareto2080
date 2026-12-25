@@ -91,18 +91,14 @@ export async function renderCertificatePdf(certificate: PublicCertificate, verif
   );
   centred(page, `Completed on ${formatCertificateDate(certificate.completedAt)}`, 218, regular, 13, NAVY);
 
-  // Founder signature block (left)
-  page.drawRectangle({ x: 80, y: 112, width: 190, height: 0.75, color: NAVY });
-  page.drawText(certificate.issuerName, { x: 80, y: 94, size: 14, font: bold, color: NAVY });
-  page.drawText("Founder, Pareto2080", { x: 80, y: 79, size: 10, font: regular, color: MUTED });
-
-  // Certificate id (centre)
-  const idLabel = "Certificate ID";
-  page.drawText(idLabel, { x: (WIDTH - bold.widthOfTextAtSize(idLabel, 9)) / 2, y: 124, size: 9, font: bold, color: MUTED });
-  centred(page, certificate.id, 104, bold, 14, NAVY, 300);
-  centred(page, "Verify at", 88, regular, 9, MUTED);
-  centred(page, verifyUrl, 76, regular, 9, BLUE, 330);
-
+  // Certificate id and verification link (left)
+  const left = 80;
+  page.drawText("CERTIFICATE ID", { x: left, y: 130, size: 9, font: bold, color: MUTED });
+  page.drawText(certificate.id, { x: left, y: 108, size: 17, font: bold, color: NAVY });
+  page.drawText("Verify this certificate at", { x: left, y: 90, size: 9, font: regular, color: MUTED });
+  let urlSize = 10;
+  while (urlSize > 6 && regular.widthOfTextAtSize(verifyUrl, urlSize) > 520) urlSize -= 0.5;
+  page.drawText(verifyUrl, { x: left, y: 76, size: urlSize, font: regular, color: BLUE });
   // QR (right)
   const qrSize = 84;
   drawQr(page, verifyUrl, WIDTH - 80 - qrSize, 82, qrSize);

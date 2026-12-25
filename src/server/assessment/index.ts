@@ -1,6 +1,5 @@
 import "server-only";
 import { randomBytes, randomInt, randomUUID } from "node:crypto";
-import { site } from "@/data/site";
 import { getAssessmentDefinition, listAssessmentDefinitions } from "@content/assessments";
 import { AzureTableAssessmentRepository } from "./azure-table-repository";
 import { resolveSubject } from "./catalog";
@@ -40,7 +39,6 @@ export function getAssessmentService(): AssessmentService {
     rng: (max) => randomInt(max),
     randomBytes: (length) => randomBytes(length),
     newId: () => randomUUID(),
-    issuerName: site.founder.name,
   });
   return registry.service;
 }

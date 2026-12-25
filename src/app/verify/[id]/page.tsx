@@ -8,6 +8,8 @@ import { CERTIFICATE_DISCLAIMER } from "@/domain/assessment/copy";
 import { formatCertificateDate } from "@/domain/assessment/format";
 import { Container } from "@/components/ui/Container";
 import { buttonClasses } from "@/components/ui/Button";
+import { LinkedInActions } from "@/components/assessment/LinkedInActions";
+import { siteOrigin } from "@/server/site-url";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -16,9 +18,13 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
+  const result = await lookup(decodeURIComponent(id).toUpperCase());
+  const found = result.kind === "found" && result.certificate.status === "valid" ? result.certificate : undefined;
   return pageMetadata({
-    title: "Certificate verification",
-    description: "Verification of a Pareto2080 Certificate of Achievement.",
+    title: found ? `${found.learnerName}: Certificate of Achievement` : "Certificate verification",
+    description: found
+      ? `${found.learnerName} completed the Pareto2080 assessment for ${found.subjectTitle} with ${found.percent}%. A free certificate of achievement, not an industry-accredited certification.`
+      : "Verification of a Pareto2080 Certificate of Achievement.",
     path: `/verify/${encodeURIComponent(id)}/`,
     noindex: true,
   });
@@ -80,7 +86,7 @@ function Found({ certificate }: { certificate: PublicCertificate }) {
     ["For", certificate.subjectTitle],
     ["Score", `${certificate.percent}% (${certificate.score} of ${certificate.total} correct; pass mark ${certificate.passMarkPercent}%)`],
     ["Completed on", formatCertificateDate(certificate.completedAt)],
-    ["Issued by", `${certificate.issuerName}, Founder, Pareto2080`],
+    ["Issued by", "Pareto2080"],
     ["Certificate ID", certificate.id],
   ] as const;
 
@@ -108,10 +114,21 @@ function Found({ certificate }: { certificate: PublicCertificate }) {
       </dl>
 
       {valid && (
-        <a href={`/api/certificates/${certificate.id}/pdf`} download className={buttonClasses("primary", "lg", "mt-8")}>
-          <Download aria-hidden className="h-5 w-5" />
-          Download the certificate (PDF)
-        </a>
+        <div className="mt-8 space-y-5">
+          <a href={`/api/certificates/${certificate.id}/pdf`} download className={buttonClasses("primary", "lg")}>
+            <Download aria-hidden className="h-5 w-5" />
+            Download the certificate (PDF)
+          </a>
+          <div>
+            <p className="mb-2 text-sm font-semibold text-navy">Share this achievement</p>
+            <LinkedInActions
+              verifyUrl={`${siteOrigin()}/verify/${certificate.id}/`}
+              certificateId={certificate.id}
+              subjectTitle={certificate.subjectTitle}
+              completedAt={certificate.completedAt}
+            />
+          </div>
+        </div>
       )}
     </div>
   );
