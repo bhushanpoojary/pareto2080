@@ -91,6 +91,18 @@ Principles: domain is framework-free (SRP / DIP); pages depend on `CatalogueRepo
 - [x] Accessibility: radio groups, focus management, timer announcements, keyboard operable
 - [ ] Production: create the Azure Storage account and set `AZURE_STORAGE_CONNECTION_STRING`
 - [ ] Add more Linux questions (the bank has exactly 25), plus privacy notice before launch
+
+### Azure and delivery
+- [x] Resource group `rg-pareto2080` (Central India)
+- [x] Storage account `stpareto2080` (Table Storage for attempts and certificates; Blob not needed)
+- [x] App Service plan `plan-pareto2080` (Linux B1) and web app `pareto2080` (Node 22, HTTPS only)
+- [x] App settings configured (storage connection string, `SITE_URL`)
+- [x] GitHub Actions: verify, build, deploy with OIDC (no stored credentials), smoke test
+- [x] Pipeline tested: push to `main` deployed `https://pareto2080.azurewebsites.net`
+- [x] Live end-to-end test (start, submit, certificate, PDF, verification), test data removed
+- [x] Certificate no longer shows the founder name; assessment callout beside the book cover; LinkedIn share
+- [ ] Attach `pareto2080.com` (DNS at the registrar), then set `SITE_URL=https://pareto2080.com`
+- [ ] Add a privacy notice and more Linux questions
 - [ ] Choose and approve a free sample chapter (not needed while the whole Linux book is free)
 - [ ] Finish the final companion ShellCheck rerun (20/20), then set the Linux status to "available" in `src/data/books.ts`
 - [ ] Deploy `out/` to the pareto2080.com host
