@@ -39,17 +39,35 @@ See `.env.example`. Never commit real connection strings.
 
 ## Deployment
 
-The app needs Node hosting (Azure App Service, Azure Container Apps, or any Node host):
+### Azure resources (resource group `rg-pareto2080`, Central India)
+
+| Resource | Name | Notes |
+| --- | --- | --- |
+| Storage account | `stpareto2080` | Standard LRS, TLS 1.2, public blob access disabled. Table Storage holds attempts and certificates (tables are created automatically). No Blob container is needed: the free PDF is served by the web app. |
+| App Service plan | `plan-pareto2080` | Linux B1 (always on) |
+| Web app | `pareto2080` | Node 22 LTS, HTTPS only, startup `node server.js`, URL `https://pareto2080.azurewebsites.net` |
+| Entra app registration | `gh-pareto2080-deploy` | "Website Contributor" on the web app only, with a federated credential for GitHub Actions on `main` (no stored secret) |
+
+App settings on the web app: `AZURE_STORAGE_CONNECTION_STRING`, `SITE_URL`, `HOSTNAME=0.0.0.0`. Change `SITE_URL` to `https://pareto2080.com` once the custom domain is attached; certificate QR codes and share links are built from it each time a PDF is generated, so already-issued certificates follow the change.
+
+### Automatic deployment
+
+`.github/workflows/deploy.yml` runs on every push and pull request: install, typecheck, lint, unit tests, production build, public-asset guard and link check. Pushes to `main` then deploy the standalone build to the web app using OIDC login and finish with a smoke test of the live URL. Repository secrets required: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` (identifiers, not passwords).
+
+### Custom domain (manual DNS step)
 
 ```bash
-npm ci
-npm run build
-npm start                      # or run .next/standalone/server.js (copy .next/static and public alongside it)
+az webapp config hostname add -g rg-pareto2080 --webapp-name pareto2080 --hostname www.pareto2080.com
+az webapp config ssl create -g rg-pareto2080 -n pareto2080 --hostname www.pareto2080.com   # free managed certificate
 ```
 
-1. Create an Azure Storage account (Standard LRS is enough; Table Storage costs very little at this scale) and set `AZURE_STORAGE_CONNECTION_STRING` and `SITE_URL` on the host. The tables `pareto2080attempts` and `pareto2080certificates` are created automatically on first use.
-2. Point `pareto2080.com` at the host and enable HTTPS. Security headers are set in `next.config.mjs`.
-3. Enable backup / soft delete on the storage account: the certificate table is the source of truth for verification.
+Add the DNS records Azure asks for (a `CNAME` to `pareto2080.azurewebsites.net` for `www`, and `asuid` TXT verification) at your registrar first. For the apex domain `pareto2080.com` use an `A` record to the web app IP plus the `asuid` TXT record.
+
+### Other hosts
+
+Any Node host works: `npm ci && npm run build && npm start`, or run `.next/standalone/server.js` with `.next/static` and `public` copied alongside it.
+
+Backups: Table Storage has no soft delete. Consider an occasional export (Azure Storage Explorer or `azcopy`) of the `pareto2080certificates` table, since it is the source of truth for verification.
 
 ## Project structure
 
@@ -118,7 +136,7 @@ Because the catalogue repository builds the graph during `next build`, an invali
 
 ## Assessments and certificates
 
-**Learner flow.** `/assessments/` → pick a book → 25 random multiple-choice questions (four options, one correct, order shuffled) → 30-minute countdown → submit → score, missed questions and explanations → free, unlimited retakes. 80% (20/25) within the time limit unlocks a free PDF Certificate of Achievement showing the learner's name, book title, score, completion date, unique ID, the Pareto2080 logo, the founder's name and a QR code to `/verify/<id>/`. Certificates are described as free certificates of achievement and are **not** industry-accredited.
+**Learner flow.** `/assessments/` → pick a book → 25 random multiple-choice questions (four options, one correct, order shuffled) → 30-minute countdown → submit → score, missed questions and explanations → free, unlimited retakes. 80% (20/25) within the time limit unlocks a free PDF Certificate of Achievement showing the learner's name, book title, score, completion date, unique ID, the Pareto2080 logo and a QR code to `/verify/<id>/`. The certificate and verification page offer **Share on LinkedIn** and **Add to LinkedIn profile** buttons (they open LinkedIn with the public verification URL pre-filled). Certificates are described as free certificates of achievement and are **not** industry-accredited.
 
 **Everything that matters is enforced on the server** (`src/server/assessment/service.ts`):
 
