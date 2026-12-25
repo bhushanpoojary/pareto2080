@@ -56,12 +56,27 @@ App settings on the web app: `AZURE_STORAGE_CONNECTION_STRING`, `SITE_URL`, `HOS
 
 ### Custom domain (manual DNS step)
 
+Add these records at the domain registrar first (values are specific to this web app):
+
+| Host | Type | Value |
+| --- | --- | --- |
+| `asuid` | TXT | `DE8D05EAA989F20066FDF7063E3A5F71891CE89B0AD9A66EDA1360A6252381E0` |
+| `asuid.www` | TXT | same value |
+| `www` | CNAME | `pareto2080.azurewebsites.net` |
+| `@` (apex) | A | `20.192.171.23` (check with `az webapp config hostname get-external-ip -g rg-pareto2080 --webapp-name pareto2080`) |
+
+Then bind the names and create the free managed certificates:
+
 ```bash
 az webapp config hostname add -g rg-pareto2080 --webapp-name pareto2080 --hostname www.pareto2080.com
-az webapp config ssl create -g rg-pareto2080 -n pareto2080 --hostname www.pareto2080.com   # free managed certificate
+az webapp config hostname add -g rg-pareto2080 --webapp-name pareto2080 --hostname pareto2080.com
+az webapp config ssl create -g rg-pareto2080 -n pareto2080 --hostname www.pareto2080.com
+az webapp config ssl create -g rg-pareto2080 -n pareto2080 --hostname pareto2080.com
+# bind each certificate: az webapp config ssl bind -g rg-pareto2080 -n pareto2080 --certificate-thumbprint <thumbprint> --ssl-type SNI
+az webapp config appsettings set -g rg-pareto2080 -n pareto2080 --settings SITE_URL=https://pareto2080.com
 ```
 
-Add the DNS records Azure asks for (a `CNAME` to `pareto2080.azurewebsites.net` for `www`, and `asuid` TXT verification) at your registrar first. For the apex domain `pareto2080.com` use an `A` record to the web app IP plus the `asuid` TXT record.
+Pick one canonical host (the site's metadata uses `https://pareto2080.com`) and redirect the other at the registrar or in the app.
 
 ### Other hosts
 
@@ -149,7 +164,14 @@ Because the catalogue repository builds the graph during `next build`, an invali
 
 **Storage.** `AssessmentRepository` (`src/server/assessment/records.ts`) is a port with an Azure Table Storage adapter for production and an in-memory adapter for tests and development. The Phase 2 ASP.NET Core API would be another adapter. Tables: `pareto2080attempts` and `pareto2080certificates`.
 
-**Privacy.** The only personal data stored is the name a learner chooses to print, plus score and date. No account, email or IP address is stored. Add a short privacy notice before launch and a process for removal requests (revoke or delete the certificate record).
+**Privacy.** The only personal data stored is the name a learner chooses to print, plus score and date. No account, email or IP address is stored. The plain-language notice is at `/privacy/`. To honour a removal request, use the operator tool:
+
+```bash
+export AZURE_STORAGE_CONNECTION_STRING="$(az storage account show-connection-string -n stpareto2080 -g rg-pareto2080 --query connectionString -o tsv)"
+node scripts/certificate-admin.mjs show   P2080-LINUX-XXXX-XXXX-XXXX
+node scripts/certificate-admin.mjs revoke P2080-LINUX-XXXX-XXXX-XXXX   # verification page shows "withdrawn"; PDF stops being served
+node scripts/certificate-admin.mjs delete P2080-LINUX-XXXX-XXXX-XXXX   # record removed entirely
+```
 
 ### Adding an assessment for another book or path
 
@@ -158,7 +180,7 @@ Because the catalogue repository builds the graph during `next build`, an invali
 3. Register the file in `content/assessments/index.ts`.
 4. Run `npm test && npm run build`. The schema rejects too few questions, duplicate ids/prompts/options, bad answer indexes and unknown subjects. Pages, sitemap entries, the book-page callout and the assessments index appear automatically. Bump `version` whenever questions change.
 
-The Linux bank has exactly 25 questions today, so each attempt shows the same questions in a different order. Adding questions to `linux.json` makes each attempt a different sample.
+The Linux bank has 58 questions, and each attempt draws a random 25 of them, so retakes differ.
 
 ## Freemium and premium content
 

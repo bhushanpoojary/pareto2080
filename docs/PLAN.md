@@ -71,10 +71,10 @@ Principles: domain is framework-free (SRP / DIP); pages depend on `CatalogueRepo
 ### Delivery
 - [x] README (setup, scripts, deployment, adding technologies/books)
 - [x] Phase 2 roadmap (ASP.NET Core, payments, auth, secured PDF delivery)
-
-### Open items for the author
 - [x] Free Linux PDF download published from `public/downloads/` (guard updated)
-
+- [x] Founder name removed from the certificate and verification page
+- [x] Free assessment and certificate callout (with certificate icon) beside the book cover
+- [x] "Share on LinkedIn" and "Add to LinkedIn profile" on the certificate result and verification page
 ### Assessments and certificates
 - [x] Architecture decision: Next.js server mode + Azure Table Storage (confirmed with the author)
 - [x] Question bank in `content/assessments/` (JSON, schema-validated), reusable for any book or path
@@ -84,25 +84,35 @@ Principles: domain is framework-free (SRP / DIP); pages depend on `CatalogueRepo
 - [x] Question navigation, progress indicator, countdown, resume after refresh, free unlimited retakes
 - [x] Results: score, incorrect answers and explanations
 - [x] Certificate eligibility checked on the server; one certificate per attempt (race-tested)
-- [x] PDF certificate with logo, founder name, score, date, unique ID and QR code (QR decoded and verified)
+- [x] PDF certificate with logo, score, date, unique ID and QR code (QR decoded and verified)
 - [x] Public verification page and certificate lookup
 - [x] Azure Table Storage adapter, tested end to end against the Azurite emulator
 - [x] Unit tests: selection, scoring boundary (19 vs 20), lateness, idempotency, concurrency, no answer leakage, PDF
 - [x] Accessibility: radio groups, focus management, timer announcements, keyboard operable
-- [ ] Production: create the Azure Storage account and set `AZURE_STORAGE_CONNECTION_STRING`
-- [ ] Add more Linux questions (the bank has exactly 25), plus privacy notice before launch
+- [x] Question bank grown to 58 Linux questions (each attempt samples 25), version bumped
+- [x] Privacy notice at `/privacy/` (footer link, sitemap)
+- [x] Operator tool for removal requests: `scripts/certificate-admin.mjs` (show, revoke, delete; tested on Azurite)
 
 ### Azure and delivery
 - [x] Resource group `rg-pareto2080` (Central India)
 - [x] Storage account `stpareto2080` (Table Storage for attempts and certificates; Blob not needed)
 - [x] App Service plan `plan-pareto2080` (Linux B1) and web app `pareto2080` (Node 22, HTTPS only)
-- [x] App settings configured (storage connection string, `SITE_URL`)
+- [x] App settings configured (storage connection string, `SITE_URL`); production storage connected
 - [x] GitHub Actions: verify, build, deploy with OIDC (no stored credentials), smoke test
-- [x] Pipeline tested: push to `main` deployed `https://pareto2080.azurewebsites.net`
+- [x] Pipeline tested twice: pushes to `main` deployed `https://pareto2080.azurewebsites.net`
 - [x] Live end-to-end test (start, submit, certificate, PDF, verification), test data removed
-- [x] Certificate no longer shows the founder name; assessment callout beside the book cover; LinkedIn share
-- [ ] Attach `pareto2080.com` (DNS at the registrar), then set `SITE_URL=https://pareto2080.com`
-- [ ] Add a privacy notice and more Linux questions
-- [ ] Choose and approve a free sample chapter (not needed while the whole Linux book is free)
-- [ ] Finish the final companion ShellCheck rerun (20/20), then set the Linux status to "available" in `src/data/books.ts`
-- [ ] Deploy `out/` to the pareto2080.com host
+
+### Linux release gates
+- [x] Final companion run on Ubuntu 24.04 LTS (WSL2, non-root): 90/90 syntax, ShellCheck 0.9.0 20/20, runtime 12/12
+- [x] Site text updated to say the final checks passed
+- [ ] Independent external technical/editorial review (recommended, not recorded)
+- [ ] Update page 2 of the book PDF (it still says the ShellCheck rerun is pending), then replace `public/downloads/linux-the-essential-20-free.pdf`
+- [ ] Decide the final status label ("Available" instead of "release candidate") in `src/data/books.ts`
+
+### Needs the author (cannot be done from here)
+- [ ] Add DNS records for `pareto2080.com` at the registrar (exact values in README), then bind the domain, create free certificates and set `SITE_URL=https://pareto2080.com`
+- [ ] Review the privacy notice wording and the 33 new Linux questions for accuracy
+- [ ] Choose the first sample chapter (not needed while the whole Linux book is free)
+
+### Retired
+- ~~Deploy `out/` to a static host~~ replaced by the Azure App Service pipeline

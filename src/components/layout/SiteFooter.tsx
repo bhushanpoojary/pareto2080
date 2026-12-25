@@ -14,6 +14,7 @@ const learn = [
 const company = [
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
+  { label: "Privacy", href: "/privacy/" },
   { label: "Verify a certificate", href: "/verify/" },
 ];
 

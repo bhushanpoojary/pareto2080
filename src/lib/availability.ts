@@ -12,7 +12,7 @@ export const availability: Record<Availability, AvailabilityInfo> = {
   "free-release-candidate": {
     label: "Free download · release candidate",
     description:
-      "The author has approved this book. It is offered as a free PDF release candidate while final companion-file checks are completed.",
+      "The author has approved this book. It is offered as a free PDF release candidate. The final companion-lab checks have passed; an independent external review has not been recorded.",
     tone: "success",
   },
   "approved-pending-checks": {

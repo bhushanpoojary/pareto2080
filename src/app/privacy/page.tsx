@@ -1,0 +1,107 @@
+import { Container } from "@/components/ui/Container";
+import { PageHeader } from "@/components/ui/Section";
+import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Privacy",
+  description: "What Pareto2080 stores when you use the site, the free assessments and the certificates, and how to ask for your data to be removed.",
+  path: "/privacy/",
+});
+
+const slug = (text: string) => `h-${text.replace(/\W+/g, "-").toLowerCase()}`;
+
+const sections: { title: string; body: React.ReactNode }[] = [
+  {
+    title: "The short version",
+    body: (
+      <p>
+        Pareto2080 has no accounts and no advertising or analytics trackers. We store a name only if you ask for a certificate. Everything else you do on the site stays in your own browser.
+      </p>
+    ),
+  },
+  {
+    title: "What stays in your browser",
+    body: (
+      <p>
+        Technologies you tick as understood, checklist progress and the selections of an assessment you are taking are saved in your browser&rsquo;s local storage so they survive a refresh. They are not sent to us, except that an assessment&rsquo;s answers are sent when you submit it. Clearing your browser data removes them.
+      </p>
+    ),
+  },
+  {
+    title: "Assessments",
+    body: (
+      <p>
+        When you start an assessment, our server records a random attempt ID, which questions you were shown, the answers you give, your score and timestamps. This record has no name, email address or other identifier. It is used to score the attempt, show you your results and decide whether a certificate can be issued.
+      </p>
+    ),
+  },
+  {
+    title: "Certificates",
+    body: (
+      <>
+        <p>
+          If you pass and choose to create a certificate, we store the name you type, the book, your score, the completion date and a certificate ID. <strong>These details are shown on a public verification page</strong> that anyone with the link or the QR code on the certificate can open, and they appear on the PDF. Only enter a name you are comfortable making public. You confirm this before the certificate is created.
+        </p>
+        <p className="mt-3">Certificate records are kept so that verification keeps working. You can ask us to revoke or delete yours at any time (see below).</p>
+      </>
+    ),
+  },
+  {
+    title: "Sharing on LinkedIn",
+    body: (
+      <p>
+        The Share on LinkedIn and Add to LinkedIn profile buttons are ordinary links. Nothing is shared unless you click one and confirm on LinkedIn, whose own privacy policy then applies. We do not receive anything back from LinkedIn.
+      </p>
+    ),
+  },
+  {
+    title: "Hosting and logs",
+    body: (
+      <p>
+        The site runs on Microsoft Azure in India. Like any web host, the platform may keep standard server logs (for example IP addresses, requested addresses and timestamps) for operation and security. We use your IP address in memory only to limit abusive request rates, and we do not store it with assessment or certificate data. The site does not set cookies.
+      </p>
+    ),
+  },
+  {
+    title: "Email",
+    body: <p>The email links open your own email application. If you write to us, we keep your message and address only to reply to you.</p>,
+  },
+  {
+    title: "Asking for removal",
+    body: (
+      <p>
+        To have a certificate revoked or deleted, email{" "}
+        <a
+          href={`mailto:${site.contact.email}?subject=${encodeURIComponent("Certificate removal request")}`}
+          className="font-semibold text-brand-700 underline underline-offset-2"
+        >
+          {site.contact.email}
+        </a>{" "}
+        with the certificate ID. A revoked certificate shows as withdrawn on its verification page; a deleted one no longer shows at all.
+      </p>
+    ),
+  },
+];
+
+export default function PrivacyPage() {
+  return (
+    <>
+      <PageHeader eyebrow="Privacy" title="What we store and why">
+        Plain-language notice, last updated 25 December 2026.
+      </PageHeader>
+      <Container className="max-w-3xl py-12">
+        <div className="space-y-10">
+          {sections.map((section) => (
+            <section key={section.title} aria-labelledby={slug(section.title)}>
+              <h2 id={slug(section.title)} className="text-2xl font-bold">
+                {section.title}
+              </h2>
+              <div className="mt-3 text-lg leading-relaxed text-ink-muted">{section.body}</div>
+            </section>
+          ))}
+        </div>
+      </Container>
+    </>
+  );
+}

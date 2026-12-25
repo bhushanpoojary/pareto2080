@@ -73,10 +73,10 @@ export const books: readonly Book[] = [
       note: "The complete 91-page book, free for personal learning. The separate companion labs archive is not part of this download.",
     },
     publicationNotes: [
-      "Author approval: 25 December 2026. The book is offered as a free release-candidate PDF while final checks are completed.",
+      "Author approval: 25 December 2026. The book is offered as a free release-candidate PDF.",
       "All 70 Bash blocks and 6 embedded scripts passed syntax checks, and all 12 labs (11 core labs and the capstone) passed on Debian 13 and Ubuntu 24.04.5 LTS.",
-      "The final rerun of the companion ShellCheck checks is pending, and an independent external review has not been recorded.",
-      "WSL installation, remote SSH and full systemd behaviour remain unverified.",
+      "The final run of the companion labs on 25 December 2026 passed on Ubuntu 24.04 LTS as a non-root user: 90 of 90 syntax checks, ShellCheck 0.9.0 on all 20 targets, and all 12 labs. An independent external review has not been recorded.",
+      "Installing WSL, remote SSH and full systemd behaviour remain unverified.",
     ],
     labs: [
       "Build a machine fact sheet",

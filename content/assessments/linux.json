@@ -1,7 +1,7 @@
 {
   "id": "linux",
   "slug": "linux",
-  "version": "2026-12-25.1",
+  "version": "2026-12-25.2",
   "subject": { "type": "book", "ref": "linux-the-essential-20" },
   "certificateCode": "LINUX",
   "description": "Check what you learned from Linux: The Essential 20%. Twenty-five multiple-choice questions on the shell, files, permissions, processes, networking, packages, text processing, scripting and troubleshooting.",
@@ -333,6 +333,300 @@
       "answer": 1,
       "explanation": "Troubleshooting reduces uncertainty. A random restart may hide symptoms and destroy useful evidence; start from what you can observe, isolate one layer and change one thing at a time.",
       "reference": "Chapter 11"
+    },
+    {
+      "id": "linux-rm-recursive",
+      "prompt": "What does `rm -r projects` do?",
+      "options": [
+        "Moves the projects directory to a recoverable trash folder",
+        "Removes the projects directory and everything inside it, with no trash to recover from",
+        "Renames the projects directory",
+        "Removes only the empty directories inside projects"
+      ],
+      "answer": 1,
+      "explanation": "rm -r deletes a directory tree recursively and permanently. Check the path, and prefer a practice directory, before running destructive commands.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "linux-cp-directory",
+      "prompt": "Which command copies a directory together with its contents?",
+      "options": ["cp source/ dest/", "mv -r source dest", "cp -r source dest", "copy -R source dest"],
+      "answer": 2,
+      "explanation": "cp needs the -r (recursive) option to copy directories. mv does not take -r, and copy is not a standard Linux command.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "linux-mv-rename",
+      "prompt": "What does `mv report.txt report-old.txt` do when both names are in the same directory?",
+      "options": [
+        "Copies the file and keeps both names",
+        "Renames the file",
+        "Deletes report.txt and creates an empty report-old.txt",
+        "Moves the file to the parent directory"
+      ],
+      "answer": 1,
+      "explanation": "mv moves or renames. Within one directory, moving to a new name is simply a rename.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "linux-find-name",
+      "prompt": "Which command searches the current directory tree for files named app.log?",
+      "options": ["grep app.log .", "ls -R app.log", "which app.log", "find . -name app.log"],
+      "answer": 3,
+      "explanation": "find walks a directory tree and can filter by name. grep searches inside files, and which looks for executables on the PATH.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "linux-tail-lines",
+      "prompt": "Which command shows the last 20 lines of a log file?",
+      "options": ["tail -n 20 app.log", "head -n 20 app.log", "wc -n 20 app.log", "cat -20 app.log"],
+      "answer": 0,
+      "explanation": "tail prints the end of a file and -n sets the number of lines. head shows the beginning instead.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "linux-tail-follow",
+      "prompt": "What does `tail -f app.log` do?",
+      "options": [
+        "Prints the first lines of the file",
+        "Deletes old lines from the file",
+        "Keeps running and shows new lines as they are appended",
+        "Formats the file for printing"
+      ],
+      "answer": 2,
+      "explanation": "tail -f follows a file, which is useful for watching a log while you reproduce a problem. Press Ctrl+C to stop it.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "linux-wc-lines",
+      "prompt": "Which command counts the lines in a file?",
+      "options": ["ls -l file", "wc -l file", "sort -n file", "grep -v file"],
+      "answer": 1,
+      "explanation": "wc -l prints the number of lines. ls -l lists file details and sort -n sorts numerically.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "linux-sudo",
+      "prompt": "What does `sudo` do?",
+      "options": [
+        "Runs one command with the privileges of another user, usually root, if you are allowed",
+        "Switches your login permanently to the root account",
+        "Installs software from the configured repository",
+        "Lists the users who are logged in"
+      ],
+      "answer": 0,
+      "explanation": "sudo grants elevated privileges for a single command, according to the system's policy. It is safer than working as root all the time.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "linux-id-command",
+      "prompt": "Which command shows your user ID and the groups you belong to?",
+      "options": ["whoami", "uname -a", "id", "hostname"],
+      "answer": 2,
+      "explanation": "id prints the numeric user and group IDs and the group memberships. whoami prints only the user name.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "linux-chown",
+      "prompt": "Which command changes the owner of a file?",
+      "options": ["chmod", "chown", "umask", "stat"],
+      "answer": 1,
+      "explanation": "chown changes ownership. chmod changes permission bits, and stat only displays file information.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "linux-umask",
+      "prompt": "What does umask control?",
+      "options": [
+        "Which files are hidden from other users",
+        "The password policy of the system",
+        "The permissions shown by ls",
+        "Which permission bits are removed from newly created files and directories"
+      ],
+      "answer": 3,
+      "explanation": "The umask is subtracted from the requested creation mode, so a umask of 022 turns a requested 666 into 644 for files.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "linux-directory-execute",
+      "prompt": "What does the execute (x) permission mean on a directory?",
+      "options": [
+        "You can enter the directory and reach items inside it by name",
+        "You can run the directory as a program",
+        "You can see how large the directory is",
+        "You can delete the parent directory"
+      ],
+      "answer": 0,
+      "explanation": "On a directory, x allows traversal (entering it and accessing entries by name). Read permission, not execute, is what allows listing its names.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "linux-df",
+      "prompt": "Which command shows free disk space on mounted filesystems?",
+      "options": ["free -h", "ls -s /", "df -h", "uptime"],
+      "answer": 2,
+      "explanation": "df reports filesystem usage and -h makes sizes human-readable. free reports memory, not disk space.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "linux-free-memory",
+      "prompt": "Which command shows how much memory is used and available?",
+      "options": ["df -h", "free -h", "du -sh", "ip addr"],
+      "answer": 1,
+      "explanation": "free summarises memory and swap use. df and du report disk usage.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "linux-top",
+      "prompt": "Which tool gives a live, continuously updating view of running processes and their resource use?",
+      "options": ["ls", "ps", "uname", "top"],
+      "answer": 3,
+      "explanation": "top refreshes regularly. ps prints a single snapshot of the process list.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "linux-systemctl-status",
+      "prompt": "On a systemd-based distribution, which command shows whether the nginx service is running?",
+      "options": ["systemctl status nginx", "ls /etc/nginx", "kill nginx", "apt status nginx"],
+      "answer": 0,
+      "explanation": "systemctl status reports a service's state and recent log lines. The book notes that service managers can differ between environments, for example in containers.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "linux-journalctl-unit",
+      "prompt": "Which command reads the system journal entries for one service, such as nginx?",
+      "options": ["dmesg -f nginx", "cat /var/journal", "journalctl -u nginx", "logrotate nginx"],
+      "answer": 2,
+      "explanation": "journalctl reads the systemd journal and -u filters by unit. Where systemd is absent, read the application's own log files instead.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "linux-ip-addr",
+      "prompt": "Which command lists the machine's network interfaces and IP addresses?",
+      "options": ["ping -a", "ip addr", "dig addr", "curl -i"],
+      "answer": 1,
+      "explanation": "ip addr shows interfaces and the addresses assigned to them. It is the first check when you suspect an addressing problem.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "linux-ping-purpose",
+      "prompt": "What does `ping` mainly tell you?",
+      "options": [
+        "Which process owns a port",
+        "Which DNS server is configured",
+        "How fast the local disk is",
+        "Whether a host answers network echo requests and how long replies take"
+      ],
+      "answer": 3,
+      "explanation": "ping sends ICMP echo requests. A host can still be healthy while blocking ping, so combine it with other checks such as curl or ss.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "linux-curl-head",
+      "prompt": "What does `curl -I http://127.0.0.1:8080/` retrieve?",
+      "options": [
+        "Only the HTTP response headers",
+        "The server's IP address only",
+        "A directory listing of the server",
+        "The server's TLS certificate chain"
+      ],
+      "answer": 0,
+      "explanation": "curl -I sends a HEAD request and prints the status line and headers, which is a quick way to see whether an HTTP service answers.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "linux-apt-update",
+      "prompt": "On Ubuntu, what does `apt update` do?",
+      "options": [
+        "Upgrades every installed package",
+        "Removes packages that are no longer needed",
+        "Refreshes the package index from the configured repositories",
+        "Reboots the machine"
+      ],
+      "answer": 2,
+      "explanation": "apt update refreshes the list of available packages and versions. apt upgrade is what installs newer versions.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "linux-apt-installed",
+      "prompt": "Which command lists the packages installed on an Ubuntu or Debian system?",
+      "options": ["rpm -qa", "apt list --installed", "dnf list --available", "apt search --installed-only"],
+      "answer": 1,
+      "explanation": "apt list --installed shows installed packages on APT-based systems. rpm -qa is the equivalent on RPM-based distributions such as RHEL.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "linux-awk-field",
+      "prompt": "Which command prints the second whitespace-separated field of every line in a file?",
+      "options": ["sort -2 file", "wc -w file", "awk '{print $2}' file", "tr 2 file"],
+      "answer": 2,
+      "explanation": "awk splits each line into fields, and $2 is the second field. It is a common tool for extracting columns from logs.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "linux-shebang",
+      "prompt": "What is the purpose of a first line such as `#!/usr/bin/env bash` in a script?",
+      "options": [
+        "It tells the system which interpreter should run the script",
+        "It marks the whole script as a comment",
+        "It sets the execute permission on the file",
+        "It imports the Bash standard library"
+      ],
+      "answer": 0,
+      "explanation": "The shebang names the interpreter used when the script is executed directly. The file still needs execute permission, for example chmod u+x.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "linux-quote-variables",
+      "prompt": "Why is it good practice to write \"$file\" with double quotes in Bash?",
+      "options": [
+        "It makes the variable read-only",
+        "It converts the value to upper case",
+        "It makes the script run faster",
+        "It prevents word splitting and globbing of values that contain spaces or special characters"
+      ],
+      "answer": 3,
+      "explanation": "Unquoted expansions are split on whitespace and may be expanded as patterns. Quoting keeps a value together as a single argument.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "linux-exit-status-variable",
+      "prompt": "In Bash, what does `$?` hold?",
+      "options": [
+        "The process ID of the shell",
+        "The name of the script",
+        "The exit status of the most recent command",
+        "The number of arguments passed to the script"
+      ],
+      "answer": 2,
+      "explanation": "$? is the exit status of the last command; 0 conventionally means success. Scripts use it, or an if statement, to react to failures.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "linux-pipefail",
+      "prompt": "What does `set -o pipefail` change?",
+      "options": [
+        "It makes pipelines run faster",
+        "A pipeline reports failure if any command in it fails, not only the last one",
+        "It disables the pipe operator",
+        "It writes pipeline output to a file"
+      ],
+      "answer": 1,
+      "explanation": "Without pipefail, a pipeline's status is the status of its last command, which can hide an earlier failure.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "linux-path-variable",
+      "prompt": "What does the PATH environment variable contain?",
+      "options": [
+        "A list of directories that the shell searches for executable commands",
+        "Only the current working directory",
+        "The path of the last file you opened",
+        "The location of your home directory"
+      ],
+      "answer": 0,
+      "explanation": "When you type a command name, the shell looks through the directories in PATH, in order, for an executable with that name.",
+      "reference": "Chapter 1"
     }
   ]
 }
