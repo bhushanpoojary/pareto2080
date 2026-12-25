@@ -7,6 +7,8 @@ import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PathPlanner } from "@/components/learning/PathPlanner";
 import { BookCard } from "@/components/books/BookCard";
+import { AssessmentCallout } from "@/components/assessment/AssessmentCallout";
+import { findAssessmentFor } from "@/server/assessment/catalog";
 
 export const dynamicParams = false;
 
@@ -33,12 +35,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LearningPathPage({ params }: Props) {
   const { tech: id } = await params;
-  const [tech, graph, technologies, books, resources] = await Promise.all([
+  const [tech, graph, technologies, books, resources, assessment] = await Promise.all([
     catalogue.getTechnology(id),
     catalogue.getGraph(),
     catalogue.listTechnologies(),
     catalogue.listBooks(),
     catalogue.listResources(),
+    findAssessmentFor("path", id),
   ]);
   if (!tech) notFound();
 
@@ -65,6 +68,7 @@ export default async function LearningPathPage({ params }: Props) {
         <PathPlanner targetId={tech.id} technologies={technologies} books={books.map(toBookSummary)} />
 
         <aside className="space-y-8">
+          {assessment && <AssessmentCallout info={assessment} />}
           {book && (
             <div>
               <h2 className="mb-4 text-lg font-bold">The book</h2>

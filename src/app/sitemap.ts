@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { catalogue } from "@/services/catalogue";
 import { absoluteUrl } from "@/lib/seo";
+import { listAssessmentInfos } from "@/server/assessment/catalog";
 
 export const dynamic = "force-static";
 
@@ -8,10 +9,11 @@ export const dynamic = "force-static";
 const lastModified = new Date("2026-12-25");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [books, technologies, checklists] = await Promise.all([
+  const [books, technologies, checklists, assessments] = await Promise.all([
     catalogue.listBooks(),
     catalogue.listTechnologies(),
     catalogue.listChecklists(),
+    listAssessmentInfos(),
   ]);
 
   const paths = [
@@ -21,6 +23,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/free-resources/",
     "/about/",
     "/contact/",
+    "/assessments/",
+    ...assessments.map((a) => `/assessments/${a.slug}/`),
     ...books.map((b) => `/books/${b.slug}/`),
     ...technologies.map((t) => `/learning-paths/${t.id}/`),
     ...checklists.map((c) => `/free-resources/${c.slug}/`),

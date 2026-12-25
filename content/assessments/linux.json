@@ -1,0 +1,338 @@
+{
+  "id": "linux",
+  "slug": "linux",
+  "version": "2026-12-25.1",
+  "subject": { "type": "book", "ref": "linux-the-essential-20" },
+  "certificateCode": "LINUX",
+  "description": "Check what you learned from Linux: The Essential 20%. Twenty-five multiple-choice questions on the shell, files, permissions, processes, networking, packages, text processing, scripting and troubleshooting.",
+  "questionCount": 25,
+  "durationMinutes": 30,
+  "passMarkPercent": 80,
+  "questions": [
+    {
+      "id": "linux-kernel",
+      "prompt": "In the strict sense, what is \"Linux\"?",
+      "options": ["The kernel", "A shell such as Bash", "A package manager", "A complete desktop environment"],
+      "answer": 0,
+      "explanation": "Linux is the kernel. A distribution combines the kernel with user-space software, package tools and conventions, although in everyday speech \"Linux\" often means the whole operating system.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "linux-distribution",
+      "prompt": "What is a Linux distribution?",
+      "options": [
+        "The Linux kernel only, without any other software",
+        "A program that parses the commands you type",
+        "The Linux kernel plus packaged user-space software and conventions",
+        "A hardware vendor's driver collection"
+      ],
+      "answer": 2,
+      "explanation": "A distribution such as Ubuntu or Debian bundles the kernel with user-space tools, a package manager and defaults. The shell is a separate component that interprets your commands.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "linux-uname",
+      "prompt": "Which command prints the kernel release of the machine you are using?",
+      "options": ["whoami", "pwd", "uname -r", "ls -l"],
+      "answer": 2,
+      "explanation": "uname -r prints the kernel release. whoami prints the current user and pwd prints the current directory.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "linux-whoami",
+      "prompt": "Which command shows the user account you are currently running as?",
+      "options": ["pwd", "whoami", "uname", "cd"],
+      "answer": 1,
+      "explanation": "whoami prints the effective user name. It is a quick way to confirm which account your commands run as.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "linux-absolute-path",
+      "prompt": "Which of these is an absolute path?",
+      "options": ["./report.txt", "../logs/app.log", "report.txt", "/home/learner/report.txt"],
+      "answer": 3,
+      "explanation": "An absolute path starts at the root of the directory tree with a leading /. The others are relative to the current working directory.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "linux-cd-parent",
+      "prompt": "Your current directory is /home/learner. Where does `cd ..` take you?",
+      "options": ["/", "/home", "/home/learner/..", "Your previous directory in the shell history"],
+      "answer": 1,
+      "explanation": ".. means the parent directory, so cd .. from /home/learner moves to /home.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "linux-ls-all",
+      "prompt": "Which command lists files in long format, including hidden files?",
+      "options": ["ls -la", "ls -x", "list --all", "dir /a"],
+      "answer": 0,
+      "explanation": "ls -la combines -l (long format) with -a (include names that start with a dot).",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "linux-mkdir-p",
+      "prompt": "What does `mkdir -p config/app/logs` do?",
+      "options": [
+        "Creates only the logs directory and fails if config/app does not exist",
+        "Creates the whole directory chain and does not fail if parts already exist",
+        "Creates a protected directory that only root can read",
+        "Prints the directory path without creating anything"
+      ],
+      "answer": 1,
+      "explanation": "The -p option creates parent directories as needed and does not report an error when a directory already exists.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "linux-mode-600",
+      "prompt": "What does permission mode 600 on a file mean?",
+      "options": [
+        "Everyone can read and write it",
+        "The owner can read and write it, and nobody else has access",
+        "The owner can execute it, and others can read it",
+        "It is read-only for every user"
+      ],
+      "answer": 1,
+      "explanation": "In octal mode 600, the owner has read (4) and write (2) permission, while group and others have none. It suits private configuration files.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "linux-chmod-ux",
+      "prompt": "What does `chmod u+x script.sh` do?",
+      "options": [
+        "Removes execute permission from every user",
+        "Makes the file owner-only and hidden",
+        "Gives the file's owner permission to execute it",
+        "Changes the file's owner to the current user"
+      ],
+      "answer": 2,
+      "explanation": "chmod u+x adds execute permission for the user (owner) class. It does not change who owns the file.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "linux-stat-mode",
+      "prompt": "Which command prints a file's permissions in octal together with its name?",
+      "options": ["wc -l file", "id file", "stat -c '%a %n' file", "file --mode file"],
+      "answer": 2,
+      "explanation": "stat -c '%a %n' formats the output as the octal access rights followed by the file name.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "linux-least-privilege",
+      "prompt": "Why is it better to run an application as a dedicated service account than as root?",
+      "options": [
+        "Root cannot open network ports",
+        "A limited account reduces the damage a mistake or compromise can cause",
+        "Service accounts make programs run faster",
+        "Linux refuses to start services as root"
+      ],
+      "answer": 1,
+      "explanation": "Least privilege limits what the process can read, change or delete. Root can do all of those things, so a bug or compromise has a far larger impact.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "linux-ps",
+      "prompt": "Which command shows a snapshot of running processes?",
+      "options": ["ps", "ping", "touch", "tar"],
+      "answer": 0,
+      "explanation": "ps lists processes. Options such as aux or -ef show all of them, with details like the PID and the user.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "linux-pid-reuse",
+      "prompt": "What is true about a process ID (PID)?",
+      "options": [
+        "It is permanent and never reused",
+        "It is the same as the user ID of the owner",
+        "It can be reused after the process has ended",
+        "It identifies the file the program was loaded from"
+      ],
+      "answer": 2,
+      "explanation": "PIDs identify running processes only. After a process exits, the number can later be assigned to a different process, so check before acting on an old PID.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "linux-kill-term",
+      "prompt": "You want to politely ask a process you own to stop. What should you try first?",
+      "options": ["kill -9 PID", "rm PID", "kill PID", "shutdown now"],
+      "answer": 2,
+      "explanation": "kill PID sends SIGTERM, which lets the program clean up before it exits. kill -9 cannot be handled by the process and should be a last resort.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "linux-ss-listen",
+      "prompt": "Which command lists the TCP sockets that are listening on the machine?",
+      "options": ["cat /etc/hostname", "ss -ltn", "ls -l /tmp", "uname -n"],
+      "answer": 1,
+      "explanation": "ss -ltn lists listening (-l) TCP (-t) sockets with numeric addresses (-n). Adding -p shows the owning process when permitted.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "linux-listen-vs-respond",
+      "prompt": "ss shows that port 8080 is listening, but users report failures. What is the most useful next check?",
+      "options": [
+        "Reboot the machine immediately",
+        "Delete the application's log files",
+        "Send a request with curl and inspect the response and the application logs",
+        "Change the port number to 80"
+      ],
+      "answer": 2,
+      "explanation": "Listening only proves a process accepted the port. A request shows whether the application answers correctly, and the logs explain failures. Change one thing at a time based on evidence.",
+      "reference": "Chapters 7 and 11"
+    },
+    {
+      "id": "linux-loopback",
+      "prompt": "What does the loopback address 127.0.0.1 refer to?",
+      "options": [
+        "The router of your local network",
+        "A public DNS server",
+        "The machine you are on",
+        "The first host on the internet"
+      ],
+      "answer": 2,
+      "explanation": "Loopback traffic stays on the local machine. Binding a test server to it keeps the service from being reachable from other hosts.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "linux-dns",
+      "prompt": "What is the main job of DNS?",
+      "options": [
+        "Encrypting traffic between two hosts",
+        "Assigning file permissions",
+        "Translating names into IP addresses",
+        "Allocating memory to processes"
+      ],
+      "answer": 2,
+      "explanation": "The Domain Name System maps names such as example.com to addresses. Name resolution is one of the layers to check separately when connectivity fails.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "linux-package-tools",
+      "prompt": "Which package tools are typical on Ubuntu/Debian and on RHEL-family distributions respectively?",
+      "options": ["DNF on Ubuntu, APT on RHEL", "APT on Ubuntu, DNF on RHEL", "APT on both", "DNF on both"],
+      "answer": 1,
+      "explanation": "Ubuntu and Debian use APT with .deb packages. RHEL and related distributions use DNF with RPM packages. The kernel is not different; only the tooling is.",
+      "reference": "Chapters 1 and 8"
+    },
+    {
+      "id": "linux-package-benefit",
+      "prompt": "Why is installing software from a configured repository usually better than running an unknown downloaded script?",
+      "options": [
+        "Repositories are always faster than any other source",
+        "Packages resolve dependencies and the system tracks which files they installed",
+        "Scripts cannot be run on Linux",
+        "Repositories remove the need for permissions"
+      ],
+      "answer": 1,
+      "explanation": "A package manager resolves dependencies, verifies sources and records installed files so software can be inspected, updated and removed cleanly.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "linux-pipe",
+      "prompt": "What does the pipe operator | do in `cat app.log | grep ERROR`?",
+      "options": [
+        "It sends the output of cat to a file named ERROR",
+        "It runs the two commands at random",
+        "It connects the standard output of cat to the standard input of grep",
+        "It makes grep case-insensitive"
+      ],
+      "answer": 2,
+      "explanation": "A pipe connects one command's standard output to the next command's standard input, so small tools can be combined.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "linux-redirect-append",
+      "prompt": "What is the difference between `>` and `>>` when redirecting output to a file?",
+      "options": [
+        "> appends and >> overwrites",
+        "> overwrites (truncates) the file and >> appends to it",
+        "They are identical",
+        "> redirects errors and >> redirects normal output"
+      ],
+      "answer": 1,
+      "explanation": "> replaces the file's contents; >> adds to the end. Using the wrong one is a common way to lose data.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "linux-stderr",
+      "prompt": "Which redirection sends only error messages (standard error) to errors.txt?",
+      "options": ["> errors.txt", "1> errors.txt", "< errors.txt", "2> errors.txt"],
+      "answer": 3,
+      "explanation": "File descriptor 2 is standard error, so 2> errors.txt redirects only diagnostics. Descriptor 1 is standard output and 0 is standard input.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "linux-sort-uniq",
+      "prompt": "Why is `sort` normally placed before `uniq -c` in a pipeline?",
+      "options": [
+        "uniq only collapses identical lines that are next to each other",
+        "uniq cannot read from a pipe",
+        "sort converts lines to upper case",
+        "sort removes blank lines for uniq"
+      ],
+      "answer": 0,
+      "explanation": "uniq compares adjacent lines, so identical lines must be grouped first. Sorting groups them, and uniq -c can then count each group.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "linux-grep-count",
+      "prompt": "What does `grep -c ERROR app.log` print?",
+      "options": [
+        "Every line that contains ERROR",
+        "The number of lines that contain ERROR",
+        "The size of app.log in bytes",
+        "The line numbers of the matches"
+      ],
+      "answer": 1,
+      "explanation": "The -c option prints a count of matching lines instead of the lines themselves. Use -n to see line numbers.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "linux-set-u",
+      "prompt": "In a Bash script, what does `set -u` do?",
+      "options": [
+        "Treats the use of an unset variable as an error",
+        "Unsets every variable in the script",
+        "Makes the script run as another user",
+        "Updates the packages the script needs"
+      ],
+      "answer": 0,
+      "explanation": "set -u makes expanding an unset variable an error, which catches typos before they cause surprising behaviour.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "linux-bash-n",
+      "prompt": "What does `bash -n script.sh` do?",
+      "options": [
+        "Runs the script with no output",
+        "Runs the script in a new terminal",
+        "Checks the script's syntax without executing it",
+        "Counts the lines in the script"
+      ],
+      "answer": 2,
+      "explanation": "bash -n reads the script and reports syntax errors without running any commands, so it is a safe first check.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "linux-exit-status",
+      "prompt": "By convention, what does an exit status of 0 mean?",
+      "options": ["The command failed", "The command succeeded", "The command was not found", "The command was interrupted"],
+      "answer": 1,
+      "explanation": "Exit status 0 conventionally means success; non-zero values signal different kinds of failure. Check each command's documentation for the exact meanings.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "linux-evidence-first",
+      "prompt": "A service stops working. What is the best first step?",
+      "options": [
+        "Restart everything to see if the problem disappears",
+        "Gather evidence such as process state, listening ports and logs",
+        "Make the configuration files world-writable",
+        "Reinstall the operating system"
+      ],
+      "answer": 1,
+      "explanation": "Troubleshooting reduces uncertainty. A random restart may hide symptoms and destroy useful evidence; start from what you can observe, isolate one layer and change one thing at a time.",
+      "reference": "Chapter 11"
+    }
+  ]
+}

@@ -8,11 +8,13 @@ const learn = [
   { label: "Books", href: "/books/" },
   { label: "Learning Paths", href: "/learning-paths/" },
   { label: "Free Resources", href: "/free-resources/" },
+  { label: "Assessments", href: "/assessments/" },
   { label: "Search", href: "/search/" },
 ];
 const company = [
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
+  { label: "Verify a certificate", href: "/verify/" },
 ];
 
 export function SiteFooter() {

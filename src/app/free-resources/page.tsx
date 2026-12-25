@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, CheckSquare, Download, Lock, Map } from "lucide-react";
+import { ArrowRight, Award, BookOpen, CheckSquare, Download, Lock, Map } from "lucide-react";
 import { catalogue } from "@/services/catalogue";
 import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
@@ -41,6 +41,13 @@ export default async function FreeResourcesPage() {
                 cta="View book and download"
               />
             ))}
+            <ResourceItem
+              icon={Award}
+              title="Assessments and certificates"
+              body="Free 25-question assessments with unlimited retakes. Pass to download a free Certificate of Achievement (not an industry-accredited certification)."
+              href="/assessments/"
+              cta="Take an assessment"
+            />
           </ul>
         </Section>
       )}

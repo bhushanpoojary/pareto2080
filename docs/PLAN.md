@@ -74,6 +74,23 @@ Principles: domain is framework-free (SRP / DIP); pages depend on `CatalogueRepo
 
 ### Open items for the author
 - [x] Free Linux PDF download published from `public/downloads/` (guard updated)
+
+### Assessments and certificates
+- [x] Architecture decision: Next.js server mode + Azure Table Storage (confirmed with the author)
+- [x] Question bank in `content/assessments/` (JSON, schema-validated), reusable for any book or path
+- [x] 25 Linux questions: four options, one correct, explanations
+- [x] Server-side question and option shuffling, 30-minute server deadline, 80% pass mark (20/25)
+- [x] Server-side scoring; answers never sent before submission (tested)
+- [x] Question navigation, progress indicator, countdown, resume after refresh, free unlimited retakes
+- [x] Results: score, incorrect answers and explanations
+- [x] Certificate eligibility checked on the server; one certificate per attempt (race-tested)
+- [x] PDF certificate with logo, founder name, score, date, unique ID and QR code (QR decoded and verified)
+- [x] Public verification page and certificate lookup
+- [x] Azure Table Storage adapter, tested end to end against the Azurite emulator
+- [x] Unit tests: selection, scoring boundary (19 vs 20), lateness, idempotency, concurrency, no answer leakage, PDF
+- [x] Accessibility: radio groups, focus management, timer announcements, keyboard operable
+- [ ] Production: create the Azure Storage account and set `AZURE_STORAGE_CONNECTION_STRING`
+- [ ] Add more Linux questions (the bank has exactly 25), plus privacy notice before launch
 - [ ] Choose and approve a free sample chapter (not needed while the whole Linux book is free)
 - [ ] Finish the final companion ShellCheck rerun (20/20), then set the Linux status to "available" in `src/data/books.ts`
 - [ ] Deploy `out/` to the pareto2080.com host

@@ -2,7 +2,7 @@
 
 **Learn what matters.** The website for [pareto2080.com](https://pareto2080.com), an educational publishing platform built on the Pareto principle: focused technology books, practical labs, checklists and prerequisite-aware learning paths.
 
-Phase 1 is a fully static site (Next.js App Router, TypeScript, Tailwind CSS). There is no database, authentication, payment gateway or backend.
+The site is a Next.js App Router application (TypeScript, Tailwind CSS). Catalogue pages are prerendered at build time; the **free assessments and certificates** are the one server-backed feature, so the site now runs as a Node server (`next start` / standalone build). There are no payments or user accounts.
 
 > The 80/20 principle is used as a learning *philosophy* (teach the highest-value ideas first), not as a guaranteed learning outcome.
 
@@ -12,46 +12,71 @@ Requirements: Node.js 20.9 or newer.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev        # http://localhost:3000 (assessments use in-memory storage in development only)
 ```
 
 | Script | Purpose |
 | --- | --- |
 | `npm run dev` | Development server |
-| `npm test` | Unit tests (Vitest): prerequisite resolution, cycle detection, search |
+| `npm test` | Unit tests (Vitest): prerequisites, search, assessment scoring, certificate issuing and PDF |
 | `npm run typecheck` | TypeScript strict check |
 | `npm run lint` | ESLint (Next.js core-web-vitals) |
-| `npm run build` | Runs the public-assets guard, builds and statically exports to `out/`, then checks every internal link |
+| `npm run build` | Public-assets guard, production build, then a check of every internal link |
 | `npm run verify` | typecheck + lint + tests + build |
-| `npm start` | Serves `out/` locally (`npx serve`) |
+| `npm start` | Runs the production server (needs the environment variables below) |
+| `npm run storage:local` | Starts the Azurite Table Storage emulator for local testing |
 
-## Deployment (static)
+If `npm run dev` is running it locks `.next`; build elsewhere with `NEXT_DIST_DIR=.next-verify npm run build`.
 
-`npm run build` produces a self-contained site in `out/`. Upload that folder to any static host:
+## Environment variables
 
-- **Azure Static Web Apps / Storage static website**, **Netlify**, **Cloudflare Pages**, **GitHub Pages**, **Vercel (static)**, or any web server or CDN.
-- Serve with the domain `https://pareto2080.com`. Canonical URLs, the sitemap and Open Graph tags already use that origin (see `src/data/site.ts`).
-- Pages are exported as `folder/index.html` (`trailingSlash: true`), which works on every static host without rewrite rules.
-- If your host supports it, serve `out/404.html` for unknown URLs.
+| Variable | Purpose |
+| --- | --- |
+| `AZURE_STORAGE_CONNECTION_STRING` | **Required in production.** Azure Table Storage account for assessment attempts and certificates. Without it the production server refuses to store results (it never silently falls back to memory). Locally, `UseDevelopmentStorage=true` uses Azurite. |
+| `SITE_URL` | Public origin used in certificate QR codes. Defaults to `https://pareto2080.com`. |
+
+See `.env.example`. Never commit real connection strings.
+
+## Deployment
+
+The app needs Node hosting (Azure App Service, Azure Container Apps, or any Node host):
+
+```bash
+npm ci
+npm run build
+npm start                      # or run .next/standalone/server.js (copy .next/static and public alongside it)
+```
+
+1. Create an Azure Storage account (Standard LRS is enough; Table Storage costs very little at this scale) and set `AZURE_STORAGE_CONNECTION_STRING` and `SITE_URL` on the host. The tables `pareto2080attempts` and `pareto2080certificates` are created automatically on first use.
+2. Point `pareto2080.com` at the host and enable HTTPS. Security headers are set in `next.config.mjs`.
+3. Enable backup / soft delete on the storage account: the certificate table is the source of truth for verification.
 
 ## Project structure
 
 ```
 src/
   app/                    Routes (thin composition), metadata, sitemap.ts, robots.ts
+    api/                  Assessment and certificate route handlers (server only)
+    assessments/ verify/  Assessment pages and the public certificate verification page
   components/
     ui/                   Button, Badge, Container, Section, Breadcrumbs
     layout/               SiteHeader, SiteFooter, Logo
     books/                BookCover, BookCard, BookBrowser, AvailabilityBadge, PurchasePanel
     learning/             PathPlanner, Checklist, PathChain, ParetoDiagram
     search/               TechSearchBox (accessible combobox), SearchExperience
+    assessment/           AssessmentRunner, TakingView, QuestionCard, QuestionNavigator, ResultsView, ReviewList, CertificatePanel
   domain/                 Pure TypeScript, no React or Next.js
     types.ts              Technology, Book, FreeResource, Checklist, Availability …
     prerequisites/        PrerequisiteGraph (validation), planner (ordering, known-skill handling)
     search/               engine (ranking), catalogue (technologies + books + resources)
+    assessment/           definition schema, selection (shuffle), scoring, certificate ids, API types
+  server/                 Server-only code (never bundled to the browser)
+    assessment/           AssessmentService (all rules), repositories (Azure Table, in-memory)
+    certificate/          PDF rendering (pdf-lib + QR code)
   data/                   Typed catalogue: technologies, books, checklists, resources, site, commerce
   services/catalogue.ts   CatalogueRepository interface + static implementation
-  lib/                    SEO helpers, availability labels, localStorage hook
+  lib/                    SEO helpers, availability labels, localStorage hook, assessment API client
+content/assessments/      Question banks as JSON (one file per assessment) + registry
 scripts/                  check-public-assets.mjs, check-links.mjs
 tests/                    Vitest unit tests
 docs/PLAN.md              Build plan with progress checkboxes
@@ -59,10 +84,11 @@ docs/PLAN.md              Build plan with progress checkboxes
 
 ### Architecture notes
 
+- **Server-only business rules.** Scoring, deadlines and certificate eligibility live in `src/server/assessment` and are unit-tested without a network or database through injectable clock, randomness and repository.
 - **Separation of concerns.** `domain/` has no framework imports. Pages read data through `CatalogueRepository`, never directly from `data/`, so a future ASP.NET Core API is added by writing a second implementation (`HttpCatalogueRepository`) and changing one export. The interface is already asynchronous.
 - **Open/closed.** Adding a technology or book means adding data only.
-- **Client components only where needed:** search, the path planner, checklists, the books filter and the mobile menu. Everything else is server-rendered at build time.
-- **Browser-only learner state.** "I already understand X" and checklist progress are saved to `localStorage`. Nothing is sent anywhere.
+- **Client components only where needed:** search, the path planner, checklists, the books filter, the mobile menu and the assessment runner. Everything else is server-rendered.
+- **Browser-only learner state.** "I already understand X" and checklist progress are saved to `localStorage`. An in-progress assessment keeps the learner's selected options there so a refresh does not lose them; it contains no answer key.
 
 ## The prerequisite system
 
@@ -90,6 +116,32 @@ Because the catalogue repository builds the graph during `next build`, an invali
 
 `tests/prerequisites.test.ts` includes a Java / Spring Boot / Azure / system-design graph to demonstrate that no code changes are needed.
 
+## Assessments and certificates
+
+**Learner flow.** `/assessments/` → pick a book → 25 random multiple-choice questions (four options, one correct, order shuffled) → 30-minute countdown → submit → score, missed questions and explanations → free, unlimited retakes. 80% (20/25) within the time limit unlocks a free PDF Certificate of Achievement showing the learner's name, book title, score, completion date, unique ID, the Pareto2080 logo, the founder's name and a QR code to `/verify/<id>/`. Certificates are described as free certificates of achievement and are **not** industry-accredited.
+
+**Everything that matters is enforced on the server** (`src/server/assessment/service.ts`):
+
+- Questions and option order are chosen on the server per attempt and stored with it. The API returns only prompts and options; the answer key and explanations are not sent until the attempt is submitted (tests assert this).
+- The 30-minute deadline uses the server clock plus a 60-second network grace. Late attempts are scored and reviewable but **not eligible** for a certificate.
+- Submission is idempotent and race-safe (Azure Table ETags): the first submission wins and repeating it cannot change the score.
+- A certificate is issued only for a stored, passed, in-time attempt, at most once per attempt (concurrent requests all receive the same certificate). IDs carry 60 bits of randomness, so they cannot be guessed.
+- The public verification page shows only name, book, score, date and status; answers and attempt data are never published. Learners confirm this before a certificate is created.
+- Hardening: strict input validation (zod, learner-name allow-list), small request bodies, per-IP rate limits (per server instance), `Cache-Control: no-store` on API responses, security headers, and `server-only` guards so question banks cannot reach client bundles.
+
+**Storage.** `AssessmentRepository` (`src/server/assessment/records.ts`) is a port with an Azure Table Storage adapter for production and an in-memory adapter for tests and development. The Phase 2 ASP.NET Core API would be another adapter. Tables: `pareto2080attempts` and `pareto2080certificates`.
+
+**Privacy.** The only personal data stored is the name a learner chooses to print, plus score and date. No account, email or IP address is stored. Add a short privacy notice before launch and a process for removal requests (revoke or delete the certificate record).
+
+### Adding an assessment for another book or path
+
+1. Copy `content/assessments/linux.json` (for example to `docker.json`). Set `id`, `slug`, `certificateCode` (short and uppercase, used in certificate IDs) and `subject`: `{ "type": "book", "ref": "<book slug>" }` or `{ "type": "path", "ref": "<technology id>" }`.
+2. Write at least 25 questions; a bigger bank makes retakes more varied because each attempt samples 25. Each question has four `options`, an `answer` (index 0-3) and an `explanation`. Spread correct answers across positions.
+3. Register the file in `content/assessments/index.ts`.
+4. Run `npm test && npm run build`. The schema rejects too few questions, duplicate ids/prompts/options, bad answer indexes and unknown subjects. Pages, sitemap entries, the book-page callout and the assessments index appear automatically. Bump `version` whenever questions change.
+
+The Linux bank has exactly 25 questions today, so each attempt shows the same questions in a different order. Adding questions to `linux.json` makes each attempt a different sample.
+
 ## Freemium and premium content
 
 - Free: learning roadmaps, topic checklists, and the **Linux release-candidate PDF** (`public/downloads/linux-the-essential-20-free.pdf`, wired through `freeDownload` in `src/data/books.ts`).
@@ -97,7 +149,7 @@ Because the catalogue repository builds the graph during `next build`, an invali
 - `npm run check:assets` (run automatically before every build) fails if `public/` contains `.zip`, `.docx`, `.epub`, `.sh` and similar files, or any PDF other than `public/samples/<name>-sample.pdf` or `public/downloads/<name>-free.pdf`.
 - **Adding a free sample chapter:** put the excerpt at `public/samples/<name>-sample.pdf` and set `sampleChapter: { title, pages, href }` on the book. Only publish files the author has explicitly approved.
 - **Making a free book premium later:** a published PDF cannot be taken back (copies, caches, search engines). So treat today's file as the *free release-candidate edition*. When the premium edition is ready: remove `freeDownload` and delete the file, publish the premium edition as a new file in private storage (Phase 2), and never reuse the free file's URL for it.
-- **Azure Blob Storage:** not needed for a free file; the static host serves it from its CDN at no extra cost. Blob Storage becomes the right home for premium files (private container, short-lived SAS links after a verified purchase). `freeDownload.href` accepts an absolute URL, so the free file can be moved to a public blob container without code changes.
+- **Azure Blob Storage:** not needed for a free file; the web host serves it at no extra cost. Blob Storage becomes the right home for premium files (private container, short-lived SAS links after a verified purchase). `freeDownload.href` accepts an absolute URL, so the free file can be moved to a public blob container without code changes.
 - Payments are not implemented. `PurchasePanel` renders a disabled premium purchase button and a real "Ask for release news" email link. `src/data/commerce.ts` holds the future switch.
 
 ## Content honesty
@@ -116,7 +168,7 @@ Per-page title, description, canonical URL, Open Graph and Twitter metadata; JSO
 
 ## Phase 2 roadmap
 
-1. **ASP.NET Core Web API.** Read-only catalogue endpoints (`/api/technologies`, `/api/books`, `/api/resources`), backed by SQL Server or PostgreSQL. Implement `HttpCatalogueRepository` against the existing `CatalogueRepository` interface and keep the static implementation for build-time fallback. Share the prerequisite graph rules (cycle validation) on the server too.
+1. **ASP.NET Core Web API.** Catalogue endpoints (`/api/technologies`, `/api/books`, `/api/resources`) and, if desired, the assessment and certificate endpoints, backed by SQL Server or PostgreSQL. Implement `HttpCatalogueRepository` and another `AssessmentRepository` adapter behind the existing interfaces. Share the prerequisite-cycle rules on the server too.
 2. **Authentication.** ASP.NET Core Identity or an external provider (Microsoft Entra External ID, Auth0): email sign-in, cookie-based sessions, optional sync of "known technologies" and checklist progress to the learner's account.
 3. **Payments.** Stripe (or Razorpay/PayPal for the target markets): products for each book and bundle, hosted checkout, signed webhooks that create purchase records. Never trust the client for entitlement; handle tax and refunds.
 4. **Secured PDF delivery.** Store premium PDFs and companion ZIPs in private object storage (Azure Blob Storage with no public access). The API verifies the signed-in user's purchase server-side, then issues short-lived SAS/pre-signed URLs, with audit logging, download limits and optional per-buyer watermarking. Enable `commerce.purchasesEnabled` and replace the disabled button with a checkout link.

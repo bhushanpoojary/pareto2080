@@ -13,6 +13,8 @@ import { BookCover } from "@/components/books/BookCover";
 import { AvailabilityBadge } from "@/components/books/AvailabilityBadge";
 import { PurchasePanel } from "@/components/books/PurchasePanel";
 import { PathChain } from "@/components/learning/PathChain";
+import { AssessmentCallout } from "@/components/assessment/AssessmentCallout";
+import { findAssessmentFor } from "@/server/assessment/catalog";
 
 export const dynamicParams = false;
 
@@ -38,7 +40,11 @@ export default async function BookPage({ params }: Props) {
   const book = await catalogue.getBookBySlug(slug);
   if (!book) notFound();
 
-  const [graph, allBooks] = await Promise.all([catalogue.getGraph(), catalogue.listBooks()]);
+  const [graph, allBooks, assessment] = await Promise.all([
+    catalogue.getGraph(),
+    catalogue.listBooks(),
+    findAssessmentFor("book", book.slug),
+  ]);
   const prerequisites = resolvePrerequisites(graph, book.technologyId);
   const unlocks = graph.directDependents(book.technologyId);
   const summary = toBookSummary(book);
@@ -242,8 +248,9 @@ export default async function BookPage({ params }: Props) {
           )}
         </div>
 
-        <aside className="lg:sticky lg:top-24 lg:self-start" aria-label="Purchase and sample">
+        <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start" aria-label="Download, purchase and assessment">
           <PurchasePanel book={book} />
+          {assessment && <AssessmentCallout info={assessment} />}
         </aside>
       </Container>
 
