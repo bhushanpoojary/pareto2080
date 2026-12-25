@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BookMarked, Compass, GitBranch, ListChecks, Target, Users } from "lucide-react";
+import { ArrowRight, BookMarked, Compass, Download, GitBranch, ListChecks, Target, Users } from "lucide-react";
 import { catalogue, toBookSummary } from "@/services/catalogue";
 import { resolvePrerequisites } from "@/domain/prerequisites";
 import { site } from "@/data/site";
@@ -47,6 +47,7 @@ export default async function HomePage() {
   ]);
 
   const summaries = books.map(toBookSummary);
+  const freeBook = books.find((b) => b.freeDownload);
   const [flagship, ...upcoming] = summaries;
   const techName = new Map(technologies.map((t) => [t.id, t.name]));
   const journey = [...resolvePrerequisites(graph, "openshift"), graph.get("openshift")];
@@ -191,15 +192,18 @@ export default async function HomePage() {
       <Section labelledBy="free-heading">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading eyebrow="Free to use" title="Free learning resources" id="free-heading">
-            Roadmaps and topic checklists are free, with no account needed. Premium books and course bundles will follow later.
+            Free books, roadmaps and topic checklists need no account. Premium editions and course bundles may follow later.
           </SectionHeading>
           <Link href="/free-resources/" className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:underline">
             All free resources <ArrowRight aria-hidden className="h-4 w-4" />
           </Link>
         </div>
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
+          {freeBook?.freeDownload && (
+            <ResourceCard icon={Download} title={`${freeBook.title} — free PDF`} body={freeBook.freeDownload.note} href={`/books/${freeBook.slug}/`} cta="Get the book" />
+          )}
           <ResourceCard icon={Compass} title="Learning roadmaps" body="See the ordered route to Docker, Kubernetes or OpenShift and tick what you already know." href="/learning-paths/" cta="Browse roadmaps" />
-          {featuredResources.map((r) => (
+          {featuredResources.slice(0, 1).map((r) => (
             <ResourceCard key={r.id} icon={ListChecks} title={r.title} body={r.summary} href={r.href} cta="Open checklist" />
           ))}
         </ul>

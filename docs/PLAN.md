@@ -73,6 +73,7 @@ Principles: domain is framework-free (SRP / DIP); pages depend on `CatalogueRepo
 - [x] Phase 2 roadmap (ASP.NET Core, payments, auth, secured PDF delivery)
 
 ### Open items for the author
-- [ ] Choose and approve a free sample chapter (none supplied, so nothing is published)
+- [x] Free Linux PDF download published from `public/downloads/` (guard updated)
+- [ ] Choose and approve a free sample chapter (not needed while the whole Linux book is free)
 - [ ] Finish the final companion ShellCheck rerun (20/20), then set the Linux status to "available" in `src/data/books.ts`
 - [ ] Deploy `out/` to the pareto2080.com host

@@ -9,6 +9,12 @@ export interface AvailabilityInfo {
 }
 
 export const availability: Record<Availability, AvailabilityInfo> = {
+  "free-release-candidate": {
+    label: "Free download · release candidate",
+    description:
+      "The author has approved this book. It is offered as a free PDF release candidate while final companion-file checks are completed.",
+    tone: "success",
+  },
   "approved-pending-checks": {
     label: "Author-approved · final checks pending",
     description:

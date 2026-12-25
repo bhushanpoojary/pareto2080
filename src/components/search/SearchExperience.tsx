@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { BookOpen, CheckSquare, Map, SearchX } from "lucide-react";
+import { BookOpen, CheckSquare, Download, Map, SearchX } from "lucide-react";
 import type { CatalogueSnapshot } from "@/domain/search/catalogue";
 import { searchCatalogue } from "@/domain/search/catalogue";
 import { Container } from "@/components/ui/Container";
@@ -12,7 +12,7 @@ import { PathPlanner } from "@/components/learning/PathPlanner";
 import { TechSearchBox } from "./TechSearchBox";
 import { cn } from "@/lib/cn";
 
-const kindIcon = { roadmap: Map, checklist: CheckSquare, "sample-chapter": BookOpen } as const;
+const kindIcon = { roadmap: Map, checklist: CheckSquare, "sample-chapter": BookOpen, "book-download": Download } as const;
 
 export function SearchExperience({ snapshot }: { snapshot: CatalogueSnapshot }) {
   const params = useSearchParams();

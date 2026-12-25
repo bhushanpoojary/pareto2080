@@ -11,7 +11,7 @@ export const books: readonly Book[] = [
     subtitle: "The Essential 20%",
     seriesNumber: 1,
     author: AUTHOR,
-    status: "approved-pending-checks",
+    status: "free-release-candidate",
     cover: {
       blurb: "Practical Linux skills for developers, DevOps engineers and curious beginners.",
       terminal: [
@@ -65,8 +65,15 @@ export const books: readonly Book[] = [
       { number: 12, title: "Final project and assessment", highlight: "Build a small operational evidence pack for a fictional payments application." },
     ],
     pages: 91,
+    freeDownload: {
+      href: "/downloads/linux-the-essential-20-free.pdf",
+      label: "Download the free PDF",
+      format: "PDF",
+      sizeLabel: "1.2 MB",
+      note: "The complete 91-page book, free for personal learning. The separate companion labs archive is not part of this download.",
+    },
     publicationNotes: [
-      "Author approval: 25 December 2026. The book has not been publicly released yet.",
+      "Author approval: 25 December 2026. The book is offered as a free release-candidate PDF while final checks are completed.",
       "All 70 Bash blocks and 6 embedded scripts passed syntax checks, and all 12 labs (11 core labs and the capstone) passed on Debian 13 and Ubuntu 24.04.5 LTS.",
       "The final rerun of the companion ShellCheck checks is pending, and an independent external review has not been recorded.",
       "WSL installation, remote SSH and full systemd behaviour remain unverified.",

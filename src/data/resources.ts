@@ -1,4 +1,5 @@
 import type { FreeResource } from "@/domain/types";
+import { books } from "./books";
 import { checklists } from "./checklists";
 import { technologies } from "./technologies";
 
@@ -15,6 +16,18 @@ const roadmaps: FreeResource[] = technologies.map((tech) => ({
   keywords: ["roadmap", "learning path", "prerequisites", tech.name],
 }));
 
+const bookDownloads: FreeResource[] = books
+  .filter((b) => b.freeDownload)
+  .map((b) => ({
+    id: `download-${b.id}`,
+    kind: "book-download",
+    title: `${b.title}: ${b.subtitle} (free PDF)`,
+    summary: b.freeDownload!.note,
+    href: `/books/${b.slug}/`,
+    technologyIds: [b.technologyId],
+    keywords: ["free", "download", "pdf", "book", b.title],
+  }));
+
 const checklistResources: FreeResource[] = checklists.map((c) => ({
   id: `checklist-${c.id}`,
   kind: "checklist",
@@ -26,4 +39,4 @@ const checklistResources: FreeResource[] = checklists.map((c) => ({
 }));
 
 /** Free, publicly accessible resources. Sample chapters are added here only once the author supplies one. */
-export const resources: readonly FreeResource[] = [...roadmaps, ...checklistResources];
+export const resources: readonly FreeResource[] = [...bookDownloads, ...roadmaps, ...checklistResources];

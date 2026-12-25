@@ -23,6 +23,7 @@ export interface Technology {
 }
 
 export type Availability =
+  | "free-release-candidate"
   | "approved-pending-checks"
   | "coming-soon"
   | "planned"
@@ -39,6 +40,16 @@ export interface SampleChapter {
   pages?: string;
   /** Public URL of a free sample. Only ever point at a deliberately published sample. */
   href: string;
+}
+
+export interface FreeDownload {
+  /** Site path or absolute URL (for example a public Azure Blob container). */
+  href: string;
+  label: string;
+  format: string;
+  sizeLabel: string;
+  /** Plain-language description of what is and is not included. */
+  note: string;
 }
 
 export interface BookFact {
@@ -77,6 +88,8 @@ export interface Book {
   /** Honest publication/testing status shown on the detail page. */
   publicationNotes?: readonly string[];
   sampleChapter?: SampleChapter;
+  /** A deliberately free edition of the whole book. Remove it when the book becomes premium. */
+  freeDownload?: FreeDownload;
   keywords: readonly string[];
 }
 
@@ -96,7 +109,7 @@ export type BookSummary = Pick<
   | "keywords"
 >;
 
-export type ResourceKind = "roadmap" | "checklist" | "sample-chapter";
+export type ResourceKind = "roadmap" | "checklist" | "sample-chapter" | "book-download";
 
 export interface FreeResource {
   id: string;

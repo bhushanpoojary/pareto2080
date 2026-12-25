@@ -1,13 +1,15 @@
-// Fails the build if anything that looks like a premium book or companion file is placed in
-// `public/`, because everything in `public/` is downloadable by anyone after a static export.
-// Deliberate free samples must live in `public/samples/` and be named `*-sample.pdf`.
+// Premium books and companion files must never be served from public/. Deliberate free files are allowed in
+// exactly two places: public/samples/<name>-sample.pdf (excerpts) and public/downloads/<name>-free.pdf (whole free books).
 import { readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const publicDir = fileURLToPath(new URL("../public", import.meta.url));
 const blockedExtensions = new Set([".zip", ".docx", ".doc", ".epub", ".mobi", ".7z", ".rar", ".tar", ".gz", ".sh"]);
-const sampleDir = "samples";
+const allowedPdfs = [
+  { dir: "samples", suffix: "-sample.pdf" },
+  { dir: "downloads", suffix: "-free.pdf" },
+];
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -24,8 +26,10 @@ for (const file of walk(publicDir)) {
 
   if (blockedExtensions.has(ext)) {
     problems.push(`${rel}: ${ext} files must not be publicly served (premium/companion content).`);
-  } else if (ext === ".pdf" && !(lower.startsWith(`${sampleDir}/`) && lower.endsWith("-sample.pdf"))) {
-    problems.push(`${rel}: PDFs are only allowed as deliberate free samples at public/${sampleDir}/<name>-sample.pdf.`);
+  } else if (ext === ".pdf" && !allowedPdfs.some((a) => lower.startsWith(`${a.dir}/`) && lower.endsWith(a.suffix))) {
+    problems.push(
+      `${rel}: PDFs are only allowed as deliberate free files: public/samples/<name>-sample.pdf or public/downloads/<name>-free.pdf.`,
+    );
   }
 }
 

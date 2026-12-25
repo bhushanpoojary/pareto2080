@@ -55,6 +55,7 @@ export default async function BookPage({ params }: Props) {
     description: book.summary,
     url: absoluteUrl(`/books/${book.slug}/`),
     ...(book.pages ? { numberOfPages: book.pages } : {}),
+    ...(book.freeDownload ? { isAccessibleForFree: true } : {}),
   };
 
   return (

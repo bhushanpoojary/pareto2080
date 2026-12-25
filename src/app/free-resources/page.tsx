@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, CheckSquare, Lock, Map } from "lucide-react";
+import { ArrowRight, BookOpen, CheckSquare, Download, Lock, Map } from "lucide-react";
 import { catalogue } from "@/services/catalogue";
 import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
@@ -17,14 +17,35 @@ export default async function FreeResourcesPage() {
   const roadmaps = resources.filter((r) => r.kind === "roadmap");
   const checklists = resources.filter((r) => r.kind === "checklist");
   const samples = books.filter((b) => b.sampleChapter);
+  const freeBooks = books.filter((b) => b.freeDownload);
 
   return (
     <>
       <PageHeader eyebrow="Free to use" title="Free Resources">
-        Learning roadmaps, topic checklists and selected sample chapters are free to use, with no account or payment.
+        Free books, learning roadmaps and topic checklists, with no account or payment.
       </PageHeader>
 
-      <Section labelledBy="checklists-heading">
+      {freeBooks.length > 0 && (
+        <Section labelledBy="free-books-heading">
+          <SectionHeading title="Free books" id="free-books-heading">
+            Complete books you can download and read now.
+          </SectionHeading>
+          <ul className="mt-8 grid gap-5 md:grid-cols-2">
+            {freeBooks.map((b) => (
+              <ResourceItem
+                key={b.id}
+                icon={Download}
+                title={`${b.title}: ${b.subtitle}`}
+                body={b.freeDownload!.note}
+                href={`/books/${b.slug}/`}
+                cta="View book and download"
+              />
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      <Section labelledBy="checklists-heading" tone={freeBooks.length > 0 ? "surface" : "white"}>
         <SectionHeading title="Topic checklists" id="checklists-heading">
           Self-assessments you can tick off, print and revisit. Progress is stored only in your browser.
         </SectionHeading>
@@ -35,7 +56,7 @@ export default async function FreeResourcesPage() {
         </ul>
       </Section>
 
-      <Section tone="surface" labelledBy="roadmaps-heading">
+      <Section labelledBy="roadmaps-heading">
         <SectionHeading title="Learning roadmaps" id="roadmaps-heading">
           Prerequisite-ordered routes with an option to mark what you already know.
         </SectionHeading>
@@ -46,11 +67,11 @@ export default async function FreeResourcesPage() {
         </ul>
       </Section>
 
-      <Section labelledBy="samples-heading">
-        <SectionHeading title="Sample chapters" id="samples-heading">
-          Selected chapters will be free to read so you can judge a book before buying it.
-        </SectionHeading>
-        {samples.length > 0 ? (
+      {samples.length > 0 && (
+        <Section tone="surface" labelledBy="samples-heading">
+          <SectionHeading title="Sample chapters" id="samples-heading">
+            Selected chapters are free to read so you can judge a book before buying it.
+          </SectionHeading>
           <ul className="mt-8 grid gap-5 md:grid-cols-2">
             {samples.map((b) => (
               <ResourceItem
@@ -63,12 +84,8 @@ export default async function FreeResourcesPage() {
               />
             ))}
           </ul>
-        ) : (
-          <p className="mt-8 max-w-prose rounded-xl border border-line bg-surface p-6 text-ink-muted">
-            No sample chapter has been published yet. The author will choose the first one, and it will appear here and on the book’s page.
-          </p>
-        )}
-      </Section>
+        </Section>
+      )}
 
       <Container className="pb-20">
         <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
@@ -77,7 +94,7 @@ export default async function FreeResourcesPage() {
             <div>
               <h2 className="text-xl font-bold">About premium content</h2>
               <p className="mt-2 max-w-prose leading-relaxed text-ink-muted">
-                Complete books and companion files will be premium, with course bundles possible later. They are not on sale yet. When they are, downloads will be delivered securely after purchase, not as public links.
+                Future premium editions, companion files and course bundles are not on sale yet. When they are, premium downloads will be delivered securely after purchase, not as public links. Free downloads stay free for the people who already have them.
               </p>
             </div>
           </div>
