@@ -11,9 +11,11 @@ export function BookCover({ book, className, priority }: { book: BookSummary; cl
   const { cover } = book;
   const titleSize = Math.min(13.5, 66 / (book.title.length * 0.74));
   const footnote =
-    book.status === "free-release-candidate" || book.status === "approved-pending-checks"
-      ? "First digital edition · release candidate"
-      : "Planned title";
+    book.status === "available"
+      ? "First digital edition"
+      : book.status === "free-release-candidate" || book.status === "approved-pending-checks"
+        ? "First digital edition · release candidate"
+        : "Planned title";
 
   return (
     <div

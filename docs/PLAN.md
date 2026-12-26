@@ -107,7 +107,7 @@ Principles: domain is framework-free (SRP / DIP); pages depend on `CatalogueRepo
 - [x] Site text updated to say the final checks passed
 - [ ] Independent external technical/editorial review (recommended, not recorded)
 - [x] Update page 2 of the book PDF (done 26 Dec 2026: only page 2 changed; 91 pages, 26 links and TOC intact), then replace `public/downloads/linux-the-essential-20-free.pdf`. Updated DOCX and PDF are in `Pareto2080\Final\updated-2026-12-26\`; originals untouched
-- [ ] Decide the final status label ("Available" instead of "release candidate") in `src/data/books.ts`
+- [x] Decide the final status label: Linux is now "Available" in `src/data/books.ts` (free PDF)
 
 ### Needs the author (cannot be done from here)
 - [ ] Add DNS records for `pareto2080.com` at the registrar (exact values in README), then bind the domain, create free certificates and set `SITE_URL=https://pareto2080.com`

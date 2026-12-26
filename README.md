@@ -184,17 +184,17 @@ The Linux bank has 58 questions, and each attempt draws a random 25 of them, so 
 
 ## Freemium and premium content
 
-- Free: learning roadmaps, topic checklists, and the **Linux release-candidate PDF** (`public/downloads/linux-the-essential-20-free.pdf`, wired through `freeDownload` in `src/data/books.ts`).
+- Free: learning roadmaps, topic checklists, and the **free Linux PDF** (`public/downloads/linux-the-essential-20-free.pdf`, wired through `freeDownload` in `src/data/books.ts`).
 - The Linux **companion labs ZIP and the DOCX manuscript are deliberately not in `public/`.** Everything in `public/` is downloadable by anyone after a static export.
 - `npm run check:assets` (run automatically before every build) fails if `public/` contains `.zip`, `.docx`, `.epub`, `.sh` and similar files, or any PDF other than `public/samples/<name>-sample.pdf` or `public/downloads/<name>-free.pdf`.
 - **Adding a free sample chapter:** put the excerpt at `public/samples/<name>-sample.pdf` and set `sampleChapter: { title, pages, href }` on the book. Only publish files the author has explicitly approved.
-- **Making a free book premium later:** a published PDF cannot be taken back (copies, caches, search engines). So treat today's file as the *free release-candidate edition*. When the premium edition is ready: remove `freeDownload` and delete the file, publish the premium edition as a new file in private storage (Phase 2), and never reuse the free file's URL for it.
+- **Making a free book premium later:** a published PDF cannot be taken back (copies, caches, search engines). So treat today's file as the *free first edition*. When the premium edition is ready: remove `freeDownload` and delete the file, publish the premium edition as a new file in private storage (Phase 2), and never reuse the free file's URL for it.
 - **Azure Blob Storage:** not needed for a free file; the web host serves it at no extra cost. Blob Storage becomes the right home for premium files (private container, short-lived SAS links after a verified purchase). `freeDownload.href` accepts an absolute URL, so the free file can be moved to a public blob container without code changes.
 - Payments are not implemented. `PurchasePanel` renders a disabled premium purchase button and a real "Ask for release news" email link. `src/data/commerce.ts` holds the future switch.
 
 ## Content honesty
 
-The Linux book is shown as a *free release-candidate download* (the author's decision, 25 December 2026), with its test status stated plainly (final ShellCheck rerun pending). The Docker, Kubernetes and OpenShift books are *Planned*. The site contains no reviews, sales figures, testimonials, release dates or invented availability.
+The Linux book is shown as *Available* as a free PDF (the author's decision, 26 December 2026), with its test status stated plainly (final companion checks passed; no independent external review recorded). The Docker, Kubernetes and OpenShift books are *Planned*. The site contains no reviews, sales figures, testimonials, release dates or invented availability.
 
 ## Design and accessibility
 

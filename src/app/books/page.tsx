@@ -26,7 +26,7 @@ export default async function BooksPage() {
   return (
     <>
       <PageHeader eyebrow="The Pareto Learning Series" title="Books">
-        Concise, hands-on books that teach the essential ideas first. Linux is available now as a free release-candidate PDF; the books that follow are planned.
+        Concise, hands-on books that teach the essential ideas first. Linux is available now as a free PDF; the books that follow are planned.
       </PageHeader>
       <Container className="py-12">
         <BookBrowser books={books.map(toBookSummary)} prerequisitesByBook={prerequisitesByBook} />

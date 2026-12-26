@@ -11,7 +11,7 @@ export const books: readonly Book[] = [
     subtitle: "The Essential 20%",
     seriesNumber: 1,
     author: AUTHOR,
-    status: "free-release-candidate",
+    status: "available",
     cover: {
       blurb: "Practical Linux skills for developers, DevOps engineers and curious beginners.",
       terminal: [
@@ -34,7 +34,7 @@ export const books: readonly Book[] = [
       { label: "Core hands-on labs", value: "11" },
       { label: "Capstone project", value: "1" },
       { label: "Embedded Bash scripts", value: "6" },
-      { label: "Format", value: "Digital edition (release candidate)" },
+      { label: "Format", value: "Digital edition (PDF)" },
       { label: "Practice environment", value: "Ubuntu 24.04 LTS or an authorised Linux VM with Bash; RHEL alternatives are covered" },
       { label: "Rights", value: "All rights reserved; exercises may be copied and adapted privately for personal learning" },
     ],
@@ -73,7 +73,7 @@ export const books: readonly Book[] = [
       note: "The complete 91-page book, free for personal learning. The separate companion labs archive is not part of this download.",
     },
     publicationNotes: [
-      "Author approval: 25 December 2026. The book is offered as a free release-candidate PDF.",
+      "Author approval: 25 December 2026. Available as a free PDF download.",
       "All 70 Bash blocks and 6 embedded scripts passed syntax checks, and all 12 labs (11 core labs and the capstone) passed on Debian 13 and Ubuntu 24.04.5 LTS.",
       "The final run of the companion labs on 25 December 2026 passed on Ubuntu 24.04 LTS as a non-root user: 90 of 90 syntax checks, ShellCheck 0.9.0 on all 20 targets, and all 12 labs. An independent external review has not been recorded.",
       "Installing WSL, remote SSH and full systemd behaviour remain unverified.",

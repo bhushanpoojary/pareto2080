@@ -33,7 +33,7 @@ export const availability: Record<Availability, AvailabilityInfo> = {
   },
   available: {
     label: "Available",
-    description: "This book is available.",
+    description: "This book is available now as a free PDF download. The final companion-lab checks have passed; an independent external review has not been recorded.",
     tone: "success",
   },
 };
