@@ -106,7 +106,7 @@ src/
   server/                 Server-only code (never bundled to the browser)
     assessment/           AssessmentService (all rules), repositories (Azure Table, in-memory)
     certificate/          PDF rendering (pdf-lib + QR code)
-  data/                   Typed catalogue: technologies, books, checklists, resources, site, commerce
+  data/                   Typed catalogue: technologies, books, categories, checklists, resources, site, commerce
   services/catalogue.ts   CatalogueRepository interface + static implementation
   lib/                    SEO helpers, availability labels, localStorage hook, assessment API client
 content/assessments/      Question banks as JSON (one file per assessment) + registry
@@ -144,10 +144,14 @@ Because the catalogue repository builds the graph during `next build`, an invali
 ### Adding a subject (e.g. Java → Spring Boot)
 
 1. Add entries to `src/data/technologies.ts` with `prerequisites` ids (a shared prerequisite such as `linux` can be referenced by several technologies).
-2. Optionally add a book in `src/data/books.ts` (`status: "planned"` until it exists) and a checklist in `src/data/checklists.ts`.
+2. Optionally add a book in `src/data/books.ts` (`status: "planned"` until it exists) and a checklist in `src/data/checklists.ts`. Every book needs a `categoryId`.
 3. `npm test && npm run build`. Learning-path pages, the sitemap, search and the planner pick it up automatically.
 
 `tests/prerequisites.test.ts` includes a Java / Spring Boot / Azure / system-design graph to demonstrate that no code changes are needed.
+
+### Categories
+
+Books are grouped by subject area in `src/data/categories.ts` (shown at `/categories/` and `/categories/<id>/`). Categories organise books by domain; learning paths organise them by prerequisites, and a book can appear in several paths but has one category. Today there is one category, **DevOps & Cloud Native** (Linux, Docker, Kubernetes, OpenShift). Add a category in the same change as its first book: a category with no books is hidden everywhere (nav page, sitemap and static pages), so there are no empty shelves. `tests/categories.test.ts` checks that every book has a defined category.
 
 ## Assessments and certificates
 

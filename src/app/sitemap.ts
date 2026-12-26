@@ -9,16 +9,18 @@ export const dynamic = "force-static";
 const lastModified = new Date("2026-12-25");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [books, technologies, checklists, assessments] = await Promise.all([
+  const [books, technologies, checklists, assessments, categories] = await Promise.all([
     catalogue.listBooks(),
     catalogue.listTechnologies(),
     catalogue.listChecklists(),
     listAssessmentInfos(),
+    catalogue.listCategories(),
   ]);
 
   const paths = [
     "/",
     "/books/",
+    "/categories/",
     "/learning-paths/",
     "/free-resources/",
     "/about/",
@@ -27,6 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/privacy/",
     ...assessments.map((a) => `/assessments/${a.slug}/`),
     ...books.map((b) => `/books/${b.slug}/`),
+    ...categories.map((c) => `/categories/${c.id}/`),
     ...technologies.map((t) => `/learning-paths/${t.id}/`),
     ...checklists.map((c) => `/free-resources/${c.slug}/`),
   ];

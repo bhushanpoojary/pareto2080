@@ -6,6 +6,7 @@ import { Logo } from "./Logo";
 
 const learn = [
   { label: "Books", href: "/books/" },
+  { label: "Categories", href: "/categories/" },
   { label: "Learning Paths", href: "/learning-paths/" },
   { label: "Free Resources", href: "/free-resources/" },
   { label: "Assessments", href: "/assessments/" },

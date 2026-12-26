@@ -9,9 +9,11 @@ import { BookCard } from "./BookCard";
 export function BookBrowser({
   books,
   prerequisitesByBook,
+  categoryNames,
 }: {
   books: readonly BookSummary[];
   prerequisitesByBook: Readonly<Record<string, readonly string[]>>;
+  categoryNames?: Readonly<Record<string, string>>;
 }) {
   const [query, setQuery] = useState("");
   const inputId = useId();
@@ -48,7 +50,12 @@ export function BookBrowser({
       {visible.length > 0 ? (
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {visible.map((book) => (
-            <BookCard key={book.id} book={book} prerequisiteNames={prerequisitesByBook[book.id]} />
+            <BookCard
+              key={book.id}
+              book={book}
+              prerequisiteNames={prerequisitesByBook[book.id]}
+              categoryName={categoryNames?.[book.categoryId]}
+            />
           ))}
         </div>
       ) : (

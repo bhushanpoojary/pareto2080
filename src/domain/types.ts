@@ -29,6 +29,25 @@ export type Availability =
   | "planned"
   | "available";
 
+export type CategoryId = string;
+
+/**
+ * A subject area that groups books (for example "DevOps & Cloud Native"). Categories organise the
+ * catalogue by domain; learning paths organise it by prerequisites. A category with no books is never shown.
+ */
+export interface Category {
+  /** Also used as the URL slug: /categories/<id>/. */
+  id: CategoryId;
+  name: string;
+  /** One sentence for cards and meta descriptions. */
+  summary: string;
+  description: readonly string[];
+  /** Plain-language level range shown beside the book count, e.g. "Beginner to advanced". */
+  levelLabel?: string;
+  /** The technology at the end of the category's main learning path, if it has one. */
+  pathTargetId?: TechnologyId;
+}
+
 export interface BookChapter {
   number: number;
   title: string;
@@ -66,6 +85,7 @@ export interface Book {
   id: string;
   slug: string;
   technologyId: TechnologyId;
+  categoryId: CategoryId;
   /** Short title shown on the cover, e.g. "Linux". */
   title: string;
   subtitle: string;
@@ -99,6 +119,7 @@ export type BookSummary = Pick<
   | "id"
   | "slug"
   | "technologyId"
+  | "categoryId"
   | "title"
   | "subtitle"
   | "seriesNumber"

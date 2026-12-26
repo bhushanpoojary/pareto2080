@@ -1,6 +1,8 @@
-import type { Book, BookSummary, Checklist, FreeResource, Technology } from "@/domain/types";
+import type { Book, BookSummary, Category, Checklist, FreeResource, Technology } from "@/domain/types";
 import { PrerequisiteGraph } from "@/domain/prerequisites";
+import { activeCategories } from "@/domain/categories";
 import { books } from "@/data/books";
+import { categories } from "@/data/categories";
 import { checklists } from "@/data/checklists";
 import { resources } from "@/data/resources";
 import { technologies } from "@/data/technologies";
@@ -17,14 +19,17 @@ export interface CatalogueRepository {
   listBooks(): Promise<readonly Book[]>;
   getBookBySlug(slug: string): Promise<Book | undefined>;
   getBookForTechnology(technologyId: string): Promise<Book | undefined>;
+  /** Only categories that contain at least one book. */
+  listCategories(): Promise<readonly Category[]>;
+  getCategoryBySlug(slug: string): Promise<Category | undefined>;
   listResources(): Promise<readonly FreeResource[]>;
   listChecklists(): Promise<readonly Checklist[]>;
   getChecklistBySlug(slug: string): Promise<Checklist | undefined>;
 }
 
 export function toBookSummary(book: Book): BookSummary {
-  const { id, slug, technologyId, title, subtitle, seriesNumber, author, status, cover, summary, keywords } = book;
-  return { id, slug, technologyId, title, subtitle, seriesNumber, author, status, cover, summary, keywords };
+  const { id, slug, technologyId, categoryId, title, subtitle, seriesNumber, author, status, cover, summary, keywords } = book;
+  return { id, slug, technologyId, categoryId, title, subtitle, seriesNumber, author, status, cover, summary, keywords };
 }
 
 export class StaticCatalogueRepository implements CatalogueRepository {
@@ -47,6 +52,12 @@ export class StaticCatalogueRepository implements CatalogueRepository {
   }
   async getBookForTechnology(technologyId: string) {
     return books.find((b) => b.technologyId === technologyId);
+  }
+  async listCategories() {
+    return activeCategories(categories, books);
+  }
+  async getCategoryBySlug(slug: string) {
+    return activeCategories(categories, books).find((c) => c.id === slug);
   }
   async listResources() {
     return resources;

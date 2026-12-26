@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { catalogue, toBookSummary } from "@/services/catalogue";
 import { resolvePrerequisites } from "@/domain/prerequisites";
 import { pageMetadata } from "@/lib/seo";
@@ -13,23 +14,29 @@ export const metadata = pageMetadata({
 });
 
 export default async function BooksPage() {
-  const [books, graph, technologies] = await Promise.all([
+  const [books, graph, technologies, categories] = await Promise.all([
     catalogue.listBooks(),
     catalogue.getGraph(),
     catalogue.listTechnologies(),
+    catalogue.listCategories(),
   ]);
   const names = new Map(technologies.map((t) => [t.id, t.name]));
   const prerequisitesByBook = Object.fromEntries(
     books.map((b) => [b.id, resolvePrerequisites(graph, b.technologyId).map((t) => names.get(t.id) ?? t.id)]),
   );
+  const categoryNames = Object.fromEntries(categories.map((c) => [c.id, c.name]));
 
   return (
     <>
       <PageHeader eyebrow="The Pareto Learning Series" title="Books">
-        Concise, hands-on books that teach the essential ideas first. Linux is available now as a free PDF; the books that follow are planned.
+        Concise, hands-on books that teach the essential ideas first. Each book page states exactly what is available and what has been tested. You can also{" "}
+        <Link href="/categories/" className="font-semibold text-brand-700 underline underline-offset-2">
+          browse by category
+        </Link>
+        .
       </PageHeader>
       <Container className="py-12">
-        <BookBrowser books={books.map(toBookSummary)} prerequisitesByBook={prerequisitesByBook} />
+        <BookBrowser books={books.map(toBookSummary)} prerequisitesByBook={prerequisitesByBook} categoryNames={categoryNames} />
       </Container>
     </>
   );

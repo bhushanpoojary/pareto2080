@@ -40,10 +40,11 @@ export default async function BookPage({ params }: Props) {
   const book = await catalogue.getBookBySlug(slug);
   if (!book) notFound();
 
-  const [graph, allBooks, assessment] = await Promise.all([
+  const [graph, allBooks, assessment, category] = await Promise.all([
     catalogue.getGraph(),
     catalogue.listBooks(),
     findAssessmentFor("book", book.slug),
+    catalogue.getCategoryBySlug(book.categoryId),
   ]);
   const prerequisites = resolvePrerequisites(graph, book.technologyId);
   const unlocks = graph.directDependents(book.technologyId);
@@ -76,6 +77,14 @@ export default async function BookPage({ params }: Props) {
             <div>
               <AvailabilityBadge status={book.status} />
               <p className="eyebrow mt-5">Pareto Learning Series · Book {String(book.seriesNumber).padStart(2, "0")}</p>
+              {category && (
+                <p className="mt-2 text-sm text-ink-muted">
+                  Category:{" "}
+                  <Link href={`/categories/${category.id}/`} className="font-semibold text-brand-700 hover:underline">
+                    {category.name}
+                  </Link>
+                </p>
+              )}
               <h1 className="mt-2 text-4xl font-extrabold sm:text-5xl">
                 {book.title}: <span className="text-brand-700">{book.subtitle}</span>
               </h1>

@@ -4,7 +4,15 @@ import type { BookSummary } from "@/domain/types";
 import { BookCover } from "./BookCover";
 import { AvailabilityBadge } from "./AvailabilityBadge";
 
-export function BookCard({ book, prerequisiteNames }: { book: BookSummary; prerequisiteNames?: readonly string[] }) {
+export function BookCard({
+  book,
+  prerequisiteNames,
+  categoryName,
+}: {
+  book: BookSummary;
+  prerequisiteNames?: readonly string[];
+  categoryName?: string;
+}) {
   const href = `/books/${book.slug}/`;
   return (
     <article className="group relative flex flex-col rounded-2xl border border-line bg-white p-5 shadow-card transition-shadow hover:shadow-lift">
@@ -12,6 +20,7 @@ export function BookCard({ book, prerequisiteNames }: { book: BookSummary; prere
         <BookCover book={book} />
       </div>
       <div className="mt-6 flex flex-1 flex-col">
+        {categoryName && <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-soft">{categoryName}</p>}
         <AvailabilityBadge status={book.status} />
         <h3 className="mt-3 text-xl font-bold">
           <Link href={href} className="after:absolute after:inset-0 after:rounded-2xl focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-brand">

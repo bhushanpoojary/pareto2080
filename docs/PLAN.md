@@ -51,6 +51,8 @@ Principles: domain is framework-free (SRP / DIP); pages depend on `CatalogueRepo
 - [x] Book cover component, book card, availability badges
 - [x] Home (hero, search, featured books, philosophy, journeys, free resources, author)
 - [x] Books index with filter
+- [x] Categories: typed `Category` on each book, `/categories/` and `/categories/<id>/` (books in order, link to the learning path), nav, footer and sitemap entries, category label on book cards and book pages. Only DevOps & Cloud Native is active; categories with no books are hidden (tested)
+- [ ] Future categories, added only with their first book: Cloud Computing, Programming, Software Architecture, Databases, AI & Data Science, Banking & Finance Technology
 - [x] Book detail pages (SEO, outcomes, chapters, prerequisites, status, future purchase panel)
 - [x] Learning Paths index + per-technology path pages
 - [x] Interactive prerequisite planner (mark known, remaining prerequisites, persisted locally)

@@ -22,6 +22,7 @@ export const site = {
   nav: [
     { label: "Home", href: "/" },
     { label: "Books", href: "/books/" },
+    { label: "Categories", href: "/categories/" },
     { label: "Learning Paths", href: "/learning-paths/" },
     { label: "Free Resources", href: "/free-resources/" },
     { label: "About", href: "/about/" },
