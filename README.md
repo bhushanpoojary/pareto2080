@@ -76,7 +76,7 @@ az webapp config ssl create -g rg-pareto2080 -n pareto2080 --hostname pareto2080
 az webapp config appsettings set -g rg-pareto2080 -n pareto2080 --settings SITE_URL=https://pareto2080.com
 ```
 
-The managed certificates renew automatically. `https://pareto2080.com` is the canonical host: plain HTTP redirects to HTTPS (App Service setting) and `www.pareto2080.com` redirects to the apex (`next.config.mjs`).
+The managed certificates renew automatically. `https://pareto2080.com` is the canonical host: plain HTTP redirects to HTTPS (App Service setting) and `www.pareto2080.com` redirects to the apex (`src/middleware.ts`, which reads `X-Forwarded-Host` because App Service rewrites `Host`).
 
 ### Other hosts
 

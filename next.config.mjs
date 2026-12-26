@@ -8,17 +8,6 @@ const nextConfig = {
   images: { unoptimized: true },
   reactStrictMode: true,
   poweredByHeader: false,
-  async redirects() {
-    return [
-      // One canonical host: https://pareto2080.com (matches canonical URLs and the sitemap).
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.pareto2080.com" }],
-        destination: "https://pareto2080.com/:path*",
-        permanent: true,
-      },
-    ];
-  },
   async headers() {
     return [
       {
