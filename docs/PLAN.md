@@ -110,7 +110,7 @@ Principles: domain is framework-free (SRP / DIP); pages depend on `CatalogueRepo
 - [x] Decide the final status label: Linux is now "Available" in `src/data/books.ts` (free PDF)
 
 ### Needs the author (cannot be done from here)
-- [ ] Add DNS records for `pareto2080.com` at the registrar (exact values in README), then bind the domain, create free certificates and set `SITE_URL=https://pareto2080.com`
+- [x] DNS records added at BigRock (A `@`, CNAME `www`, TXT `asuid` and `asuid.www`); domain bound, free managed certificates created and bound (SNI); `SITE_URL=https://pareto2080.com`; HTTP redirects to HTTPS; `www` redirects to the apex
 - [ ] Review the privacy notice wording and the 33 new Linux questions for accuracy
 - [ ] Choose the first sample chapter (not needed while the whole Linux book is free)
 

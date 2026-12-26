@@ -48,15 +48,15 @@ See `.env.example`. Never commit real connection strings.
 | Web app | `pareto2080` | Node 22 LTS, HTTPS only, startup `node server.js`, URL `https://pareto2080.azurewebsites.net` |
 | Entra app registration | `gh-pareto2080-deploy` | "Website Contributor" on the web app only, with a federated credential for GitHub Actions on `main` (no stored secret) |
 
-App settings on the web app: `AZURE_STORAGE_CONNECTION_STRING`, `SITE_URL`, `HOSTNAME=0.0.0.0`. Change `SITE_URL` to `https://pareto2080.com` once the custom domain is attached; certificate QR codes and share links are built from it each time a PDF is generated, so already-issued certificates follow the change.
+App settings on the web app: `AZURE_STORAGE_CONNECTION_STRING`, `SITE_URL` (now `https://pareto2080.com`), `HOSTNAME=0.0.0.0`. Certificate QR codes and share links are built from `SITE_URL` each time a PDF is generated.
 
 ### Automatic deployment
 
 `.github/workflows/deploy.yml` runs on every push and pull request: install, typecheck, lint, unit tests, production build, public-asset guard and link check. Pushes to `main` then deploy the standalone build to the web app using OIDC login and finish with a smoke test of the live URL. Repository secrets required: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` (identifiers, not passwords).
 
-### Custom domain (manual DNS step)
+### Custom domain (done on 26 Dec 2026)
 
-Add these records at the domain registrar first (values are specific to this web app):
+DNS is hosted at BigRock (name servers `dns1-4.bigrock.in`). Records in place (TTL 4 hours):
 
 | Host | Type | Value |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ az webapp config ssl create -g rg-pareto2080 -n pareto2080 --hostname pareto2080
 az webapp config appsettings set -g rg-pareto2080 -n pareto2080 --settings SITE_URL=https://pareto2080.com
 ```
 
-Pick one canonical host (the site's metadata uses `https://pareto2080.com`) and redirect the other at the registrar or in the app.
+The managed certificates renew automatically. `https://pareto2080.com` is the canonical host: plain HTTP redirects to HTTPS (App Service setting) and `www.pareto2080.com` redirects to the apex (`next.config.mjs`).
 
 ### Other hosts
 
