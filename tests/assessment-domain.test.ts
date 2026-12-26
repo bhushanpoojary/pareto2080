@@ -49,16 +49,18 @@ describe("assessment content", () => {
     }
   });
 
-  it("the Linux assessment is 25 questions, 30 minutes and an 80% pass mark (20 correct)", () => {
-    const linux = listAssessmentDefinitions().find((d) => d.id === "linux")!;
-    expect(rulesOf(linux)).toEqual({ questionCount: 25, durationMinutes: 30, passMarkPercent: 80, requiredCorrect: 20 });
+  it("every assessment is 25 questions, 30 minutes and an 80% pass mark (20 correct)", () => {
+    for (const d of listAssessmentDefinitions()) {
+      expect(rulesOf(d), d.id).toEqual({ questionCount: 25, durationMinutes: 30, passMarkPercent: 80, requiredCorrect: 20 });
+    }
   });
 
   it("authored correct answers are spread over positions, not clustered", () => {
-    const linux = listAssessmentDefinitions().find((d) => d.id === "linux")!;
-    const counts = [0, 0, 0, 0];
-    for (const q of linux.questions) counts[q.answer]! += 1;
-    expect(Math.max(...counts) / linux.questions.length).toBeLessThanOrEqual(0.4);
+    for (const d of listAssessmentDefinitions()) {
+      const counts = [0, 0, 0, 0];
+      for (const q of d.questions) counts[q.answer]! += 1;
+      expect(Math.max(...counts) / d.questions.length, d.id).toBeLessThanOrEqual(0.4);
+    }
   });
 
   it("rejects malformed definitions", () => {

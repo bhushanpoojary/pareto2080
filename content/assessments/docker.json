@@ -1,0 +1,910 @@
+{
+  "id": "docker",
+  "slug": "docker",
+  "version": "2026-12-26.1",
+  "subject": { "type": "book", "ref": "docker-the-essential-20" },
+  "certificateCode": "DOCKER",
+  "description": "Check what you learned from Docker: The Essential 20%. Twenty-five multiple-choice questions on images, containers, Dockerfiles, networking, volumes, configuration, Compose, debugging and release discipline.",
+  "questionCount": 25,
+  "durationMinutes": 30,
+  "passMarkPercent": 80,
+  "questions": [
+    {
+      "id": "docker-image-vs-container",
+      "prompt": "How does a Docker image differ from a container?",
+      "options": [
+        "An image is a reusable package of files and settings; a container is an instance of it with its own process and writable layer",
+        "An image is a running process; a container is a stored template",
+        "They are two names for the same object",
+        "An image runs only on Windows; a container runs only on Linux"
+      ],
+      "answer": 0,
+      "explanation": "The image is the reusable package (files, settings and a default command). A container is an instance created from it, with runtime state and a writable layer.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "docker-shared-kernel",
+      "prompt": "How do Linux containers relate to the kernel?",
+      "options": [
+        "Each container boots its own guest kernel",
+        "They generally share the kernel of the Linux host or Linux VM that runs them",
+        "They run without any kernel",
+        "They always use the Windows kernel on a Windows host"
+      ],
+      "answer": 1,
+      "explanation": "Linux containers generally share the kernel of the Linux host or Linux VM. A virtual machine has its own guest kernel, and Docker Desktop uses a Linux environment even on Windows or macOS.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "docker-namespaces-cgroups",
+      "prompt": "In the book's mental model, what do namespaces and cgroups do?",
+      "options": [
+        "Namespaces store images and cgroups store volumes",
+        "Namespaces sign images and cgroups encrypt traffic",
+        "Namespaces isolate views of resources; cgroups account for and limit certain resource use",
+        "Namespaces build images and cgroups pull them"
+      ],
+      "answer": 2,
+      "explanation": "Namespaces isolate what a process can see, while cgroups account for and limit resources such as CPU and memory. Neither is an image or storage mechanism.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "docker-oneoff-stops",
+      "prompt": "Why does a container that runs a one-off command stop after the command finishes?",
+      "options": [
+        "Docker has crashed",
+        "The image was deleted",
+        "The network was missing",
+        "A container keeps running only while its main process is alive"
+      ],
+      "answer": 3,
+      "explanation": "The main process is the container's lifetime. A one-off command that finishes successfully is normal; a web service needs a foreground process that keeps running.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "docker-run-rm",
+      "prompt": "What does the --rm option do with docker run?",
+      "options": [
+        "Removes the container after it stops; the image remains cached",
+        "Removes the image after the run",
+        "Removes every unused volume",
+        "Removes the network the container used"
+      ],
+      "answer": 0,
+      "explanation": "--rm deletes the stopped container instance. The image stays in the local cache, so the next run does not need to pull it again.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "docker-daemon-access",
+      "prompt": "Why does access to the Docker daemon need care?",
+      "options": [
+        "It only allows read-only inspection",
+        "A powerful daemon can reach host resources, so use only an authorised context",
+        "It only affects image names, never the host",
+        "It is needed only on Windows"
+      ],
+      "answer": 1,
+      "explanation": "Daemon access is powerful. Use an approved context, and do not make the Docker socket world-writable to get around an access error.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "docker-desktop-vs-engine",
+      "prompt": "How does the book distinguish Docker Desktop from Docker Engine?",
+      "options": [
+        "Docker Engine is a graphical interface and Docker Desktop is a command-line tool",
+        "They are the same product with two names",
+        "Docker Desktop is a bundled developer environment; Docker Engine is the runtime-management component",
+        "Docker Desktop is a registry and Docker Engine is an image format"
+      ],
+      "answer": 2,
+      "explanation": "Desktop bundles an environment for developers, whereas the Engine manages images, containers, networks and volumes. The client may also be talking to a different machine than your terminal.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "docker-tag-not-immutable",
+      "prompt": "Does an image tag such as alpine:3.22 guarantee the same content every time it is pulled?",
+      "options": [
+        "Yes, tags are immutable",
+        "Yes, because the tag contains a version number",
+        "Only when pulled on Linux",
+        "No, a tag is a human-readable reference that can be reassigned"
+      ],
+      "answer": 3,
+      "explanation": "A tag is a movable, human-readable reference. A digest identifies immutable manifest content, which is why release records should capture it.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "docker-digest",
+      "prompt": "Which kind of image reference identifies immutable manifest content?",
+      "options": [
+        "A digest, such as app@sha256:...",
+        "A tag, such as alpine:3.22",
+        "The tag latest",
+        "A repository name without a tag"
+      ],
+      "answer": 0,
+      "explanation": "A digest identifies immutable manifest content. Tags, including latest, can be reassigned to different content.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "docker-tag-no-copy",
+      "prompt": "What does docker image tag do?",
+      "options": [
+        "Uploads the image to a registry",
+        "Creates another local reference to the image, not a second copy of its layers",
+        "Builds a new image from a Dockerfile",
+        "Deletes the original tag"
+      ],
+      "answer": 1,
+      "explanation": "Tagging adds a reference to the same image, so the image ID stays the same. It does not publish anything and does not duplicate layers.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "docker-push",
+      "prompt": "Which operation uploads an image to a registry where you have permission?",
+      "options": [
+        "docker pull",
+        "docker build",
+        "docker push",
+        "docker image inspect"
+      ],
+      "answer": 2,
+      "explanation": "Push uploads to a registry, pull retrieves, and build constructs an image from source. A local tag does not publish anything by itself.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "docker-latest-history",
+      "prompt": "Why should the latest tag not be treated as release history?",
+      "options": [
+        "It is always the oldest version",
+        "It cannot be pulled from a registry",
+        "It deletes other tags when pulled",
+        "Pulling it again may select newer content"
+      ],
+      "answer": 3,
+      "explanation": "latest is just a tag that can move. A release record needs a specific version and the digest of the image you tested.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "docker-release-metadata",
+      "prompt": "Which details should release metadata record for an image?",
+      "options": [
+        "Source revision, selected platform and image digest",
+        "Only the local container name",
+        "The developer's home directory",
+        "The host machine's IP address"
+      ],
+      "answer": 0,
+      "explanation": "Recording the source revision, platform and digest lets you identify exactly what was released, which a tag alone cannot do.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "docker-no-matching-manifest",
+      "prompt": "What does a 'no matching manifest' error for a platform mean?",
+      "options": [
+        "The tag is too long",
+        "The requested image does not offer a compatible variant for that platform",
+        "Docker is not installed",
+        "The registry has been deleted"
+      ],
+      "answer": 1,
+      "explanation": "The image has no variant for your platform. The book advises against fixing it by blindly forcing another architecture.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "docker-no-system-prune",
+      "prompt": "Why does the book say not to run docker system prune to clean up a lab?",
+      "options": [
+        "It cannot remove containers",
+        "It only works on Windows",
+        "It can delete unrelated resources",
+        "It uploads images to a registry"
+      ],
+      "answer": 2,
+      "explanation": "A global prune can remove cached images, networks and containers that belong to other work. Remove only the exact resources the lab created.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "docker-run-vs-start",
+      "prompt": "What is the difference between docker run and docker start?",
+      "options": [
+        "Run only lists containers and start removes them",
+        "Run works only on stopped containers",
+        "There is no difference",
+        "Run creates and starts a new container; start starts an existing one"
+      ],
+      "answer": 3,
+      "explanation": "Run creates a new instance from an image and starts it. Start restarts a container that already exists.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "docker-ps-a",
+      "prompt": "Which command lists stopped containers as well as running ones?",
+      "options": [
+        "docker ps -a",
+        "docker ps",
+        "docker logs",
+        "docker image ls"
+      ],
+      "answer": 0,
+      "explanation": "docker ps shows only running containers. Adding -a includes stopped ones, which you need to investigate a container that has exited.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "docker-exec-needs-running",
+      "prompt": "Why can docker exec fail on a stopped container?",
+      "options": [
+        "exec works only with --rm",
+        "exec needs a running container to start an extra command in",
+        "exec deletes the image first",
+        "exec requires a named volume"
+      ],
+      "answer": 1,
+      "explanation": "exec starts an extra command inside a running instance, so there must be a running process to attach it to. Inspect and logs still work on a stopped container.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "docker-logs-content",
+      "prompt": "What does docker logs typically show?",
+      "options": [
+        "Every file inside the container",
+        "The contents of the Dockerfile",
+        "Output captured from the main process, normally stdout and stderr",
+        "The list of image layers"
+      ],
+      "answer": 2,
+      "explanation": "Logs normally hold stdout and stderr captured by the logging driver. If an application writes only to an internal file, docker logs may not include it.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "docker-observe-first",
+      "prompt": "A container misbehaves. What should you do before restarting it?",
+      "options": [
+        "Delete it and the image",
+        "Prune all images",
+        "Change the base image",
+        "Look at its state and logs, because restarting can hide useful evidence"
+      ],
+      "answer": 3,
+      "explanation": "Observe first: state, logs and exit code. A restart can overwrite or hide the evidence that explains the failure.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "docker-detached",
+      "prompt": "What does the -d option do with docker run?",
+      "options": [
+        "Runs the container detached, so it can keep running after the client exits",
+        "Deletes the container when it stops",
+        "Disables networking",
+        "Drops all Linux capabilities"
+      ],
+      "answer": 0,
+      "explanation": "-d means detached. A foreground run attaches the client to the output, and -it is for when you actually need an interactive terminal.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "docker-run-vs-cmd",
+      "prompt": "Which statement about RUN and CMD in a Dockerfile is correct?",
+      "options": [
+        "RUN executes when a container starts; CMD executes during the build",
+        "RUN executes during image creation; CMD normally runs when a container starts",
+        "Both run only when the image is pulled",
+        "Both run only on the host machine"
+      ],
+      "answer": 1,
+      "explanation": "RUN is a build-time instruction that changes the image. CMD supplies the default command that runs when a container starts.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "docker-expose-no-publish",
+      "prompt": "Does the EXPOSE instruction publish a host port?",
+      "options": [
+        "Yes, it opens the port on every host interface",
+        "Yes, but only on 127.0.0.1",
+        "No, it documents the listening port; you publish a port explicitly at runtime",
+        "Yes, whenever USER is also set"
+      ],
+      "answer": 2,
+      "explanation": "EXPOSE is documentation of the port the container listens on. Publishing a host port is a separate runtime choice, for example with -p.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "docker-exec-form-cmd",
+      "prompt": "Why does the book prefer the exec form of CMD, a JSON array?",
+      "options": [
+        "It builds faster",
+        "It removes the need for a base image",
+        "It encrypts the command",
+        "The application can receive signals directly"
+      ],
+      "answer": 3,
+      "explanation": "In exec form the application is started directly rather than through a shell, so it can receive signals such as the one sent by docker stop.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "docker-build-context",
+      "prompt": "What is the build context?",
+      "options": [
+        "The files made available to the builder; keep it small and free of secrets",
+        "The whole computer",
+        "Only the Dockerfile itself",
+        "The filesystem of a running container"
+      ],
+      "answer": 0,
+      "explanation": "The context is the set of files the builder can read, such as for COPY. A small context avoids unnecessary transfer and accidentally including private files.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "docker-copy-fails",
+      "prompt": "A docker build fails at a COPY step. What does the book suggest checking?",
+      "options": [
+        "Only the Docker version",
+        "The build context with pwd and ls, including the exact case of filenames",
+        "The host firewall",
+        "The kernel version"
+      ],
+      "answer": 1,
+      "explanation": "COPY needs the file inside the build context, and Linux paths are generally case-sensitive. Check where you ran the build and the exact filename.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "docker-bind-all-interfaces",
+      "prompt": "Why does the lab's Python web server bind to 0.0.0.0 inside the container?",
+      "options": [
+        "To run as root",
+        "To avoid using a port",
+        "So traffic can reach it through a container network",
+        "To read the host's files"
+      ],
+      "answer": 2,
+      "explanation": "Binding to all container interfaces lets other containers and published ports reach the process. A server bound only to its own loopback is not reachable that way.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "docker-cache-order",
+      "prompt": "Why does the order of Dockerfile instructions affect cache behaviour?",
+      "options": [
+        "Docker runs instructions alphabetically",
+        "Only the last instruction can be cached",
+        "Order never matters",
+        "Earlier instructions influence later cache reuse, so a changed input can invalidate the steps that depend on it"
+      ],
+      "answer": 3,
+      "explanation": "A changed input invalidates the cache for that step and the steps after it, which is why stable inputs should come before frequently changing ones.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "docker-manifests-first",
+      "prompt": "To avoid reinstalling dependencies after every source change, what should a Dockerfile copy first?",
+      "options": [
+        "The dependency manifests",
+        "The entire repository",
+        "The .git directory",
+        "Any secrets needed for installation"
+      ],
+      "answer": 0,
+      "explanation": "Copying dependency manifests first separates stable dependency inputs from changing source files, so the install step stays cached when only the source changes.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "docker-stage-boundary",
+      "prompt": "What crosses the boundary between stages in a multi-stage build?",
+      "options": [
+        "Everything in the build stage",
+        "Only the artifacts and data that are explicitly copied",
+        "The build cache and shell history",
+        "All environment variables"
+      ],
+      "answer": 1,
+      "explanation": "Later stages receive only what you copy from earlier ones. The boundary does not by itself make an untrusted artifact safe.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "docker-copy-from",
+      "prompt": "Which instruction form copies a file from an earlier build stage in a multi-stage Dockerfile?",
+      "options": [
+        "RUN --from=check",
+        "FROM --copy=check",
+        "COPY --from=check",
+        "EXPOSE --stage=check"
+      ],
+      "answer": 2,
+      "explanation": "COPY --from selects an earlier stage as the source. The lab uses it to take app.py from the check stage into the runtime stage.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "docker-dockerignore",
+      "prompt": "What is a .dockerignore file used for?",
+      "options": [
+        "Setting memory and CPU limits",
+        "Listing the containers to ignore in docker ps",
+        "Publishing ports at runtime",
+        "Excluding local build output, Git history and private configuration from the build context"
+      ],
+      "answer": 3,
+      "explanation": ".dockerignore keeps files such as .git, .env and keys out of the build context, which reduces transfer and the risk of leaking secrets.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "docker-secret-later-layer",
+      "prompt": "Why is deleting a secret in a later layer not enough?",
+      "options": [
+        "Earlier layers or cache may still retain it",
+        "Docker refuses to delete files in layers",
+        "Layers are always encrypted",
+        "Later layers are always read-only"
+      ],
+      "answer": 0,
+      "explanation": "The secret was already written into an earlier layer, so removing it later does not remove it from the image history. Never bake credentials into layers.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "docker-build-args-not-secrets",
+      "prompt": "Are build arguments and environment variables a safe place to store secrets?",
+      "options": [
+        "Yes, Docker encrypts them",
+        "No; for authenticated builds use an approved BuildKit secret mechanism",
+        "Yes, if the name is in lower case",
+        "Only for Python images"
+      ],
+      "answer": 1,
+      "explanation": "Build arguments and environment variables are not secret stores. Authenticated builds should use a supported secret mount.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "docker-container-localhost",
+      "prompt": "From inside a container, what does localhost refer to?",
+      "options": [
+        "The host machine",
+        "Another container on the network",
+        "That container itself",
+        "The image registry"
+      ],
+      "answer": 2,
+      "explanation": "Each container has its own network namespace, so its localhost is the container itself, not the host or another container.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "docker-name-resolution",
+      "prompt": "How can two containers find each other by name?",
+      "options": [
+        "Publish both on 0.0.0.0",
+        "Use EXPOSE in both Dockerfiles",
+        "Start both with --rm",
+        "Attach them to a user-defined network and use the name or network alias"
+      ],
+      "answer": 3,
+      "explanation": "On a user-defined network, connected containers can resolve each other by name or alias, as in Lab 06 where the client reaches web:8080.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "docker-publish-loopback",
+      "prompt": "Why does the book publish ports as 127.0.0.1:18082:8080 rather than only 18082:8080?",
+      "options": [
+        "To publish explicitly to loopback instead of all host interfaces",
+        "To make the port reachable from other machines",
+        "To turn off DNS",
+        "To make the container faster"
+      ],
+      "answer": 0,
+      "explanation": "When a lab needs host access, publish to 127.0.0.1 so the service is not exposed on every interface of the host.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "docker-loopback-only-service",
+      "prompt": "A service binds only to 127.0.0.1 inside its container. What is the likely effect on a published port?",
+      "options": [
+        "Docker automatically rebinds it to 0.0.0.0",
+        "Publishing generally does not make it reachable as intended through the container interface",
+        "The container is deleted",
+        "The port is published on all hosts"
+      ],
+      "answer": 1,
+      "explanation": "A port mapping can exist even though nothing reachable is listening. Check that the application binds an address that the container interface can serve.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "docker-net-debug-order",
+      "prompt": "What troubleshooting order does the book give for a connectivity problem?",
+      "options": [
+        "Restart Docker, reinstall it, then prune everything",
+        "Check DNS and nothing else",
+        "Confirm state; confirm the bind address and port; inspect the published mapping; check DNS and network membership",
+        "Change the base image first"
+      ],
+      "answer": 2,
+      "explanation": "Work from the most likely cause outward: is the process running, is it listening on the right address and port, is the mapping correct, and are DNS and network membership right.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "docker-writable-layer-removed",
+      "prompt": "What happens to files written outside any mount when the container is removed?",
+      "options": [
+        "They are saved to a named volume",
+        "They are pushed to the registry",
+        "They are added to the image",
+        "They are removed with the container's writable layer"
+      ],
+      "answer": 3,
+      "explanation": "Files outside mounts live in the instance's writable layer, which is deleted with the container. Use a volume or other appropriate mount for data you want to keep.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "docker-named-volume-lifecycle",
+      "prompt": "Does removing a container always remove a named volume it used?",
+      "options": [
+        "No; a named volume has its own lifecycle and remains until explicitly removed",
+        "Yes, always",
+        "Only if the container used -d",
+        "Only on Windows"
+      ],
+      "answer": 0,
+      "explanation": "A named volume survives the container that used it, which is how Lab 07 shows data persisting across two containers.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "docker-readonly-bind",
+      "prompt": "Why use a read-only bind mount?",
+      "options": [
+        "To speed up image builds",
+        "To protect the selected host files from container writes",
+        "To publish a port",
+        "To set a CPU limit"
+      ],
+      "answer": 1,
+      "explanation": "A bind mount exposes real host files. Marking it read-only means a container cannot change them.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "docker-v-creates-directory",
+      "prompt": "How does -v differ from the explicit --mount syntax for bind mounts?",
+      "options": [
+        "-v is always read-only",
+        "-v works only inside Compose files",
+        "-v can create a missing host directory, so use it carefully",
+        "-v removes the volume afterwards"
+      ],
+      "answer": 2,
+      "explanation": "With -v, a missing host path can be created for you, which can hide a typing mistake. The explicit --mount form is stricter.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "docker-nonroot-mount-perms",
+      "prompt": "Why can a non-root application fail to write to a mounted directory?",
+      "options": [
+        "Docker blocks all writes to mounts",
+        "Volumes are always read-only",
+        "Mount paths are case-sensitive only on Windows",
+        "The filesystem ownership or permissions may not grant that UID access"
+      ],
+      "answer": 3,
+      "explanation": "UIDs and GIDs in the container interact with the mount's ownership and mode. Inspect ownership first rather than using chmod 777.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "docker-env-password-image",
+      "prompt": "Why avoid using ENV for a password in a Dockerfile?",
+      "options": [
+        "Image configuration can expose the value",
+        "ENV only supports numbers",
+        "ENV deletes earlier layers",
+        "ENV slows down container start"
+      ],
+      "answer": 0,
+      "explanation": "Values in the image configuration are visible to anyone who can inspect the image. ENV is for non-secret defaults only.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "docker-user-flag",
+      "prompt": "What does the --user option change?",
+      "options": [
+        "The user accounts on the host",
+        "The runtime process identity inside the container",
+        "The registry login",
+        "The name of the image"
+      ],
+      "answer": 1,
+      "explanation": "--user sets the identity the container process runs as, such as 10001:10001, so the process need not run as root.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "docker-readonly-root-mounts",
+      "prompt": "Does a read-only root filesystem make all mounted data read-only?",
+      "options": [
+        "Yes, every mount becomes read-only",
+        "Only named volumes become read-only",
+        "No; each mount has its own options",
+        "Only bind mounts become read-only"
+      ],
+      "answer": 2,
+      "explanation": "--read-only applies to the container's root filesystem. Each mount carries its own read-only or read-write setting.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "docker-cap-drop",
+      "prompt": "Which option removes unneeded Linux capabilities from a container, as in Lab 08?",
+      "options": [
+        "--cap-add ALL",
+        "--privileged",
+        "--network none",
+        "--cap-drop ALL"
+      ],
+      "answer": 3,
+      "explanation": "--cap-drop ALL removes capabilities the process does not need. --privileged does the opposite and should not be used as a troubleshooting shortcut.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "docker-avoid-privileged-socket",
+      "prompt": "Which practice does the book's security checklist say to avoid?",
+      "options": [
+        "Granting --privileged or mounting the Docker socket",
+        "Running as a non-root identity",
+        "Preferring read-only mounts",
+        "Publishing only the ports that are required"
+      ],
+      "answer": 0,
+      "explanation": "Privileged mode and the Docker socket give a container far-reaching power over the host. The other options are practices the checklist recommends.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "docker-compose-secrets",
+      "prompt": "What does a Compose secret give a service, according to the book?",
+      "options": [
+        "Automatic encryption and rotation of any source file",
+        "File-based access under /run/secrets, which is not guaranteed encryption or automatic rotation",
+        "Public access to the secret value",
+        "A built-in secrets vault service"
+      ],
+      "answer": 1,
+      "explanation": "Compose grants the service file access to the secret. The source file still has to be protected and kept out of public repositories.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "docker-compose-project",
+      "prompt": "What is a Compose project?",
+      "options": [
+        "A single image layer",
+        "A registry account",
+        "A grouping of related Docker resources such as containers, networks and volumes",
+        "A Kubernetes namespace"
+      ],
+      "answer": 2,
+      "explanation": "A project groups the resources Compose creates from a file. Lab 09 gives each run a unique project name so it only affects its own resources.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "docker-depends-on-ready",
+      "prompt": "Does basic depends_on guarantee that a dependency is ready to serve requests?",
+      "options": [
+        "Yes, whenever it is declared first",
+        "Yes, if the service publishes a port",
+        "Only on Linux",
+        "No; use appropriate health conditions and retries"
+      ],
+      "answer": 3,
+      "explanation": "Starting a dependency does not mean it is ready. Health checks with a service_healthy condition, or application retries, handle readiness.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "docker-compose-service-hostname",
+      "prompt": "What host name should a client in another Compose service use to reach the web service?",
+      "options": [
+        "The service name, web, on the shared project network",
+        "localhost",
+        "127.0.0.1",
+        "The host machine's IP address"
+      ],
+      "answer": 0,
+      "explanation": "The default project network lets services resolve each other by service name. localhost would point back to the client's own container.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "docker-compose-config-quiet",
+      "prompt": "What does docker compose config --quiet help you catch?",
+      "options": [
+        "Application bugs at runtime",
+        "Invalid YAML or configuration, although it does not prove runtime correctness",
+        "Registry outages",
+        "Vulnerabilities inside images"
+      ],
+      "answer": 1,
+      "explanation": "It validates and resolves the configuration before anything starts. A valid file can still describe a service that fails when it runs.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "docker-compose-up-wait",
+      "prompt": "What does docker compose up --wait do?",
+      "options": [
+        "Deletes the project's volumes",
+        "Pushes images to a registry",
+        "Waits for the services to be running or healthy, according to their status",
+        "Skips all health checks"
+      ],
+      "answer": 2,
+      "explanation": "--wait makes up wait until services reach a running or healthy state, which the labs use before sending a request to the service.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "docker-running-unhealthy",
+      "prompt": "Can a running container be unhealthy?",
+      "options": [
+        "No, running always means healthy",
+        "Only after docker stop",
+        "Only if --rm is set",
+        "Yes, a running process can still fail its health check"
+      ],
+      "answer": 3,
+      "explanation": "A process existing does not mean it serves requests correctly. Health status is a separate signal from the running state.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "docker-healthcheck-not-restart",
+      "prompt": "Is a health check a command that restarts the process?",
+      "options": [
+        "No; Docker Engine restart policies generally react to process exits rather than health alone",
+        "Yes, it restarts any unhealthy container",
+        "Yes, but only in Compose",
+        "It deletes the container when it fails"
+      ],
+      "answer": 0,
+      "explanation": "A health check reports status. Recovery needs an explicit design, either in the application or in an orchestrator.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "docker-wait-prints-exit-code",
+      "prompt": "What does docker wait print?",
+      "options": [
+        "The container's logs",
+        "The container's exit code",
+        "The container's IP address",
+        "The image digest"
+      ],
+      "answer": 1,
+      "explanation": "docker wait prints the exit code of the container's process, which is why Lab 10 can test for the deliberate exit code 7.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "docker-stats-slow-killed",
+      "prompt": "Which command gives first evidence when a container is slow or killed?",
+      "options": [
+        "docker tag",
+        "docker push",
+        "docker stats",
+        "docker build"
+      ],
+      "answer": 2,
+      "explanation": "The book's table points to docker stats, the configured limits and the OOM state for a container that is slow or has been killed.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "docker-health-vs-k8s-probe",
+      "prompt": "Is a Dockerfile health check automatically equivalent to a Kubernetes readiness or liveness probe?",
+      "options": [
+        "Yes, Kubernetes copies it exactly",
+        "Yes, they are the same object",
+        "Kubernetes ignores all probes",
+        "No; define the appropriate probes in the workload specification"
+      ],
+      "answer": 3,
+      "explanation": "Kubernetes has its own startup, readiness and liveness probes that you declare in the workload. The readiness idea carries over, the object does not.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "docker-memory-bytes",
+      "prompt": "In the book's example, --memory 64m appears in docker inspect HostConfig.Memory as which value?",
+      "options": [
+        "67108864",
+        "64",
+        "64000",
+        "6400000"
+      ],
+      "answer": 0,
+      "explanation": "64 MiB is 64 x 1024 x 1024 = 67108864 bytes. Inspect reports the requested memory setting in bytes.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "docker-limits-prove",
+      "prompt": "What do the memory and CPU values shown by docker inspect prove?",
+      "options": [
+        "That the kernel definitely enforces every limit",
+        "They show the requested configuration, not definitive kernel enforcement",
+        "That the image is secure",
+        "That capacity planning is complete"
+      ],
+      "answer": 1,
+      "explanation": "Inspect describes the settings you asked for. Enforcement depends on the kernel, cgroup and environment support, so measure workloads rather than assume.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "docker-latest-release-evidence",
+      "prompt": "Is the image tag latest adequate release evidence?",
+      "options": [
+        "Yes, it always shows the newest release",
+        "Yes, as long as the build was tested",
+        "No; track the reviewed version and digest",
+        "Only for Alpine images"
+      ],
+      "answer": 2,
+      "explanation": "latest can move to different content, so it cannot identify what was released. Record a version and the reviewed digest.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "docker-rollback",
+      "prompt": "How does the book recommend preparing for a rollback?",
+      "options": [
+        "Edit the running container by hand",
+        "Delete all local images",
+        "Restart the Docker daemon",
+        "Keep a known approved image reference and compatible configuration"
+      ],
+      "answer": 3,
+      "explanation": "With an approved image reference and compatible configuration to return to, you can roll back without editing a running container.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "docker-system-df",
+      "prompt": "Which command gives an overview of Docker's disk usage without deleting anything?",
+      "options": [
+        "docker system df",
+        "docker system prune",
+        "docker rm -f",
+        "docker image rm"
+      ],
+      "answer": 0,
+      "explanation": "docker system df reports storage use. A global prune, by contrast, can remove unrelated cached images, networks and containers.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "docker-capstone-files",
+      "prompt": "In the capstone, which file defines the image and which defines the runtime arrangement?",
+      "options": [
+        "compose.yaml defines the image; the Dockerfile defines the runtime arrangement",
+        "The Dockerfile defines the image; compose.yaml defines the runtime arrangement",
+        "app.py defines both",
+        ".dockerignore defines both"
+      ],
+      "answer": 1,
+      "explanation": "The Dockerfile describes how to build the image. compose.yaml describes how to run it: environment, ports, health check and security settings.",
+      "reference": "Chapter 12"
+    },
+    {
+      "id": "docker-capstone-loopback",
+      "prompt": "Why is the capstone's host port mapping restricted to 127.0.0.1?",
+      "options": [
+        "Docker cannot map any other interface",
+        "It is required to run as root",
+        "The learning API should not be exposed to other machines",
+        "It speeds up the health check"
+      ],
+      "answer": 2,
+      "explanation": "The capstone is a teaching service using Python's basic HTTP server, so it is published only on the local loopback address.",
+      "reference": "Chapter 12"
+    },
+    {
+      "id": "docker-capstone-evidence",
+      "prompt": "Which results show that the capstone works?",
+      "options": [
+        "A running container and nothing else",
+        "Only a successful image build",
+        "The size of the final image",
+        "A health response, the expected counts, the 404 check, the logs and a clean exit"
+      ],
+      "answer": 3,
+      "explanation": "The capstone is verified by evidence: /health returns 200, /summary returns the expected synthetic counts, /unknown returns 404, and the logs and cleanup behave as expected.",
+      "reference": "Chapter 12"
+    },
+    {
+      "id": "docker-k8s-no-build",
+      "prompt": "Does Kubernetes generally build your image when a Pod starts?",
+      "options": [
+        "No; your pipeline builds and publishes the image, and the workload references it",
+        "Yes, from the Compose file",
+        "Yes, from the Dockerfile in the cluster",
+        "Only when OpenShift is installed"
+      ],
+      "answer": 0,
+      "explanation": "Kubernetes starts containers from images that already exist. Build and publish a reviewed image first, then reference it in the workload manifest.",
+      "reference": "Chapter 4"
+    }
+  ]
+}

@@ -116,6 +116,13 @@ Principles: domain is framework-free (SRP / DIP); pages depend on `CatalogueRepo
 
 - [x] Reviewed the Linux question bank against the book text: replaced 4 questions that tested things the book does not teach (`ping`, `curl -I`, `cp -r`, `apt list`), corrected 11 chapter references, bank version bumped
 - [x] Reviewed and tightened the privacy notice (controller, rights, misspelt names, attempt records)
+
+### Docker release (Book 02)
+- [x] Release verification on Docker Desktop (Engine 29.8.1, Compose v5.5.1, WSL): 34/34 syntax, ShellCheck 0.9.0 13/13, runtime 12/12 (11 labs + capstone); log saved as `release-verification.log`
+- [x] Pages 1 and 2 of the PDF updated (author approval, rights terms, verification results); 65 pages and TOC intact; free PDF at `public/downloads/docker-the-essential-20-free.pdf`
+- [x] Catalogue entry filled in from the book (12 chapters, 11 labs, outcomes) and marked "Available"
+- [x] Question bank `content/assessments/docker.json`: 69 questions checked against the book, registered, answer-balance test now covers every bank
+- [ ] Independent external review of the Docker book (recommended, not recorded)
 - [x] `add-book-release` skill and helper scripts for publishing a new PDF with its question bank
 - [x] Fixed stale pages after deploys (Next.js on-disk route cache): deploy step now uses `clean: true`
 
