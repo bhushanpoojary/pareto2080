@@ -123,6 +123,15 @@ Principles: domain is framework-free (SRP / DIP); pages depend on `CatalogueRepo
 - [x] Catalogue entry filled in from the book (12 chapters, 11 labs, outcomes) and marked "Available"
 - [x] Question bank `content/assessments/docker.json`: 69 questions checked against the book, registered, answer-balance test now covers every bank
 - [ ] Independent external review of the Docker book (recommended, not recorded)
+
+### Kubernetes release (Book 03)
+- [x] Release verification on Docker Desktop Kubernetes (v1.36.1, kubectl v1.36.1, WSL runner): 14/14 syntax, ShellCheck 0.9.0 clean, runtime 12/12 (11 labs + capstone); log saved as `release-verification.log`. Each lab used its own temporary namespace, all deleted afterwards
+- [x] ShellCheck flagged SC2154 in `labs/01`, `09` and `12` `steps.sh` (variables set by `run-lab.sh`); added `# shellcheck disable=SC2154` there. Corrected companion ZIP is in `Pareto2080\K8\updated-2026-12-26\`
+- [x] Pages 1 and 2 of the PDF updated; 63 pages and TOC intact; free PDF at `public/downloads/kubernetes-the-essential-20-free.pdf`
+- [x] Catalogue entry filled in from the book and marked "Available"; Linux, Docker and Kubernetes are all Available, OpenShift is Planned
+- [x] Question bank `content/assessments/kubernetes.json`: 66 questions checked against the book and registered
+- [ ] NetworkPolicy enforcement and the optional PVC and Ingress exercises are untested (stated in the book and on the site)
+- [ ] Independent external review of the Kubernetes book (recommended, not recorded)
 - [x] `add-book-release` skill and helper scripts for publishing a new PDF with its question bank
 - [x] Fixed stale pages after deploys (Next.js on-disk route cache): deploy step now uses `clean: true`
 

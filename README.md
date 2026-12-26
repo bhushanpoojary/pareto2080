@@ -181,11 +181,11 @@ Use the `add-book-release` skill (`.github/skills/add-book-release/SKILL.md`): i
 3. Register the file in `content/assessments/index.ts`.
 4. Run `npm test && npm run build`. The schema rejects too few questions, duplicate ids/prompts/options, bad answer indexes and unknown subjects. Pages, sitemap entries, the book-page callout and the assessments index appear automatically. Bump `version` whenever questions change.
 
-The Linux bank has 58 questions and the Docker bank has 69; each attempt draws a random 25 of them, so retakes differ.
+The Linux bank has 58 questions, the Docker bank 69 and the Kubernetes bank 66; each attempt draws a random 25 of them, so retakes differ.
 
 ## Freemium and premium content
 
-- Free: learning roadmaps, topic checklists, and the **free Linux and Docker PDFs** (`public/downloads/linux-the-essential-20-free.pdf` and `docker-the-essential-20-free.pdf`, wired through `freeDownload` in `src/data/books.ts`).
+- Free: learning roadmaps, topic checklists, and the **free Linux, Docker and Kubernetes PDFs** (`public/downloads/<book>-the-essential-20-free.pdf`, wired through `freeDownload` in `src/data/books.ts`).
 - The **companion labs ZIPs and the DOCX manuscripts are deliberately not in `public/`.** Everything in `public/` is downloadable by anyone after a static export.
 - `npm run check:assets` (run automatically before every build) fails if `public/` contains `.zip`, `.docx`, `.epub`, `.sh` and similar files, or any PDF other than `public/samples/<name>-sample.pdf` or `public/downloads/<name>-free.pdf`.
 - **Adding a free sample chapter:** put the excerpt at `public/samples/<name>-sample.pdf` and set `sampleChapter: { title, pages, href }` on the book. Only publish files the author has explicitly approved.
@@ -195,7 +195,7 @@ The Linux bank has 58 questions and the Docker bank has 69; each attempt draws a
 
 ## Content honesty
 
-The Linux and Docker books are shown as *Available* as free PDFs (the author's decisions, 26 December 2026), with their test status stated plainly (final companion checks passed; no independent external review recorded). The Kubernetes and OpenShift books are *Planned*. The site contains no reviews, sales figures, testimonials, release dates or invented availability.
+The Linux, Docker and Kubernetes books are shown as *Available* as free PDFs (the author's decisions, 26 December 2026), with their test status stated plainly (final companion checks passed; no independent external review recorded). The OpenShift book is *Planned*. The site contains no reviews, sales figures, testimonials, release dates or invented availability.
 
 ## Design and accessibility
 

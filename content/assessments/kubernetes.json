@@ -1,0 +1,871 @@
+{
+  "id": "kubernetes",
+  "slug": "kubernetes",
+  "version": "2026-12-26.1",
+  "subject": { "type": "book", "ref": "kubernetes-the-essential-20" },
+  "certificateCode": "KUBERNETES",
+  "description": "Check what you learned from Kubernetes: The Essential 20%. Twenty-five multiple-choice questions on the reconciliation loop, Pods, Deployments, Services, configuration, storage, probes, Jobs, networking, RBAC and troubleshooting.",
+  "questionCount": 25,
+  "durationMinutes": 30,
+  "passMarkPercent": 80,
+  "questions": [
+    {
+      "id": "k8s-not-remote-docker",
+      "prompt": "How does the book describe Kubernetes?",
+      "options": [
+        "A system for keeping declared application state true",
+        "A remote Docker command line",
+        "A container image format",
+        "A Linux distribution for clusters"
+      ],
+      "answer": 0,
+      "explanation": "Kubernetes keeps declared application state true through controllers that reconcile intent with observed state. It is not a remote Docker CLI.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "k8s-smallest-unit",
+      "prompt": "What is the smallest schedulable unit that Kubernetes manages?",
+      "options": [
+        "A container image",
+        "A Pod",
+        "A Deployment",
+        "A Namespace"
+      ],
+      "answer": 1,
+      "explanation": "An image is the package; the Pod is the smallest schedulable unit that Kubernetes manages. Deployments and namespaces sit above it.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "k8s-etcd",
+      "prompt": "After authentication, authorization, validation and admission, where is declared API state persisted?",
+      "options": [
+        "In the kubelet",
+        "In the scheduler",
+        "In etcd, written through the API server",
+        "In the container runtime"
+      ],
+      "answer": 2,
+      "explanation": "The API server persists declared state in etcd. The scheduler then assigns pending Pods to nodes, and the kubelet starts the containers.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "k8s-scheduler",
+      "prompt": "Which component assigns a pending Pod to a suitable node?",
+      "options": [
+        "The kubelet",
+        "etcd",
+        "kubectl",
+        "The scheduler"
+      ],
+      "answer": 3,
+      "explanation": "The scheduler assigns pending Pods to suitable nodes. The kubelet on that node then works with the container runtime to start the containers.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "k8s-spec-vs-status",
+      "prompt": "What is the difference between spec and status in a Kubernetes object?",
+      "options": [
+        "spec describes intent; status reports observations written by controllers",
+        "spec reports observations; status describes intent",
+        "They are two names for the same field",
+        "spec holds Secrets; status holds ConfigMaps"
+      ],
+      "answer": 0,
+      "explanation": "You declare intent in spec, and controllers write what they observe into status. Comparing the two is how reconciliation is observed.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "k8s-accepted-not-ready",
+      "prompt": "Does a successful create show that a workload became ready?",
+      "options": [
+        "Yes, create waits for readiness",
+        "No; it shows the object was accepted, so check conditions, events and logs",
+        "Yes, whenever kubectl prints created",
+        "Only for Pods, not Deployments"
+      ],
+      "answer": 1,
+      "explanation": "A successful create is evidence that the object was accepted, not that a workload became ready. Watch conditions, events and logs before claiming success.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "k8s-what-is-context",
+      "prompt": "What is a kubectl context, according to the book?",
+      "options": [
+        "An authorization boundary that limits what you can do",
+        "A saved Pod template",
+        "A combination of cluster, user and optionally namespace information",
+        "The namespace that a Deployment runs in"
+      ],
+      "answer": 2,
+      "explanation": "A context combines cluster, user and optionally namespace information. It is not an authorization boundary by itself, so check your permissions separately.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "k8s-pod-localhost",
+      "prompt": "Why can two containers in one Pod talk to each other over localhost?",
+      "options": [
+        "Pods have no network",
+        "Containers always use the host network",
+        "A Service connects them",
+        "They share the Pod's network namespace"
+      ],
+      "answer": 3,
+      "explanation": "Containers in a Pod share its network namespace, so they can communicate via localhost. Distinct Pods normally have different IP addresses.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "k8s-pod-ip-permanent",
+      "prompt": "Does a Pod IP provide a permanent application address?",
+      "options": [
+        "No; Pod IPs can change on replacement, so clients should use a Service",
+        "Yes, it never changes",
+        "Yes, as long as the Pod has labels",
+        "Only for Pods created by Jobs"
+      ],
+      "answer": 0,
+      "explanation": "A replacement Pod is a different object with a different IP address. A Service gives clients a stable name and address.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "k8s-direct-pod-deleted",
+      "prompt": "What happens if a Pod you created directly is deleted?",
+      "options": [
+        "A ReplicaSet always recreates it",
+        "No Deployment controller recreates it",
+        "The node recreates it",
+        "The Service recreates it"
+      ],
+      "answer": 1,
+      "explanation": "Direct Pods are useful for learning and one-off experiments, but if one is deleted nothing recreates it. Long-lived applications should typically use a Deployment.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "k8s-long-lived-controller",
+      "prompt": "Which controller should typically manage replaceable, long-lived Pods?",
+      "options": [
+        "A bare Pod",
+        "A Job",
+        "A Deployment",
+        "A CronJob"
+      ],
+      "answer": 2,
+      "explanation": "Long-lived applications should typically use a Deployment, which keeps the desired number of replaceable Pods running.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "k8s-exec-vs-logs",
+      "prompt": "What does kubectl exec do, compared with kubectl logs?",
+      "options": [
+        "exec reads process output; logs starts a new command",
+        "exec creates a new Pod; logs deletes it",
+        "Both restart the container",
+        "exec starts a new command inside an existing container; logs reads process output"
+      ],
+      "answer": 3,
+      "explanation": "exec starts a new command inside an existing container, and logs reads process output. Specify --container if the Pod has several containers.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "k8s-deployment-owns",
+      "prompt": "What does a Deployment own?",
+      "options": [
+        "ReplicaSets that manage a desired number of Pods",
+        "Nodes",
+        "Namespaces",
+        "Ingress controllers"
+      ],
+      "answer": 0,
+      "explanation": "A Deployment owns ReplicaSets, and each ReplicaSet manages a desired number of Pods. A Pod template change produces a new ReplicaSet.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "k8s-selector-match",
+      "prompt": "What must a Deployment's selector do?",
+      "options": [
+        "Match the node name",
+        "Match the Pod template labels; it is immutable after creation for apps/v1",
+        "Change on every rollout",
+        "Select a Service"
+      ],
+      "answer": 1,
+      "explanation": "The selector associates the Deployment with the Pod template labels, so it must match them. For apps/v1 Deployments it cannot be changed after creation.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "k8s-scale-no-revision",
+      "prompt": "What creates a new ReplicaSet and revision, rather than just changing the number of Pods?",
+      "options": [
+        "Scaling the replica count",
+        "Reading rollout history",
+        "A change to the Pod template",
+        "Running kubectl get"
+      ],
+      "answer": 2,
+      "explanation": "Scaling does not create a new revision by itself. A change to the Pod template produces a new ReplicaSet, and a rolling update replaces Pods gradually.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "k8s-rollout-undo",
+      "prompt": "What does kubectl rollout undo revert?",
+      "options": [
+        "Database state",
+        "Any ConfigMap changes",
+        "Node configuration",
+        "A retained Pod template, not databases or ConfigMaps"
+      ],
+      "answer": 3,
+      "explanation": "rollout undo reverts a retained Pod template only. Design migrations and rollback compatibility for data and configuration separately.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "k8s-set-env-template",
+      "prompt": "Which command from the book's example changes the Pod template and so starts a new rollout?",
+      "options": [
+        "kubectl set env deployment/web RELEASE=2",
+        "kubectl scale deployment/web --replicas=2",
+        "kubectl get deploy,rs,pods",
+        "kubectl rollout history deployment/web"
+      ],
+      "answer": 0,
+      "explanation": "set env changes the Pod template. scale changes replica intent, and get and rollout history only read information.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "k8s-clusterip",
+      "prompt": "What does a ClusterIP Service normally expose?",
+      "options": [
+        "A public load balancer",
+        "A stable virtual IP and DNS name inside the cluster",
+        "A port on every node",
+        "A DNS alias only"
+      ],
+      "answer": 1,
+      "explanation": "A ClusterIP Service normally exposes a stable virtual IP and DNS name inside the cluster. Its selector matches Pod labels.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "k8s-targetport",
+      "prompt": "Which Service field identifies the port on the selected Pods?",
+      "options": [
+        "port",
+        "nodePort",
+        "targetPort",
+        "clusterPort"
+      ],
+      "answer": 2,
+      "explanation": "port is the Service-facing port, targetPort identifies the port on the selected Pods, and nodePort applies only to suitable Service types.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "k8s-containerport-docs",
+      "prompt": "Does declaring containerPort open a host port?",
+      "options": [
+        "Yes, on every node",
+        "Yes, but only for NodePort Services",
+        "Only for Deployments",
+        "No; it is documentation and can support references"
+      ],
+      "answer": 3,
+      "explanation": "containerPort documents the port and can support references, but it does not itself open a host port.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "k8s-endpointslice",
+      "prompt": "How is a Service's endpoint information represented?",
+      "options": [
+        "EndpointSlices",
+        "ConfigMaps",
+        "Secrets",
+        "NetworkPolicies"
+      ],
+      "answer": 0,
+      "explanation": "EndpointSlices hold the endpoint information for a Service. Inspect them together with the selector labels when traffic fails.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "k8s-no-endpoints",
+      "prompt": "Why might a Service have no ready endpoints?",
+      "options": [
+        "Services need an Ingress first",
+        "The selector may not match the Pod labels, or the Pods may not be ready",
+        "DNS is disabled",
+        "Pods cannot carry labels"
+      ],
+      "answer": 1,
+      "explanation": "If endpoints are empty, the selector may not match or the Pods may not be ready. Inspect selector labels and endpoint readiness together.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "k8s-prefer-clusterip",
+      "prompt": "Which Service type does the book suggest until you have a deliberate exposure design?",
+      "options": [
+        "NodePort",
+        "LoadBalancer",
+        "ClusterIP",
+        "ExternalName"
+      ],
+      "answer": 2,
+      "explanation": "None of the other types guarantees safe public reachability, so prefer a ClusterIP until you have a deliberate exposure design.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "k8s-not-ping",
+      "prompt": "Why does the book warn against diagnosing Service connectivity by ping alone?",
+      "options": [
+        "ping is not installed on Linux",
+        "ping deletes endpoints",
+        "ping works only for Pods",
+        "Many Services do not answer ICMP"
+      ],
+      "answer": 3,
+      "explanation": "Verify the intended protocol from the intended source. A Service that ignores ping may still serve HTTP correctly.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "k8s-configmap-purpose",
+      "prompt": "What is a ConfigMap suitable for?",
+      "options": [
+        "Non-sensitive settings, through environment variables or mounted files",
+        "Production passwords",
+        "Container images",
+        "Private keys"
+      ],
+      "answer": 0,
+      "explanation": "Use a ConfigMap for non-sensitive settings. A Secret is the separate API resource intended for sensitive data.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "k8s-configmap-env-update",
+      "prompt": "Does editing a ConfigMap update the environment variables of an existing container?",
+      "options": [
+        "Yes, immediately",
+        "No; environment values are fixed at container start, so trigger a rollout",
+        "Yes, after one minute",
+        "Only when the value is a Secret"
+      ],
+      "answer": 1,
+      "explanation": "Environment values are fixed when a container starts. When using env variables, trigger a rollout so that new Pods receive the new values.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "k8s-base64-not-encryption",
+      "prompt": "Does base64 encoding make a Secret encrypted?",
+      "options": [
+        "Yes, it is a form of encryption",
+        "Yes, once RBAC is configured",
+        "No; base64 alone is not encryption",
+        "Only in kind clusters"
+      ],
+      "answer": 2,
+      "explanation": "base64 is only an encoding. Restrict RBAC, consider encryption at rest and use an approved external secret workflow where supported.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "k8s-secret-practice",
+      "prompt": "Which practice does the book recommend for Secrets?",
+      "options": [
+        "Commit them to Git for traceability",
+        "Print them in logs while debugging",
+        "Share them in screenshots",
+        "Restrict RBAC, consider encryption at rest and use an approved external secret workflow"
+      ],
+      "answer": 3,
+      "explanation": "Do not put credentials in Git, shell history, screenshots or logs. Restrict who can read Secrets and use approved secret tooling.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "k8s-subpath-updates",
+      "prompt": "Which kind of ConfigMap mount does not receive the usual updates?",
+      "options": [
+        "A subPath mount",
+        "A read-only mount",
+        "An emptyDir mount",
+        "A volume mount of the whole ConfigMap"
+      ],
+      "answer": 0,
+      "explanation": "Mounted configuration may refresh eventually, but subPath mounts do not receive the usual updates. Applications may also need to reload.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "k8s-emptydir-deleted",
+      "prompt": "What happens to an emptyDir volume when its Pod is deleted?",
+      "options": [
+        "It becomes a PersistentVolume",
+        "It is deleted with the Pod",
+        "It is kept for 24 hours",
+        "It moves to another Pod"
+      ],
+      "answer": 1,
+      "explanation": "An emptyDir lives as long as the Pod, so do not store business-critical durable data in it. It does survive container restarts within the same Pod.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "k8s-pvc-request",
+      "prompt": "Which object requests persistent storage with a capacity and an access mode?",
+      "options": [
+        "A StorageClass",
+        "A ConfigMap",
+        "A PersistentVolumeClaim",
+        "A Secret"
+      ],
+      "answer": 2,
+      "explanation": "A PersistentVolumeClaim requests capacity and an access mode. It can bind to an existing PV or be dynamically provisioned.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "k8s-dynamic-provisioning",
+      "prompt": "What determines dynamic provisioning of a PersistentVolumeClaim?",
+      "options": [
+        "The kubelet",
+        "A Service",
+        "The Deployment's replica count",
+        "The StorageClass and its provisioner"
+      ],
+      "answer": 3,
+      "explanation": "A claim can be dynamically provisioned through a StorageClass. Actual durability and reclaim policy depend on the cluster and storage provider.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "k8s-statefulset",
+      "prompt": "What do StatefulSets offer for appropriate stateful applications?",
+      "options": [
+        "Stable identities and claim templates",
+        "Automatic backups",
+        "Public ingress",
+        "Unlimited free storage"
+      ],
+      "answer": 0,
+      "explanation": "StatefulSets provide stable identities and claim templates. Storage, backups, restoration and failover are still separate design requirements.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "k8s-volume-not-backup",
+      "prompt": "Is a volume by itself a backup?",
+      "options": [
+        "Yes, volumes are replicated",
+        "No; backups, restoration and failover are separate design requirements",
+        "Yes, once the claim is Bound",
+        "Only an emptyDir is a backup"
+      ],
+      "answer": 1,
+      "explanation": "A volume alone is not a backup. A Bound claim shows that storage was provided, not that the data can be restored.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "k8s-readiness-traffic",
+      "prompt": "Which probe determines whether a Pod is eligible for normal Service traffic?",
+      "options": [
+        "Startup",
+        "Liveness",
+        "Readiness",
+        "Exec"
+      ],
+      "answer": 2,
+      "explanation": "Readiness decides eligibility for Service traffic. Liveness identifies a container to restart, and startup defers the other probes until initialization succeeds.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "k8s-liveness",
+      "prompt": "What does a liveness probe identify?",
+      "options": [
+        "A Pod that should be removed from Service traffic",
+        "A slow image pull",
+        "A missing Service",
+        "A container that should be restarted after failure thresholds"
+      ],
+      "answer": 3,
+      "explanation": "Liveness identifies a container that should be restarted after failure thresholds. Do not use the same deep downstream check for every probe.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "k8s-resource-requests",
+      "prompt": "Which resource value informs scheduling?",
+      "options": [
+        "Requests",
+        "Limits",
+        "Labels",
+        "Annotations"
+      ],
+      "answer": 0,
+      "explanation": "Requests inform scheduling and resource accounting. A Pod can remain Pending when its requests cannot fit.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "k8s-memory-limit",
+      "prompt": "What may happen when a container exceeds its memory limit?",
+      "options": [
+        "It is throttled",
+        "OOM termination",
+        "The node is deleted",
+        "It is given more memory"
+      ],
+      "answer": 1,
+      "explanation": "Memory limits can lead to OOM termination, while CPU limits can constrain execution through throttling. Avoid tiny memory limits that cause repeated OOM kills.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "k8s-pending-requests",
+      "prompt": "Why might a Pod remain Pending?",
+      "options": [
+        "Its container exited with code 7",
+        "Its Service has no ports",
+        "Its resource requests cannot fit",
+        "Its ConfigMap is empty"
+      ],
+      "answer": 2,
+      "explanation": "A Pod can remain Pending when its requests cannot fit. Scheduling events and resource requests are the first evidence to inspect.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "k8s-kubectl-top",
+      "prompt": "What does kubectl top require?",
+      "options": [
+        "An Ingress controller",
+        "A StatefulSet",
+        "A CronJob",
+        "A working metrics pipeline"
+      ],
+      "answer": 3,
+      "explanation": "kubectl top requires a working metrics pipeline. Lab 07 needs no metrics server.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "k8s-job-purpose",
+      "prompt": "What does a Job manage?",
+      "options": [
+        "Pods until the desired number of successful completions is reached",
+        "A web process that must stay alive",
+        "A Service's endpoints",
+        "A PersistentVolume"
+      ],
+      "answer": 0,
+      "explanation": "A Job manages one or more Pods until the desired completions are reached. It is for work that completes rather than a process that stays alive.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "k8s-cronjob-creates",
+      "prompt": "What does a CronJob create?",
+      "options": [
+        "Deployments on a schedule",
+        "Jobs on a schedule",
+        "Services on a schedule",
+        "Namespaces on a schedule"
+      ],
+      "answer": 1,
+      "explanation": "A CronJob creates Jobs on a schedule. The companion lab's CronJob is suspended so that it creates no scheduled Job.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "k8s-cronjob-suspend",
+      "prompt": "What does suspend do on a CronJob?",
+      "options": [
+        "Cancels any running Jobs",
+        "Deletes the CronJob",
+        "Pauses future scheduling but does not stop existing Jobs",
+        "Scales the CronJob to zero replicas"
+      ],
+      "answer": 2,
+      "explanation": "suspend pauses future scheduling, but existing Jobs are not stopped.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "k8s-idempotent-retries",
+      "prompt": "Why should retryable work be designed to be idempotent?",
+      "options": [
+        "Jobs never retry",
+        "Retries are always free",
+        "Kubernetes deduplicates side effects itself",
+        "Retries may repeat business effects"
+      ],
+      "answer": 3,
+      "explanation": "A Job can start another Pod after failure, so processing may run more than once. Use stable business identifiers and do not assume exactly-once execution.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "k8s-port-forward-purpose",
+      "prompt": "What is kubectl port-forward intended for?",
+      "options": [
+        "Temporary local access through the API to a selected Pod",
+        "Production ingress",
+        "Public exposure of a Service",
+        "Changing a NetworkPolicy"
+      ],
+      "answer": 0,
+      "explanation": "port-forward establishes a temporary connection through the API. It is not a production ingress mechanism, and it does not prove normal dataplane policy.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "k8s-ingress-controller",
+      "prompt": "Does an Ingress resource on its own start a controller?",
+      "options": [
+        "Yes, the API server starts one",
+        "No; an Ingress controller must implement it",
+        "Yes, if TLS is configured",
+        "Yes, in every cluster"
+      ],
+      "answer": 1,
+      "explanation": "An Ingress only expresses routing rules for HTTP(S). A controller has to implement those rules.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "k8s-netpol-enforcement",
+      "prompt": "What implements NetworkPolicy enforcement?",
+      "options": [
+        "The API server alone",
+        "kubectl",
+        "A supporting network implementation",
+        "The scheduler"
+      ],
+      "answer": 2,
+      "explanation": "Enforcement requires a supporting network implementation. A NetworkPolicy object alone does not prove that traffic is protected.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "k8s-netpol-additive",
+      "prompt": "How do NetworkPolicies combine?",
+      "options": [
+        "They override each other in alphabetical order",
+        "Only the most recent policy applies",
+        "Each one replaces the default",
+        "Additively; a policy selecting no Pods changes nothing"
+      ],
+      "answer": 3,
+      "explanation": "Policies combine additively. Start with a traffic inventory and test from both allowed and denied sources.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "k8s-role-namespaced",
+      "prompt": "What does a Role describe?",
+      "options": [
+        "Namespaced rules",
+        "Rules for the whole cluster only",
+        "A Linux user ID",
+        "A container image"
+      ],
+      "answer": 0,
+      "explanation": "A Role describes namespaced rules. A ClusterRole describes cluster-wide resources or reusable rules.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "k8s-rolebinding-scope",
+      "prompt": "Is a RoleBinding namespaced?",
+      "options": [
+        "No, it is always cluster-wide",
+        "Yes; it grants a Role or ClusterRole within a namespace",
+        "Only when it names a ServiceAccount",
+        "Only in kube-system"
+      ],
+      "answer": 1,
+      "explanation": "A RoleBinding grants a Role or ClusterRole within a namespace. A ClusterRoleBinding is the one that grants cluster-wide.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "k8s-sa-not-uid",
+      "prompt": "Does a ServiceAccount mean a process UID?",
+      "options": [
+        "Yes, they are the same",
+        "Yes, for non-root Pods",
+        "No; a ServiceAccount is not a Linux UID",
+        "Only for Jobs"
+      ],
+      "answer": 2,
+      "explanation": "A ServiceAccount is an identity for the Kubernetes API, not a Linux UID. The process UID is a separate workload security setting.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "k8s-authz-vs-admission",
+      "prompt": "How do authorization and admission differ?",
+      "options": [
+        "They are identical",
+        "Admission runs before authentication",
+        "Authorization applies to Pods only",
+        "Authorization decides whether an identity may perform a verb on a resource; admission can reject or mutate changes"
+      ],
+      "answer": 3,
+      "explanation": "Authorization decides what an identity may do, and admission evaluates proposed changes after authorization. RBAC does not replace admission controls.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "k8s-token-mount",
+      "prompt": "What does the book advise when a workload needs no Kubernetes API access?",
+      "options": [
+        "Avoid automatic service account token mounts",
+        "Grant it cluster-admin anyway",
+        "Mount the token read-only",
+        "Share one ServiceAccount across all workloads"
+      ],
+      "answer": 0,
+      "explanation": "Avoid automatic token mounts when no API access is needed. Lab 10 checks that the practice Pod runs without a mounted API token.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "k8s-no-cluster-admin",
+      "prompt": "What does the book say not to add just to make an exercise pass?",
+      "options": [
+        "A Role",
+        "Cluster-admin, privileged Pods or host mounts",
+        "A kubectl auth can-i check",
+        "A RoleBinding in the practice namespace"
+      ],
+      "answer": 1,
+      "explanation": "If authorization denies an action, stop and use an authorized environment instead of escalating permissions.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "k8s-crashloop-not-phase",
+      "prompt": "Is CrashLoopBackOff a Pod phase?",
+      "options": [
+        "Yes, it is a Pod phase",
+        "Yes, but only for Jobs",
+        "No; it indicates recurring container failure with backoff",
+        "Only before scheduling"
+      ],
+      "answer": 2,
+      "explanation": "CrashLoopBackOff describes a container that keeps failing, with backoff between restarts. It is not a Pod phase.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "k8s-logs-previous",
+      "prompt": "How do you read the logs of the previous terminated container?",
+      "options": [
+        "kubectl rollout undo",
+        "kubectl exec --previous",
+        "kubectl get events --previous",
+        "kubectl logs --previous"
+      ],
+      "answer": 3,
+      "explanation": "logs --previous shows the preceding terminated container's output when it is available.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "k8s-imagepullbackoff",
+      "prompt": "What does ImagePullBackOff indicate?",
+      "options": [
+        "Repeated failure to pull the image",
+        "A failed readiness probe",
+        "A full disk on the node",
+        "A missing RBAC Role"
+      ],
+      "answer": 0,
+      "explanation": "ImagePullBackOff indicates repeated pull failure. Check the image reference, registry access, architecture and pull policy.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "k8s-delete-evidence",
+      "prompt": "Why should you avoid deleting a failed Pod before recording evidence?",
+      "options": [
+        "It deletes the Deployment",
+        "It can remove evidence",
+        "It changes the kubectl context",
+        "It scales the cluster down"
+      ],
+      "answer": 1,
+      "explanation": "Deleting a failed Pod can remove evidence. Capture sanitized diagnostics first, and never publish credentials or sensitive logs.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "k8s-one-change",
+      "prompt": "How does the book advise changing things while troubleshooting?",
+      "options": [
+        "Change several things at once to save time",
+        "Delete and recreate everything",
+        "One suspected cause at a time, observing evidence after each change",
+        "Restart the nodes first"
+      ],
+      "answer": 2,
+      "explanation": "Make a minimal change, observe the evidence and record the exact version and configuration.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "k8s-restart-never",
+      "prompt": "Why does the Lab 11 failure Pod use restartPolicy Never?",
+      "options": [
+        "To make it restart forever",
+        "To expose a port",
+        "To mount a volume",
+        "So the failure is observable"
+      ],
+      "answer": 3,
+      "explanation": "With restartPolicy Never the Pod stays Failed with exit code 7, so the evidence can be read. A deliberate failure test succeeds only when the expected failure is detected.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "k8s-service-in-front",
+      "prompt": "Why use a Service in front of Pods?",
+      "options": [
+        "It provides a stable name and backend selection",
+        "It builds the images",
+        "It stores Secrets",
+        "It runs scheduled work"
+      ],
+      "answer": 0,
+      "explanation": "Pods are replaceable, so a Service gives clients a stable name and selects the backend Pods by label.",
+      "reference": "Chapter 12"
+    },
+    {
+      "id": "k8s-capstone-readiness",
+      "prompt": "Which contract controls traffic readiness in the capstone?",
+      "options": [
+        "The Service type",
+        "The readiness probe",
+        "The CronJob schedule",
+        "The Namespace name"
+      ],
+      "answer": 1,
+      "explanation": "The readiness probe tells Kubernetes when a Pod may receive Service traffic. The capstone also declares liveness probes and resource budgets.",
+      "reference": "Chapter 12"
+    },
+    {
+      "id": "k8s-pf-not-release",
+      "prompt": "Why is port-forward not the release architecture?",
+      "options": [
+        "It is too fast",
+        "It needs a CronJob",
+        "It is temporary local diagnostic access",
+        "It only works with Jobs"
+      ],
+      "answer": 2,
+      "explanation": "port-forward is temporary local diagnostic access. A release needs a proper design for Services, ingress, TLS and policy.",
+      "reference": "Chapter 12"
+    },
+    {
+      "id": "k8s-capstone-404",
+      "prompt": "What does the capstone application return for an unknown path?",
+      "options": [
+        "HTTP 302",
+        "HTTP 200",
+        "HTTP 500",
+        "HTTP 404"
+      ],
+      "answer": 3,
+      "explanation": "The application serves /health and /summary and returns 404 for unknown paths. Lab 12 checks all three.",
+      "reference": "Chapter 12"
+    },
+    {
+      "id": "k8s-capstone-configmap",
+      "prompt": "How does the capstone supply its application source to the Pods?",
+      "options": [
+        "A ConfigMap mounts the Python source, as a learning convenience",
+        "It is baked into a private production image",
+        "It downloads the source at startup",
+        "It is typed into each Pod by hand"
+      ],
+      "answer": 0,
+      "explanation": "A ConfigMap mounts the Python source. This is a learning convenience and not a recommended production packaging strategy.",
+      "reference": "Chapter 12"
+    },
+    {
+      "id": "k8s-runner-pins-context",
+      "prompt": "How does the supplied lab runner limit its effect on your clusters?",
+      "options": [
+        "It runs with cluster-admin on every context",
+        "It pins an explicit context and creates a fresh namespace for each lab",
+        "It edits your kubeconfig",
+        "It runs only against production"
+      ],
+      "answer": 1,
+      "explanation": "The runner pins the context explicitly, never changes your current context, and requests deletion only of the namespace it created.",
+      "reference": "Before you start"
+    }
+  ]
+}
