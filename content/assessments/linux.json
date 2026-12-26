@@ -1,7 +1,7 @@
 {
   "id": "linux",
   "slug": "linux",
-  "version": "2026-12-25.2",
+  "version": "2026-12-26.1",
   "subject": { "type": "book", "ref": "linux-the-essential-20" },
   "certificateCode": "LINUX",
   "description": "Check what you learned from Linux: The Essential 20%. Twenty-five multiple-choice questions on the shell, files, permissions, processes, networking, packages, text processing, scripting and troubleshooting.",
@@ -344,16 +344,21 @@
         "Removes only the empty directories inside projects"
       ],
       "answer": 1,
-      "explanation": "rm -r deletes a directory tree recursively and permanently. Check the path, and prefer a practice directory, before running destructive commands.",
-      "reference": "Chapter 4"
+      "explanation": "rm -r deletes a directory tree recursively and permanently: as the book notes, rm does not normally move anything into a trash folder. Check the target first, and practise in a disposable directory.",
+      "reference": "Chapter 3"
     },
     {
-      "id": "linux-cp-directory",
-      "prompt": "Which command copies a directory together with its contents?",
-      "options": ["cp source/ dest/", "mv -r source dest", "cp -r source dest", "copy -R source dest"],
-      "answer": 2,
-      "explanation": "cp needs the -r (recursive) option to copy directories. mv does not take -r, and copy is not a standard Linux command.",
-      "reference": "Chapter 4"
+      "id": "linux-interactive-flag",
+      "prompt": "What does the -i option do in `mv -i source dest` and `rm -i file`?",
+      "options": [
+        "It makes the command ignore errors",
+        "It asks for confirmation before overwriting or removing",
+        "It runs the command in the background",
+        "It includes hidden files"
+      ],
+      "answer": 1,
+      "explanation": "-i is the interactive option: mv prompts before overwriting an existing destination and rm prompts before removing a file. It is a safer way to practise file operations.",
+      "reference": "Chapter 3"
     },
     {
       "id": "linux-mv-rename",
@@ -366,7 +371,7 @@
       ],
       "answer": 1,
       "explanation": "mv moves or renames. Within one directory, moving to a new name is simply a rename.",
-      "reference": "Chapter 4"
+      "reference": "Chapter 3"
     },
     {
       "id": "linux-find-name",
@@ -382,7 +387,7 @@
       "options": ["tail -n 20 app.log", "head -n 20 app.log", "wc -n 20 app.log", "cat -20 app.log"],
       "answer": 0,
       "explanation": "tail prints the end of a file and -n sets the number of lines. head shows the beginning instead.",
-      "reference": "Chapter 11"
+      "reference": "Chapter 4"
     },
     {
       "id": "linux-tail-follow",
@@ -395,7 +400,7 @@
       ],
       "answer": 2,
       "explanation": "tail -f follows a file, which is useful for watching a log while you reproduce a problem. Press Ctrl+C to stop it.",
-      "reference": "Chapter 11"
+      "reference": "Chapter 4"
     },
     {
       "id": "linux-wc-lines",
@@ -424,7 +429,7 @@
       "options": ["whoami", "uname -a", "id", "hostname"],
       "answer": 2,
       "explanation": "id prints the numeric user and group IDs and the group memberships. whoami prints only the user name.",
-      "reference": "Chapter 5"
+      "reference": "Chapter 1"
     },
     {
       "id": "linux-chown",
@@ -466,7 +471,7 @@
       "options": ["free -h", "ls -s /", "df -h", "uptime"],
       "answer": 2,
       "explanation": "df reports filesystem usage and -h makes sizes human-readable. free reports memory, not disk space.",
-      "reference": "Chapter 11"
+      "reference": "Chapter 6"
     },
     {
       "id": "linux-free-memory",
@@ -509,29 +514,16 @@
       "reference": "Chapter 7"
     },
     {
-      "id": "linux-ping-purpose",
-      "prompt": "What does `ping` mainly tell you?",
+      "id": "linux-ip-route-get",
+      "prompt": "What does `ip route get 192.0.2.10` do?",
       "options": [
-        "Which process owns a port",
-        "Which DNS server is configured",
-        "How fast the local disk is",
-        "Whether a host answers network echo requests and how long replies take"
+        "Sends test packets to 192.0.2.10 and times the replies",
+        "Shows which route the system would choose for that destination, without sending packets to it",
+        "Looks up the DNS name of 192.0.2.10",
+        "Lists the programs that are listening on 192.0.2.10"
       ],
-      "answer": 3,
-      "explanation": "ping sends ICMP echo requests. A host can still be healthy while blocking ping, so combine it with other checks such as curl or ss.",
-      "reference": "Chapter 7"
-    },
-    {
-      "id": "linux-curl-head",
-      "prompt": "What does `curl -I http://127.0.0.1:8080/` retrieve?",
-      "options": [
-        "Only the HTTP response headers",
-        "The server's IP address only",
-        "A directory listing of the server",
-        "The server's TLS certificate chain"
-      ],
-      "answer": 0,
-      "explanation": "curl -I sends a HEAD request and prints the status line and headers, which is a quick way to see whether an HTTP service answers.",
+      "answer": 1,
+      "explanation": "ip route get asks the kernel which route it would use for a destination without sending packets to it. 192.0.2.x is a documentation address range, so it is safe to use in examples.",
       "reference": "Chapter 7"
     },
     {
@@ -548,12 +540,30 @@
       "reference": "Chapter 8"
     },
     {
-      "id": "linux-apt-installed",
-      "prompt": "Which command lists the packages installed on an Ubuntu or Debian system?",
-      "options": ["rpm -qa", "apt list --installed", "dnf list --available", "apt search --installed-only"],
-      "answer": 1,
-      "explanation": "apt list --installed shows installed packages on APT-based systems. rpm -qa is the equivalent on RPM-based distributions such as RHEL.",
+      "id": "linux-apt-vs-dpkg",
+      "prompt": "On Debian and Ubuntu, how do APT and dpkg differ?",
+      "options": [
+        "dpkg downloads packages from repositories and resolves dependencies; APT only reads local files",
+        "APT is used only on RHEL-family distributions; dpkg only on Debian",
+        "APT works with configured repositories and resolves dependencies; dpkg is the underlying utility for individual Debian packages and installed package data",
+        "They are two names for the same command"
+      ],
+      "answer": 2,
+      "explanation": "APT manages packages from configured repositories and resolves dependencies, while dpkg is the lower-level utility for Debian package files and the installed-package database. Tools such as dpkg-query can show what is installed.",
       "reference": "Chapter 8"
+    },
+    {
+      "id": "linux-df-vs-du",
+      "prompt": "What is the difference between `df -h` and `du -sh .`?",
+      "options": [
+        "They are identical; du is the older name for df",
+        "df lists deleted files; du lists hidden files",
+        "df works only on removable disks; du works only on the root filesystem",
+        "df reports the capacity and use of a mounted filesystem; du estimates the space used by the files under a directory"
+      ],
+      "answer": 3,
+      "explanation": "df reports the capacity of the mounted filesystem, while du estimates the space occupied by directory contents, so the two can report very different numbers.",
+      "reference": "Chapter 3"
     },
     {
       "id": "linux-awk-field",
@@ -587,7 +597,7 @@
       ],
       "answer": 3,
       "explanation": "Unquoted expansions are split on whitespace and may be expanded as patterns. Quoting keeps a value together as a single argument.",
-      "reference": "Chapter 10"
+      "reference": "Chapter 3"
     },
     {
       "id": "linux-exit-status-variable",
@@ -600,7 +610,7 @@
       ],
       "answer": 2,
       "explanation": "$? is the exit status of the last command; 0 conventionally means success. Scripts use it, or an if statement, to react to failures.",
-      "reference": "Chapter 10"
+      "reference": "Chapter 9"
     },
     {
       "id": "linux-pipefail",
@@ -613,7 +623,7 @@
       ],
       "answer": 1,
       "explanation": "Without pipefail, a pipeline's status is the status of its last command, which can hide an earlier failure.",
-      "reference": "Chapter 10"
+      "reference": "Chapters 9 and 10"
     },
     {
       "id": "linux-path-variable",

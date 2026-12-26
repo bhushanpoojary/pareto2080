@@ -175,6 +175,7 @@ node scripts/certificate-admin.mjs delete P2080-LINUX-XXXX-XXXX-XXXX   # record 
 
 ### Adding an assessment for another book or path
 
+Use the `add-book-release` skill (`.github/skills/add-book-release/SKILL.md`): it covers the PDF, catalogue entry, question authoring rules, the helper scripts (`scripts/extract-book-text.py`, `scripts/new-assessment.mjs`, `scripts/check-assessment-coverage.py`) and live verification. In short:
 1. Copy `content/assessments/linux.json` (for example to `docker.json`). Set `id`, `slug`, `certificateCode` (short and uppercase, used in certificate IDs) and `subject`: `{ "type": "book", "ref": "<book slug>" }` or `{ "type": "path", "ref": "<technology id>" }`.
 2. Write at least 25 questions; a bigger bank makes retakes more varied because each attempt samples 25. Each question has four `options`, an `answer` (index 0-3) and an `explanation`. Spread correct answers across positions.
 3. Register the file in `content/assessments/index.ts`.

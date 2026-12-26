@@ -73,6 +73,9 @@ jobs:
         with:
           app-name: ${{ env.AZURE_WEBAPP_NAME }}
           package: deploy
+          # Remove files from earlier deployments first. Next.js keeps a runtime page cache
+          # (.next/server/route-cache) on disk that otherwise outlives a deploy and serves stale pages.
+          clean: true
 
       - name: Smoke test
         run: |

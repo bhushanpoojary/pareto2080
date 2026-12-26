@@ -114,5 +114,10 @@ Principles: domain is framework-free (SRP / DIP); pages depend on `CatalogueRepo
 - [ ] Review the privacy notice wording and the 33 new Linux questions for accuracy
 - [ ] Choose the first sample chapter (not needed while the whole Linux book is free)
 
+- [x] Reviewed the Linux question bank against the book text: replaced 4 questions that tested things the book does not teach (`ping`, `curl -I`, `cp -r`, `apt list`), corrected 11 chapter references, bank version bumped
+- [x] Reviewed and tightened the privacy notice (controller, rights, misspelt names, attempt records)
+- [x] `add-book-release` skill and helper scripts for publishing a new PDF with its question bank
+- [x] Fixed stale pages after deploys (Next.js on-disk route cache): deploy step now uses `clean: true`
+
 ### Retired
 - ~~Deploy `out/` to a static host~~ replaced by the Azure App Service pipeline

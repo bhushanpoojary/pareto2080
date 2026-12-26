@@ -13,6 +13,18 @@ const slug = (text: string) => `h-${text.replace(/\W+/g, "-").toLowerCase()}`;
 
 const sections: { title: string; body: React.ReactNode }[] = [
   {
+    title: "Who runs this site",
+    body: (
+      <p>
+        Pareto2080 is run by Bhushan Poojary, the author and publisher. You can reach him at{" "}
+        <a href={`mailto:${site.contact.email}`} className="font-semibold text-brand-700 underline underline-offset-2">
+          {site.contact.email}
+        </a>
+        .
+      </p>
+    ),
+  },
+  {
     title: "The short version",
     body: (
       <p>
@@ -32,7 +44,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
     title: "Assessments",
     body: (
       <p>
-        When you start an assessment, our server records a random attempt ID, which questions you were shown, the answers you give, your score and timestamps. This record has no name, email address or other identifier. It is used to score the attempt, show you your results and decide whether a certificate can be issued.
+        When you start an assessment, our server records a random attempt ID, which questions you were shown, the answers you give, your score and timestamps. This record has no name, email address or other identifier. It is used to score the attempt, show you your results and decide whether a certificate can be issued. Attempt records are not published, and we may delete them at any time.
       </p>
     ),
   },
@@ -65,13 +77,13 @@ const sections: { title: string; body: React.ReactNode }[] = [
   },
   {
     title: "Email",
-    body: <p>The email links open your own email application. If you write to us, we keep your message and address only to reply to you.</p>,
+    body: <p>The email links open your own email application. If you write to us, we use your message and address only to reply to you.</p>,
   },
   {
-    title: "Asking for removal",
+    title: "Asking for removal or correction",
     body: (
       <p>
-        To have a certificate revoked or deleted, email{" "}
+        You can ask us to revoke or delete a certificate, or to tell you what we hold about it. If your name was misspelt, ask us to revoke the certificate and you can create a new one. Email{" "}
         <a
           href={`mailto:${site.contact.email}?subject=${encodeURIComponent("Certificate removal request")}`}
           className="font-semibold text-brand-700 underline underline-offset-2"
@@ -88,7 +100,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHeader eyebrow="Privacy" title="What we store and why">
-        Plain-language notice, last updated 25 December 2026.
+        Plain-language notice, last updated 26 December 2026.
       </PageHeader>
       <Container className="max-w-3xl py-12">
         <div className="space-y-10">
