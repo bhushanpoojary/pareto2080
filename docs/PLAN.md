@@ -106,7 +106,7 @@ Principles: domain is framework-free (SRP / DIP); pages depend on `CatalogueRepo
 - [x] Final companion run on Ubuntu 24.04 LTS (WSL2, non-root): 90/90 syntax, ShellCheck 0.9.0 20/20, runtime 12/12
 - [x] Site text updated to say the final checks passed
 - [ ] Independent external technical/editorial review (recommended, not recorded)
-- [ ] Update page 2 of the book PDF (it still says the ShellCheck rerun is pending), then replace `public/downloads/linux-the-essential-20-free.pdf`
+- [x] Update page 2 of the book PDF (done 26 Dec 2026: only page 2 changed; 91 pages, 26 links and TOC intact), then replace `public/downloads/linux-the-essential-20-free.pdf`. Updated DOCX and PDF are in `Pareto2080\Final\updated-2026-12-26\`; originals untouched
 - [ ] Decide the final status label ("Available" instead of "release candidate") in `src/data/books.ts`
 
 ### Needs the author (cannot be done from here)
