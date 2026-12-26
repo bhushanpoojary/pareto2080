@@ -1,0 +1,884 @@
+{
+  "id": "openshift",
+  "slug": "openshift",
+  "version": "2026-12-26.1",
+  "subject": { "type": "book", "ref": "openshift-the-essential-20" },
+  "certificateCode": "OPENSHIFT",
+  "description": "Check what you learned from OpenShift: The Essential 20%. Twenty-five multiple-choice questions on projects, Routes, Security Context Constraints, ImageStreams, builds, configuration, quotas, Operators and troubleshooting.",
+  "questionCount": 25,
+  "durationMinutes": 30,
+  "passMarkPercent": 80,
+  "questions": [
+    {
+      "id": "os-platform-not-format",
+      "prompt": "How does the book describe OpenShift?",
+      "options": [
+        "An application platform built on Kubernetes, not a different container format",
+        "A replacement for the Kubernetes API",
+        "A separate container image format",
+        "A Linux distribution for developers"
+      ],
+      "answer": 0,
+      "explanation": "OpenShift is an application platform built on Kubernetes. It adds platform components, security admission and developer workflows, and it uses the same container images.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "os-shared-objects",
+      "prompt": "Which objects work through Kubernetes APIs on OpenShift?",
+      "options": [
+        "Only Routes",
+        "Pods, Deployments, Services, ConfigMaps, Secrets, Jobs and PVCs",
+        "None; OpenShift replaces them all",
+        "Only ImageStreams"
+      ],
+      "answer": 1,
+      "explanation": "The core workload objects work through Kubernetes APIs. OpenShift adds further APIs such as Routes, ImageStreams and BuildConfigs on top.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "os-deployments-supported",
+      "prompt": "Does OpenShift replace Kubernetes Deployments?",
+      "options": [
+        "Yes, it replaces them with DeploymentConfig",
+        "Yes, for stateless applications only",
+        "No; standard Deployments are supported",
+        "Only on Azure Red Hat OpenShift"
+      ],
+      "answer": 2,
+      "explanation": "Standard apps/v1 Deployments are supported on OpenShift, and the book prefers them for new workloads.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "os-platform-operators",
+      "prompt": "What do the cluster's platform Operators manage?",
+      "options": [
+        "Application source code",
+        "Developers' laptops",
+        "Only Secrets",
+        "Components such as networking, authentication and ingress"
+      ],
+      "answer": 3,
+      "explanation": "Platform Operators manage core components such as networking, authentication and ingress. Developers usually do not administer these directly.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "os-runtime-crio",
+      "prompt": "Which container runtime do nodes use in OpenShift Container Platform, according to the book?",
+      "options": [
+        "CRI-O",
+        "Docker Engine only",
+        "Podman only",
+        "A runtime built into kubectl"
+      ],
+      "answer": 0,
+      "explanation": "Nodes run the kubelet and a supported container runtime, which is CRI-O in OpenShift Container Platform.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "os-policy-owner",
+      "prompt": "Who owns cluster-wide security policy?",
+      "options": [
+        "Every developer on the cluster",
+        "Authorized platform administrators",
+        "The Route",
+        "The container image"
+      ],
+      "answer": 1,
+      "explanation": "Developers own application code, configuration and namespace-level resources, while platform teams own shared cluster policies and infrastructure.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "os-aro",
+      "prompt": "What is Azure Red Hat OpenShift (ARO), according to the book?",
+      "options": [
+        "A separate application API",
+        "A container image registry",
+        "A managed service with a shared responsibility model",
+        "A command-line tool"
+      ],
+      "answer": 2,
+      "explanation": "ARO is a managed service with a shared responsibility model, not a separate application API. Check your organization's documented boundaries.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "os-no-token-in-commands",
+      "prompt": "What does the book say about access tokens when you sign in with oc?",
+      "options": [
+        "Put them in screenshots as evidence",
+        "Paste them into shared commands",
+        "Store them in the book's examples",
+        "Never place an access token in a book, screenshot or copied command"
+      ],
+      "answer": 3,
+      "explanation": "Sign in with the approved method and keep tokens out of anything that can be shared.",
+      "reference": "Chapter 1"
+    },
+    {
+      "id": "os-project-namespace",
+      "prompt": "What does an OpenShift Project represent?",
+      "options": [
+        "A Kubernetes namespace with additional platform metadata and access-management workflow",
+        "A cluster node",
+        "A container image",
+        "A Route"
+      ],
+      "answer": 0,
+      "explanation": "A project represents a namespace, so it scopes names, policies and many resources. It does not make every action authorized.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "os-menu-not-permission",
+      "prompt": "Does seeing a menu in the web console imply that you have permission to use it?",
+      "options": [
+        "Yes, menus appear only when permitted",
+        "No; menus and features vary with version, role and plugins, and do not grant authorization",
+        "Yes, in the Developer perspective",
+        "Only for administrators"
+      ],
+      "answer": 1,
+      "explanation": "Available features vary with version, role and installed console plugins, and a project does not make every action authorized.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "os-console-and-cli",
+      "prompt": "How does the book suggest using the console together with oc?",
+      "options": [
+        "Use only the console",
+        "Use only oc",
+        "Use the console to see relationships and health, then oc get, describe and logs for reproducible evidence",
+        "Avoid both and edit etcd"
+      ],
+      "answer": 2,
+      "explanation": "The console is good for relationship and health views, while oc commands give reproducible evidence you can record.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "os-yaml-source-control",
+      "prompt": "Why keep YAML in source control?",
+      "options": [
+        "The API requires it",
+        "It reduces image size",
+        "It removes the need for RBAC",
+        "Repeatability and a reviewable change history"
+      ],
+      "answer": 3,
+      "explanation": "Version-controlled declarations make changes repeatable and reviewable, rather than relying on clicks in an interface.",
+      "reference": "Chapter 2"
+    },
+    {
+      "id": "os-prefer-deployment",
+      "prompt": "Which controller type does the book prefer for new stateless workloads?",
+      "options": [
+        "An apps/v1 Deployment",
+        "A DeploymentConfig",
+        "A bare Pod",
+        "A CronJob"
+      ],
+      "answer": 0,
+      "explanation": "Use apps/v1 Deployment for new stateless workloads and validate the actual rollout.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "os-deploymentconfig",
+      "prompt": "What does the book say about DeploymentConfig?",
+      "options": [
+        "It is the recommended type for all new workloads",
+        "It is an OpenShift-specific legacy type, deprecated for new workloads in current documentation",
+        "It is a core Kubernetes type",
+        "It builds images from source"
+      ],
+      "answer": 1,
+      "explanation": "DeploymentConfig has different controller behavior and triggers, and existing estates may still use it. The series uses apps/v1 Deployments unless a documented dependency requires otherwise.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "os-new-revision",
+      "prompt": "What usually creates a new ReplicaSet and revision of a Deployment?",
+      "options": [
+        "Scaling the replica count",
+        "Reading the rollout history",
+        "Changing the Pod template",
+        "Running oc get"
+      ],
+      "answer": 2,
+      "explanation": "Changing the Pod template usually creates a new ReplicaSet. Changing the replica count does not.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "os-undo-external-data",
+      "prompt": "Does oc rollout undo roll back external data?",
+      "options": [
+        "Yes, including databases",
+        "Yes, including ConfigMaps",
+        "Only in production",
+        "No; an image rollback does not rewind databases"
+      ],
+      "answer": 3,
+      "explanation": "A rollback reverts the Pod template. Plan data migrations and application compatibility separately.",
+      "reference": "Chapter 3"
+    },
+    {
+      "id": "os-route-not-service",
+      "prompt": "What is a Route, according to the book?",
+      "options": [
+        "A platform-managed application entry point, not a replacement for the Service",
+        "A replacement for Services",
+        "A node network interface",
+        "An image registry"
+      ],
+      "answer": 0,
+      "explanation": "A Route is an entry point managed by the platform. It refers to a Service and its target port, so the Service still matters.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "os-route-references",
+      "prompt": "Which object does a Route reference?",
+      "options": [
+        "A Pod directly",
+        "A Service and its target port",
+        "A PersistentVolumeClaim",
+        "A BuildConfig"
+      ],
+      "answer": 1,
+      "explanation": "The Route refers to a Service and a target port, and the router uses the Service's ready endpoints to reach the Pods.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "os-edge-tls",
+      "prompt": "What does edge TLS termination do?",
+      "options": [
+        "Passes encrypted traffic through untouched",
+        "Opens a separate TLS connection to the backend",
+        "Terminates client TLS at the router; backend traffic may be plain HTTP",
+        "Disables TLS completely"
+      ],
+      "answer": 2,
+      "explanation": "Edge terminates TLS at the router, so traffic from the router to the Pod may be unencrypted. Edge TLS does not mean router-to-Pod traffic is encrypted.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "os-reencrypt-tls",
+      "prompt": "Which Route TLS mode terminates client TLS and opens a separate TLS connection to a trusted backend?",
+      "options": [
+        "Edge",
+        "Passthrough",
+        "Plain HTTP",
+        "Re-encrypt"
+      ],
+      "answer": 3,
+      "explanation": "Re-encrypt terminates the client's TLS and starts a new TLS connection to the backend. Edge leaves the backend leg plain, and passthrough does not terminate at the router.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "os-passthrough-tls",
+      "prompt": "What does a passthrough Route do?",
+      "options": [
+        "Forwards encrypted traffic based on SNI, leaving termination with the application",
+        "Terminates TLS at the router",
+        "Redirects HTTP to HTTPS",
+        "Rewrites the application's certificates"
+      ],
+      "answer": 0,
+      "explanation": "Passthrough forwards encrypted traffic using SNI, and the application itself terminates TLS.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "os-admitted-not-reachable",
+      "prompt": "Does an admitted Route mean it is externally reachable?",
+      "options": [
+        "Yes, admitted means public",
+        "No; reachability depends on DNS, ingress and firewall configuration",
+        "Yes, from anywhere on the internet",
+        "Only on Azure Red Hat OpenShift"
+      ],
+      "answer": 1,
+      "explanation": "The lab validates the host and admission status, not public internet reachability.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "os-router-error-cause",
+      "prompt": "What can produce a router error even though the Route exists?",
+      "options": [
+        "A missing ConfigMap",
+        "A name that is too short",
+        "A wrong Service selector or port",
+        "A suspended CronJob"
+      ],
+      "answer": 2,
+      "explanation": "The Route depends on the Service and its target port, so a wrong selector or port leaves the router without a working backend.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "os-route-is-publication",
+      "prompt": "Why does the book say creating a Route is a decision?",
+      "options": [
+        "Routes are expensive",
+        "Routes require a Job",
+        "Routes cannot be deleted",
+        "It is a publication decision; the Route can be reachable outside the cluster"
+      ],
+      "answer": 3,
+      "explanation": "A Route can be reachable outside the cluster, so the book's lab creates one only after explicit authorization.",
+      "reference": "Chapter 4"
+    },
+    {
+      "id": "os-rbac-vs-scc",
+      "prompt": "How do RBAC and Security Context Constraints differ?",
+      "options": [
+        "RBAC answers whether an identity can create a Pod; SCCs govern the security settings under which a Pod is admitted",
+        "They are the same control",
+        "SCCs authenticate users",
+        "RBAC sets the Pod's UID"
+      ],
+      "answer": 0,
+      "explanation": "Authorization and admission are different controls. A user may be allowed to create a Pod and still have it rejected by an SCC.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "os-no-fixed-uid",
+      "prompt": "Can you assume a fixed UID on OpenShift?",
+      "options": [
+        "Yes, root",
+        "No; the platform may assign an arbitrary UID, so design the image for it",
+        "Yes, UID 1000",
+        "Only for Deployments"
+      ],
+      "answer": 1,
+      "explanation": "An image that assumes a fixed UID, a writable /root, privileged ports or root-only directories can fail. Avoid a fixed runAsUser unless the platform permits it.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "os-anyuid-not-first",
+      "prompt": "Should the anyuid SCC be the first fix when an image fails under an assigned UID?",
+      "options": [
+        "Yes, it is the standard fix",
+        "Yes, for production only",
+        "No; fix the image and coordinate with the policy owners",
+        "Only together with the privileged SCC"
+      ],
+      "answer": 2,
+      "explanation": "Do not ask for anyuid or privileged to bypass an image bug. Correct the image and involve the policy owners.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "os-uid-friendly-image",
+      "prompt": "Which design helps an image run under an arbitrary UID?",
+      "options": [
+        "A fixed runAsUser",
+        "A writable /root directory",
+        "A privileged port such as 80",
+        "A high port and a readable application directory"
+      ],
+      "answer": 3,
+      "explanation": "Use a high port and a readable application directory, and make only the necessary writable paths group-accessible.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "os-omit-runasuser",
+      "prompt": "Why does the capstone omit a fixed runAsUser?",
+      "options": [
+        "So the authorized SCC can assign or validate the UID",
+        "So the container runs as root",
+        "To disable security checks",
+        "To make rollouts faster"
+      ],
+      "answer": 0,
+      "explanation": "The project and SCC supply or validate the security settings according to policy, so the Pod sets non-root constraints but leaves the UID to the platform.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "os-runtime-id",
+      "prompt": "What is more useful than assuming the Dockerfile USER is the actual UID?",
+      "options": [
+        "The image tag",
+        "The runtime id output from oc exec",
+        "The Service name",
+        "The Route host"
+      ],
+      "answer": 1,
+      "explanation": "The runtime id output shows the identity the process actually runs as, which may differ from the Dockerfile.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "os-scc-annotation",
+      "prompt": "Where can you find a clue about which SCC admitted a Pod?",
+      "options": [
+        "In the Service",
+        "In the BuildConfig",
+        "In the openshift.io/scc annotation on the Pod",
+        "In the ResourceQuota"
+      ],
+      "answer": 2,
+      "explanation": "The SCC annotation on the Pod is a clue about admission, where the annotation is exposed.",
+      "reference": "Chapter 5"
+    },
+    {
+      "id": "os-sa-not-uid",
+      "prompt": "Is a ServiceAccount the same as the Linux runtime UID?",
+      "options": [
+        "Yes",
+        "Yes, on OpenShift only",
+        "Only for build Pods",
+        "No; it is a Kubernetes API identity"
+      ],
+      "answer": 3,
+      "explanation": "A ServiceAccount is a project-scoped identity for the Kubernetes API. The numeric Unix UID is a separate concept.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "os-imagestream-not-store",
+      "prompt": "Does an ImageStream store all of the image's layers?",
+      "options": [
+        "No; it tracks image references and versions and is not the binary image store",
+        "Yes, it stores every layer",
+        "Yes, in etcd",
+        "Only the latest layer"
+      ],
+      "answer": 0,
+      "explanation": "A registry stores manifests and layers. ImageStreams organize image references and tags, and can support import and trigger workflows.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "os-digest-identity",
+      "prompt": "What identifies immutable image manifest content?",
+      "options": [
+        "A tag",
+        "A digest",
+        "An ImageStream name",
+        "A Route host"
+      ],
+      "answer": 1,
+      "explanation": "Tags normally move, while a digest identifies immutable manifest content. Digests and provenance are stronger release evidence than tags.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "os-imagestream-no-rollout",
+      "prompt": "Does creating an ImageStream force a Deployment rollout?",
+      "options": [
+        "Yes, automatically",
+        "Yes, if the tag is latest",
+        "No; configuration such as triggers is required",
+        "Only if a BuildConfig exists"
+      ],
+      "answer": 2,
+      "explanation": "Do not assume that creating an ImageStream copies layers or changes a Deployment. Local name resolution and triggers need explicit configuration.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "os-import-permissions",
+      "prompt": "What does an ImageStream import require?",
+      "options": [
+        "Nothing; it always succeeds",
+        "A Route",
+        "A CronJob",
+        "Cluster network and registry permissions, and it may be subject to policy"
+      ],
+      "answer": 3,
+      "explanation": "Successful import depends on registry policy and permissions, which is why Lab 06 declares a tag without testing import.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "os-release-trace",
+      "prompt": "Which details should you record to trace a release?",
+      "options": [
+        "Source revision, build inputs, registry and repository, selected platform and digest",
+        "Only the image tag",
+        "The node name",
+        "The Route host"
+      ],
+      "answer": 0,
+      "explanation": "These details give provenance. A tag is convenient for development but weaker as release evidence.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "os-pull-credentials",
+      "prompt": "How should authenticated image pulls be handled?",
+      "options": [
+        "By embedding registry passwords in manifests",
+        "With approved image-pull credentials linked to the workload service account",
+        "By disabling authentication",
+        "By using only public tags"
+      ],
+      "answer": 1,
+      "explanation": "Do not store private registry passwords in manifests. Link approved pull credentials to the service account that runs the workload.",
+      "reference": "Chapter 6"
+    },
+    {
+      "id": "os-buildconfig-describes",
+      "prompt": "What does a BuildConfig describe?",
+      "options": [
+        "Pod resource quotas",
+        "Route host names",
+        "Build source, strategy, output and triggers",
+        "Operator subscriptions"
+      ],
+      "answer": 2,
+      "explanation": "A BuildConfig describes the source, strategy, output and triggers of a build. The Docker strategy uses a Dockerfile.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "os-s2i-combines",
+      "prompt": "What does source-to-image (S2I) combine?",
+      "options": [
+        "A Route and a Service",
+        "A Job and a CronJob",
+        "A Secret and a ConfigMap",
+        "Application source and a compatible builder image"
+      ],
+      "answer": 3,
+      "explanation": "S2I combines source with a compatible builder image, while the Docker strategy builds from a Dockerfile.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "os-gitops-not-builder",
+      "prompt": "Does a GitOps controller build an image by itself?",
+      "options": [
+        "No; it reconciles declared, versioned state",
+        "Yes, it builds from the Git repository",
+        "Yes, using Tekton",
+        "Only when S2I is installed"
+      ],
+      "answer": 0,
+      "explanation": "A GitOps controller reconciles versioned desired state. It is not the image builder.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "os-buildconfig-no-build",
+      "prompt": "Does creating a BuildConfig always start a build?",
+      "options": [
+        "Yes, immediately",
+        "No; triggers or manual execution govern it",
+        "Yes, if an ImageStream exists",
+        "Only when a Route exists"
+      ],
+      "answer": 1,
+      "explanation": "Lab 07 creates a BuildConfig with no automatic triggers and does not start a build.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "os-pipelines-tekton",
+      "prompt": "What does OpenShift Pipelines use when it is installed?",
+      "options": [
+        "Argo CD",
+        "Jenkins",
+        "Tekton",
+        "Helm"
+      ],
+      "answer": 2,
+      "explanation": "OpenShift Pipelines uses Tekton, and OpenShift GitOps is based on Argo CD. Neither is assumed to be present.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "os-build-not-healthy-app",
+      "prompt": "Is a successful build proof of a healthy application rollout?",
+      "options": [
+        "Yes, the image is then deployed",
+        "Yes, if a scan also passes",
+        "Yes, with source-to-image",
+        "No; a successful build does not prove a healthy rollout"
+      ],
+      "answer": 3,
+      "explanation": "Image creation and workload deployment are separate. Verify the rollout, readiness and response after the build.",
+      "reference": "Chapter 7"
+    },
+    {
+      "id": "os-secret-env-risk",
+      "prompt": "What is a risk of supplying a Secret value as an environment variable?",
+      "options": [
+        "It is readable by the process and may leak in diagnostics",
+        "It is encrypted twice",
+        "It cannot be changed later",
+        "It deletes the ConfigMap"
+      ],
+      "answer": 0,
+      "explanation": "An environment variable from a Secret is readable by the process and may leak in diagnostics, so prefer approved integration mechanisms for real credentials.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "os-configmap-nonsensitive",
+      "prompt": "What do ConfigMaps hold?",
+      "options": [
+        "Sensitive values",
+        "Non-sensitive settings",
+        "Image layers",
+        "Route certificates"
+      ],
+      "answer": 1,
+      "explanation": "ConfigMaps hold non-sensitive settings, and Secrets hold sensitive values with appropriate authorization and protection.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "os-token-automount",
+      "prompt": "What does the book advise about automatically mounting API tokens?",
+      "options": [
+        "Always mount them",
+        "Mount them read-write",
+        "Avoid it where they are not needed",
+        "Share one token across projects"
+      ],
+      "answer": 2,
+      "explanation": "Avoid automatically mounting API tokens where they are not needed. Lab 08 uses a ServiceAccount without an auto-mounted token.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "os-aro-identity",
+      "prompt": "On ARO, does an application automatically inherit the cluster's identity for Azure resources?",
+      "options": [
+        "Yes, always",
+        "Yes, for storage only",
+        "Only in production",
+        "No; use an approved workload identity integration if one is configured"
+      ],
+      "answer": 3,
+      "explanation": "Do not assume the cluster's identity is inherited. Token exchange, external secret providers and rotation are platform-specific design tasks.",
+      "reference": "Chapter 8"
+    },
+    {
+      "id": "os-emptydir-lifetime",
+      "prompt": "Does an emptyDir volume survive Pod deletion?",
+      "options": [
+        "No; it persists for the life of the Pod, not across replacement",
+        "Yes, it is permanent",
+        "Yes, if a PVC exists",
+        "Only on ARO"
+      ],
+      "answer": 0,
+      "explanation": "Lab 09 writes and reads a marker in an emptyDir while the Pod exists. It does not claim durability beyond the Pod.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "os-resourcequota",
+      "prompt": "Which object limits aggregate usage within a project?",
+      "options": [
+        "LimitRange",
+        "ResourceQuota",
+        "StorageClass",
+        "Route"
+      ],
+      "answer": 1,
+      "explanation": "ResourceQuota constrains usage within a namespace, while a LimitRange supplies defaults or bounds for containers.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "os-limitrange",
+      "prompt": "What can a LimitRange do?",
+      "options": [
+        "Constrain total usage of the whole namespace",
+        "Create PersistentVolumeClaims",
+        "Supply defaults or bounds for resource settings",
+        "Schedule Jobs"
+      ],
+      "answer": 2,
+      "explanation": "A LimitRange can supply defaults or bounds. The aggregate limit for the project is the ResourceQuota's job.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "os-quota-before-schedule",
+      "prompt": "When can a quota reject a request?",
+      "options": [
+        "Only after the Pod has run",
+        "Never; quota only reports usage",
+        "Only for Jobs",
+        "Before any Pod is scheduled"
+      ],
+      "answer": 3,
+      "explanation": "Quota may reject creation before any Pod is scheduled. Inspect events before asking for limit changes.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "os-pvc-not-backup",
+      "prompt": "Does a PersistentVolumeClaim alone prove reliable backup?",
+      "options": [
+        "No",
+        "Yes",
+        "Yes, once it is Bound",
+        "Only with GitOps"
+      ],
+      "answer": 0,
+      "explanation": "A claim requests storage. Backup, restoration and access modes are separate, cluster-specific concerns.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "os-escalate-constraints",
+      "prompt": "What should you do when a genuine platform constraint blocks an exercise?",
+      "options": [
+        "Alter the quota yourself",
+        "Escalate it through the platform team",
+        "Delete shared PVCs",
+        "Change the platform storage"
+      ],
+      "answer": 1,
+      "explanation": "Do not delete shared PVCs, alter quota or change platform storage to make an exercise pass. Escalate genuine constraints to the platform team.",
+      "reference": "Chapter 9"
+    },
+    {
+      "id": "os-crd-definition",
+      "prompt": "What is a CustomResourceDefinition (CRD)?",
+      "options": [
+        "A Pod template",
+        "A type of Route",
+        "A definition of a custom API resource type",
+        "An image format"
+      ],
+      "answer": 2,
+      "explanation": "A CRD adds an API type. Creating a custom resource then requests its desired state.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "os-operator-role",
+      "prompt": "What does an Operator do?",
+      "options": [
+        "Builds container images",
+        "Stores image layers",
+        "Replaces RBAC",
+        "Reconciles the managed desired state of an application or platform component"
+      ],
+      "answer": 3,
+      "explanation": "An Operator extends reconciliation, often with custom resources and controllers, and can encode setup, upgrade and recovery behavior.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "os-operator-healthy",
+      "prompt": "Does a healthy Operator guarantee that all business functions work?",
+      "options": [
+        "No; the managed application can still have an issue",
+        "Yes",
+        "Yes, after an upgrade",
+        "Only for cluster Operators"
+      ],
+      "answer": 0,
+      "explanation": "An Operator may report healthy while its managed application has an issue, so use conditions, events, logs and metrics.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "os-dont-install-operators",
+      "prompt": "What does the book say not to do to complete a developer tutorial?",
+      "options": [
+        "Use oc get",
+        "Install cluster-wide Operators or CRDs",
+        "Read the events",
+        "Work in a project"
+      ],
+      "answer": 1,
+      "explanation": "Installing Operators or CRDs changes shared platform state, which a developer tutorial should not do.",
+      "reference": "Chapter 10"
+    },
+    {
+      "id": "os-no-pod-created",
+      "prompt": "If creation is rejected before a Pod object exists, what should you review?",
+      "options": [
+        "The Route",
+        "The container logs",
+        "The authorization, admission and quota messages",
+        "The Service endpoints"
+      ],
+      "answer": 2,
+      "explanation": "Read the admission message and inspect the resource constraints. SCC errors can come from a fixed UID, a disallowed capability or a volume type.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "os-route-503-clues",
+      "prompt": "What are common clues behind a Route 503 error?",
+      "options": [
+        "A missing Secret",
+        "An expired CronJob",
+        "A full node disk",
+        "A wrong target port, no ready endpoints or a backend error"
+      ],
+      "answer": 3,
+      "explanation": "If traffic fails, verify the Route host, the Service target port, the EndpointSlices, Pod readiness and the application bind address.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "os-lab11-evidence",
+      "prompt": "What evidence confirms the intentional failure in Lab 11?",
+      "options": [
+        "The Failed phase, the log marker and exit code 7",
+        "A Running Pod",
+        "A Bound PVC",
+        "An admitted Route"
+      ],
+      "answer": 0,
+      "explanation": "The lab creates a non-root Pod that deliberately exits with 7, and asserts the Failed phase, the log marker and the exit status.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "os-scc-error-causes",
+      "prompt": "Which of these can explain an SCC rejection?",
+      "options": [
+        "A long Route name",
+        "A fixed UID, a disallowed capability or a volume type",
+        "A missing ConfigMap key",
+        "An empty namespace"
+      ],
+      "answer": 1,
+      "explanation": "SCC errors may be explained by a fixed UID, a disallowed capability or a disallowed volume type.",
+      "reference": "Chapter 11"
+    },
+    {
+      "id": "os-capstone-no-route",
+      "prompt": "Does the default capstone create a public Route?",
+      "options": [
+        "Yes",
+        "Yes, with edge TLS",
+        "No",
+        "Only on ARO"
+      ],
+      "answer": 2,
+      "explanation": "The default capstone creates no public Route. The Route exercise is a separate approval gate.",
+      "reference": "Chapter 12"
+    },
+    {
+      "id": "os-safe-release-claim",
+      "prompt": "What is a safe release claim for the capstone?",
+      "options": [
+        "That it is production-ready",
+        "That it works on every cluster",
+        "That it is a certified solution",
+        "Only the observed, tested contract in the scoped environment"
+      ],
+      "answer": 3,
+      "explanation": "Make claims only about what was observed in the environment that was tested. Do not call the learning API production-ready.",
+      "reference": "Chapter 12"
+    },
+    {
+      "id": "os-capstone-port-forward",
+      "prompt": "How does the capstone verify the API before any exposure?",
+      "options": [
+        "With a loopback-only port-forward testing /health, /summary and the 404 contract",
+        "Through a public Route",
+        "By disabling the SCC",
+        "With cluster-admin"
+      ],
+      "answer": 0,
+      "explanation": "The lab uses a loopback-only port-forward, which exposes the service only to your own terminal.",
+      "reference": "Chapter 12"
+    },
+    {
+      "id": "os-runner-scope",
+      "prompt": "How does the supplied lab runner limit its effect on your cluster?",
+      "options": [
+        "It deletes and recreates the project",
+        "It pins the context and uses only uniquely named resources inside your project",
+        "It grants itself cluster-admin",
+        "It edits shared resources"
+      ],
+      "answer": 1,
+      "explanation": "The runner pins the context explicitly, never changes your current context and does not create or delete the project.",
+      "reference": "Before you start"
+    },
+    {
+      "id": "os-route-approval",
+      "prompt": "Why does Lab 04 need P2080_ALLOW_ROUTE=yes?",
+      "options": [
+        "To speed up the build",
+        "To install an Operator",
+        "Creating a Route is a publication decision that needs explicit authorization",
+        "To change the SCC"
+      ],
+      "answer": 2,
+      "explanation": "Only when the project permits external exposure should the lab create its synthetic Route. Otherwise it intentionally does not pass.",
+      "reference": "Practice workspace"
+    }
+  ]
+}

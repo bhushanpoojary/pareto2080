@@ -132,6 +132,14 @@ Principles: domain is framework-free (SRP / DIP); pages depend on `CatalogueRepo
 - [x] Question bank `content/assessments/kubernetes.json`: 66 questions checked against the book and registered
 - [ ] NetworkPolicy enforcement and the optional PVC and Ingress exercises are untested (stated in the book and on the site)
 - [ ] Independent external review of the Kubernetes book (recommended, not recorded)
+
+### OpenShift release (Book 04)
+- [x] Static checks: 14/14 Bash syntax, ShellCheck 0.9.0 clean after adding `# shellcheck disable=SC2154` to `labs/01`, `04` and `12` `steps.sh` (variables set by `run-lab.sh`). Corrected companion ZIP is in `Pareto2080\Openshift\updated-2026-12-26\`
+- [x] Pages 1 and 2 of the PDF updated (author approval; release candidate; runtime labs pending); 63 pages and TOC intact; free PDF at `public/downloads/openshift-the-essential-20-free.pdf`
+- [x] Catalogue entry filled in from the book; status `free-release-candidate`; `availability.ts` wording no longer claims the lab checks passed
+- [x] Question bank `content/assessments/openshift.json`: 67 questions checked against the book and registered
+- [ ] **Run the 12 labs on a live OpenShift cluster** (no `oc` or OpenShift cluster on the dev machine; the Docker Desktop cluster is plain Kubernetes). Options: Red Hat Developer Sandbox or OpenShift Local. Set `P2080_CONTEXT`, `P2080_PROJECT` and `P2080_ALLOW_ROUTE=yes` for Lab 04, then `bash verify-release.sh --confirm-local`. On success: update page 2 of the PDF, set the book to `available` and update the publication notes
+- [ ] Independent external review of the OpenShift book (recommended, not recorded)
 - [x] `add-book-release` skill and helper scripts for publishing a new PDF with its question bank
 - [x] Fixed stale pages after deploys (Next.js on-disk route cache): deploy step now uses `clean: true`
 

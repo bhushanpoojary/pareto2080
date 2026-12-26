@@ -4,6 +4,7 @@ import type { AssessmentDefinition } from "@/domain/assessment/types";
 import linux from "./linux.json";
 import docker from "./docker.json";
 import kubernetes from "./kubernetes.json";
+import openshift from "./openshift.json";
 
 /**
  * Registry of assessments. To add one: create `<name>.json` next to this file (same shape as linux.json),
@@ -14,6 +15,7 @@ const sources: ReadonlyArray<readonly [string, unknown]> = [
   ["linux.json", linux],
   ["docker.json", docker],
   ["kubernetes.json", kubernetes],
+  ["openshift.json", openshift],
 ];
 
 const definitions: readonly AssessmentDefinition[] = sources.map(([name, json]) => parseAssessmentDefinition(json, name));
