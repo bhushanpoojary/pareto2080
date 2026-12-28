@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail } from "lucide-react";
 import { site } from "@/data/site";
 import { Container } from "@/components/ui/Container";
+import { CookieSettingsButton } from "@/components/analytics/CookieSettingsButton";
 import { Logo } from "./Logo";
 
 const learn = [
@@ -60,6 +61,9 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <CookieSettingsButton className="text-ink-muted hover:text-brand-700 hover:underline" />
+              </li>
             </ul>
           </nav>
         </div>

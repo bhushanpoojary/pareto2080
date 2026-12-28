@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const result = await lookup(decodeURIComponent(id).toUpperCase());
   const found = result.kind === "found" && result.certificate.status === "valid" ? result.certificate : undefined;
-  return pageMetadata({
+  const metadata = pageMetadata({
     title: found ? `${found.learnerName}: Certificate of Achievement` : "Certificate verification",
     description: found
       ? `${found.learnerName} completed the Pareto2080 assessment for ${found.subjectTitle} with ${found.percent}%. A free certificate of achievement, not an industry-accredited certification.`
@@ -28,6 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: `/verify/${encodeURIComponent(id)}/`,
     noindex: true,
   });
+  // Analytics records the document title, so the learner's name stays out of it (share previews keep the name).
+  return { ...metadata, title: "Certificate verification" };
 }
 
 type Lookup = { kind: "found"; certificate: PublicCertificate } | { kind: "missing" } | { kind: "unavailable" };

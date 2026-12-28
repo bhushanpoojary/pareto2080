@@ -207,6 +207,10 @@ The Linux, Docker and Kubernetes books are shown as *Available* as free PDFs (th
 - White text on the pure brand blue is 4.2:1, below WCAG AA for body text, so interactive controls use `brand-600` (`#1366D6`, 5.4:1) and links use `brand-700`; `#1877F2` is used for decoration and large graphics.
 - Skip link, semantic landmarks, visible focus rings, keyboard-operable combobox/switch/menu, `aria-live` status messages, reduced-motion support, print styles for checklists.
 
+## Analytics
+
+Google Analytics 4 (`G-9V4DG3SPZS`) is delivered by the Google Tag Manager container `GTM-WZCGQMMT` (`src/components/analytics/Analytics.tsx`). Nothing from Google loads until a visitor clicks **Accept** on the cookie banner; **Cookie settings** in the footer changes the choice. Keep personal data out of page titles and URLs, since Analytics records both. If you add other tags in Tag Manager, update `/privacy/` to match.
+
 ## SEO
 
 Per-page title, description, canonical URL, Open Graph and Twitter metadata; JSON-LD for the organisation, website, author and books (no fake ratings or offers); `sitemap.xml` and `robots.txt` generated at build; the search page is `noindex`.
@@ -217,7 +221,7 @@ Per-page title, description, canonical URL, Open Graph and Twitter metadata; JSO
 2. **Authentication.** ASP.NET Core Identity or an external provider (Microsoft Entra External ID, Auth0): email sign-in, cookie-based sessions, optional sync of "known technologies" and checklist progress to the learner's account.
 3. **Payments.** Stripe (or Razorpay/PayPal for the target markets): products for each book and bundle, hosted checkout, signed webhooks that create purchase records. Never trust the client for entitlement; handle tax and refunds.
 4. **Secured PDF delivery.** Store premium PDFs and companion ZIPs in private object storage (Azure Blob Storage with no public access). The API verifies the signed-in user's purchase server-side, then issues short-lived SAS/pre-signed URLs, with audit logging, download limits and optional per-buyer watermarking. Enable `commerce.purchasesEnabled` and replace the disabled button with a checkout link.
-5. **Operations.** Email list for release news, analytics with consent, CI (build, tests, link check) and preview deployments.
+5. **Operations.** Email list for release news, CI (build, tests, link check) and preview deployments.
 
 ## Status of source material
 

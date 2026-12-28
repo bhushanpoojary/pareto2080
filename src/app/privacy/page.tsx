@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Privacy",
-  description: "What Pareto2080 stores when you use the site, the free assessments and the certificates, and how to ask for your data to be removed.",
+  description: "What Pareto2080 stores when you use the site, the free assessments and the certificates, how analytics cookies work, and how to ask for your data to be removed.",
   path: "/privacy/",
 });
 
@@ -28,15 +28,32 @@ const sections: { title: string; body: React.ReactNode }[] = [
     title: "The short version",
     body: (
       <p>
-        Pareto2080 has no accounts and no advertising or analytics trackers. We store a name only if you ask for a certificate. Everything else you do on the site stays in your own browser.
+        Pareto2080 has no accounts and no advertising. We use Google Analytics to count visits, but only if you accept it. We store a name only if you ask for a certificate.
       </p>
+    ),
+  },
+  {
+    title: "Analytics and cookies",
+    body: (
+      <>
+        <p>
+          If you click Accept on the cookie banner, we load Google Analytics through Google Tag Manager. It sets cookies and sends Google information such as the pages you visit (their addresses and titles), what you search for on this site, some interactions such as scrolling and clicks on outside links, your device and browser, and your approximate location. We use this to see which pages are useful. Google handles it under{" "}
+          <a href="https://policies.google.com/privacy" className="font-semibold text-brand-700 underline underline-offset-2">
+            its privacy policy
+          </a>
+          .
+        </p>
+        <p className="mt-3">
+          If you decline, or do not choose, none of this is loaded. You can change your choice at any time with <strong>Cookie settings</strong> at the bottom of every page; declining removes the Analytics cookies.
+        </p>
+      </>
     ),
   },
   {
     title: "What stays in your browser",
     body: (
       <p>
-        Technologies you tick as understood, checklist progress and the selections of an assessment you are taking are saved in your browser&rsquo;s local storage so they survive a refresh. They are not sent to us, except that an assessment&rsquo;s answers are sent when you submit it. Clearing your browser data removes them.
+        Technologies you tick as understood, checklist progress, the selections of an assessment you are taking and your cookie choice are saved in your browser&rsquo;s local storage so they survive a refresh. They are not sent to us, except that an assessment&rsquo;s answers are sent when you submit it. Clearing your browser data removes them.
       </p>
     ),
   },
@@ -71,7 +88,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
     title: "Hosting and logs",
     body: (
       <p>
-        The site runs on Microsoft Azure in India. Like any web host, the platform may keep standard server logs (for example IP addresses, requested addresses and timestamps) for operation and security. We use your IP address in memory only to limit abusive request rates, and we do not store it with assessment or certificate data. The site does not set cookies.
+        The site runs on Microsoft Azure in India. Like any web host, the platform may keep standard server logs (for example IP addresses, requested addresses and timestamps) for operation and security. We use your IP address in memory only to limit abusive request rates, and we do not store it with assessment or certificate data. The only cookies are the Google Analytics ones described above.
       </p>
     ),
   },
@@ -100,7 +117,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHeader eyebrow="Privacy" title="What we store and why">
-        Plain-language notice, last updated 26 December 2026.
+        Plain-language notice, last updated 29 December 2026.
       </PageHeader>
       <Container className="max-w-3xl py-12">
         <div className="space-y-10">

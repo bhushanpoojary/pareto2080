@@ -6,6 +6,7 @@ import { site } from "@/data/site";
 import { jsonLd } from "@/lib/seo";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { Analytics } from "@/components/analytics/Analytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
+        <Analytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organisation) }} />
       </body>
     </html>
